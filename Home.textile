@@ -19,10 +19,10 @@ h2. Requirements
 
 To monitor your server, you must install the Server Density monitoring agent. This is a small daemon written in Python which polls the server every 60 seconds for the necessary statistical data. The data is then posted back to the main application to be displayed and graphed on the server view.
 
-The daemon will only work on Python 2.4+. Python 3 is not supported. We test each release on a wide range of systems -"check out the full list on the FAQ":http://www.serverdensity.com/faq/#q8</a>.
+The daemon will only work on Python 2.4+. Python 3 is not supported. We test each release on a wide range of systems - "check out the full list on the FAQ":http://www.serverdensity.com/faq/#q8</a>.
 
 h2. Daemon control
 
 The sd-agent daemon works like any other *nix daemon in that it will accept the commands start, stop and restart. Just remember you need to execute it using Python from within the directory the files are in. You can confirm it is running by the existence of the PID file at /tmp/sd-agent.pid.
 
-<pre>python agent.py start|stop|restart</pre>
+<pre>python agent.py start|stop|restart|update</pre>
