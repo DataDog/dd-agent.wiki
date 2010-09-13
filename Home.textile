@@ -7,6 +7,8 @@ h2. Installation instructions
 # Edit the config for your server
 # Start the daemon
 
+Or use the "Debian/Ubuntu":http://www.serverdensity.com/docs/agent/debian/ and "Red Hat/Fedora":http://www.serverdensity.com/docs/agent/redhat/ packages for yum/apt-get.
+
 h2. config.cfg
 
 The agent page in the Server Density interface will give you the actual values for each server.
@@ -15,14 +17,28 @@ The agent page in the Server Density interface will give you the actual values f
 | sd_url | Your Server Density URL |
 | agent_key | A key to uniquely identify this server |
 
+See "the documentation":http://www.serverdensity.com/docs/agent/installation/ for a full list of config options.
+
 h2. Requirements
 
 To monitor your server, you must install the Server Density monitoring agent. This is a small daemon written in Python which polls the server every 60 seconds for the necessary statistical data. The data is then posted back to the main application to be displayed and graphed on the server view.
 
-The daemon will only work on Python 2.4+. Python 3 is not supported. We test each release on a wide range of systems - "check out the full list on the FAQ":http://www.serverdensity.com/faq/#q8</a>.
+The daemon will only work on Python 2.4+. Python 3 is not supported. We test each release on a wide range of systems - "check out the full list on the FAQ":http://www.serverdensity.com/faq/#q9</a>.
 
 h2. Daemon control
 
 The sd-agent daemon works like any other *nix daemon in that it will accept the commands start, stop and restart. Just remember you need to execute it using Python from within the directory the files are in. You can confirm it is running by the existence of the PID file at /tmp/sd-agent.pid.
 
-<pre>python agent.py start|stop|restart|update</pre>
+<pre>python agent.py start|stop|restart|update|status</pre>
+
+h2. Linux startup
+
+By default the monitoring agent will not start on boot. We provide a Linux startup script that can be quickly installed to allow the agent to be automatically started on boot. "Follow the instructions here":http://www.serverdensity.com/docs/agent/linuxstartup/ to install this script.
+
+Note: The usual PID file location /tmp/sd-agent.pid changes when using the init.d script to /var/run/sd-agent.pid.
+
+h2. Ports and firewalls
+
+The agent will need to be able to communicate with our servers. Data is only sent one way - from your server to our servers - over standard HTTP port 80.
+
+For added security, you can set the agent to use SSL by entering https as part of the sd_url in the agent config.cfg file. If you do this, port 443 must be open on your firewall.
