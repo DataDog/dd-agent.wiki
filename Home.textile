@@ -1,1 +1,28 @@
-Welcome to the sd-agent wiki!
+This is the lightweight, open source Python monitoring agent for "serverdensity.com":http://www.serverdensity.com.
+
+h2. Installation instructions
+
+# "Download":http://www.serverdensity.com/downloads/sd-agent.zip the agent to your server
+# Extract the .zip archive
+# Edit the config for your server
+# Start the daemon
+
+h2. config.cfg
+
+The agent page in the Server Density interface will give you the actual values for each server.
+
+| <b>Option</b> | <b>Description</b> |
+| sd_url | Your Server Density URL |
+| agent_key | A key to uniquely identify this server |
+
+h2. Requirements
+
+To monitor your server, you must install the Server Density monitoring agent. This is a small daemon written in Python which polls the server every 60 seconds for the necessary statistical data. The data is then posted back to the main application to be displayed and graphed on the server view.
+
+The daemon will only work on Python 2.5+. Python 3 is not supported.
+
+h2. Daemon control
+
+The sd-agent daemon works like any other *nix daemon in that it will accept the commands start, stop and restart. Just remember you need to execute it using Python from within the directory the files are in. You can confirm it is running by the existence of the PID file at /tmp/sd-agent.pid.
+
+<pre>python agent.py start|stop|restart</pre>
