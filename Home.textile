@@ -2,8 +2,8 @@ This is the lightweight, open source Python monitoring agent for "serverdensity.
 
 h2. Installation instructions
 
-# "Download":http://www.serverdensity.com/downloads/sd-agent.zip the agent to your server
-# Extract the .zip archive
+# "Download":http://www.serverdensity.com/downloads/sd-agent.tar.gz the agent to your server
+# Extract the .tar.gz archive
 # Edit the config for your server
 # Start the daemon
 
