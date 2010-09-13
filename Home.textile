@@ -1,4 +1,4 @@
-This is the lightweight, open source Python monitoring agent for "serverdensity.com":http://www.serverdensity.com.
+This is the lightweight, open source Python monitoring agent for "serverdensity.com":http://www.serverdensity.com. It is licensed under the "New FreeBSD open source license":http://www.opensource.org/licenses/bsd-license.php.
 
 h2. Installation instructions
 
