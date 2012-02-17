@@ -1,4 +1,4 @@
-Datadog can now ingest [Graphite](http://graphite.wikidot.com) data in real-time. `dd-agent` understands the graphite protocol  and can be configured to accept connections from [carbon-relay](http://readthedocs.org/docs/graphite/en/latest/carbon-daemons.html#carbon-relay-py).
+Datadog can ingest [Graphite](http://graphite.wikidot.com) data in real-time. `dd-agent` understands the relay graphite protocol  and can be configured to accept connections from [carbon-relay](http://readthedocs.org/docs/graphite/en/latest/carbon-daemons.html#carbon-relay-py).
 
 # Step-by-step
 
