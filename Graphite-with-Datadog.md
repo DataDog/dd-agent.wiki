@@ -22,3 +22,24 @@ destinations = 127.0.0.1:17124:a
 ```
 If you already use `carbon-relay`, refer to the [documentation](http://graphite.readthedocs.org/en/latest/config-carbon.html#relay-rules-conf) for more details.
 5. Restart `carbon-relay`
+
+# Using graphite data in Datadog
+## Out of the Box
+All graphite metrics will be transposed as-is into Datadog. Because graphite does not provide any metadata regarding the scope of the metric (e.g. where the data were captured), `dd-agent` will attach all the metrics to the host where it runs.
+
+In other words if graphite captures a metric called `my.graphite.metric.ABC.count` and `dd-agent` runs on host `GHI`, you can get that metric on a Datadog graph defined by:
+
+```
+{
+  "requests": [
+    {
+      "q": "my.graphite.metric.ABC.count{host:GHI}"
+    }
+  ],
+  "events": [
+    {
+      "q": "events{host:GHI}"
+    }
+  ]
+}
+```
