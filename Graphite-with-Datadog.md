@@ -38,7 +38,66 @@ In other words if graphite captures a metric called `my.graphite.metric.ABC.coun
   ],
   "events": [
     {
-      "q": "events{host:GHI}"
+      "q": "events{host:ABC}"
+    }
+  ]
+}
+```
+
+**Note:** in this scheme, the free-form aggregation of graphite are **not** available via Datadog. This can be an issue if other metrics of interest are attached to the `ABC` host, instead of `GHI`.
+
+## Adding Metadata to the Graphite feed
+
+If the out-of-the-box behavior is not suitable for your application, you have the option to extract metadata from the graphite metric name on-the-fly before they are submitted to Datadog.
+
+To do so, as of this writing, you need to write your own metric mapper. You can easily do that by updating `graphite.py`.
+
+Using the example above, if you want to actually attach the metric to the host `ABC` you can update `graphite.py`'s `_parseMetric` with the following code:
+
+```python
+
+    def _parseMetric(self, metric):
+        """Graphite does not impose a particular metric structure.
+        So this is where you can insert logic to extract various bits
+        out of the graphite metric name.
+
+        For instance, if the hostname is in 4th position,
+        you could use: host = components[3]
+        """
+    
+        try:
+            components = metric.split('.')
+
+            host = self.hostname
+            metric = metric
+
+            # Special treatment for my.graphite.metric
+            if metric.startswith("my.graphite.metric"):
+                # host is in 3rd position
+                host = components.pop(3)
+                # Remove the host name from the metric
+                metric = ".".join(components)
+
+            device = "N/A"
+    
+            return metric, host, device
+        except Exception, e:
+            logging.exception("Unparsable metric: {0}".format(metric))
+            return None, None, None
+```
+
+Once you have restarted the agent you can then graph the metric with the proper host:
+
+```
+{
+  "requests": [
+    {
+      "q": "my.graphite.metric.count{host:ABC}"
+    }
+  ],
+  "events": [
+    {
+      "q": "events{host:ABC}"
     }
   ]
 }
