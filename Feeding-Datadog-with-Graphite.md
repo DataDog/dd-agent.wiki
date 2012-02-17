@@ -13,7 +13,8 @@ graphite_listen_port: 17124
 # ...
 ```
 3. Restart `dd-agent`
-4. Update `relay-rules.conf` to send part or all your metrics to `dd-agent`.
+4. Update `relay-rules.conf` to send part all your metrics to `dd-agent`.
+Assuming the agent runs on the same hosts as the `carbon-relay` daemon:
 ```
 # You must have exactly one section with 'default = true'
 [default]
@@ -22,6 +23,21 @@ destinations = 127.0.0.1:17124:a
 ```
 If you already use `carbon-relay`, refer to the [documentation](http://graphite.readthedocs.org/en/latest/config-carbon.html#relay-rules-conf) for more details.
 5. Restart `carbon-relay`
+
+# Sending a Subset of Graphite Metrics to Datadog
+
+If you only don't want all your graphite metrics to be sent to Datadog, you can easily tweak `relay-rules.conf` to that effect. In
+this example let us assume that you only want to send metrics that contain the word `public`.
+
+```
+[datadog]
+pattern = ^.*public\..+
+servers = 127.0.0.1.17124
+
+[default]
+default = true
+destinations = my_carbon_cache:2004:a
+```
 
 # Using graphite data in Datadog
 ## Out of the Box
