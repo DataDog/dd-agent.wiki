@@ -32,6 +32,7 @@ this example let us assume that you only want to send metrics that contain the w
 ```
 [datadog]
 pattern = ^.*public\..+
+# dd-agent listens on port 17124
 servers = 127.0.0.1.17124
 
 [default]
