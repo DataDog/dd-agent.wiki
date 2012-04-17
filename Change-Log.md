@@ -1,4 +1,10 @@
-## v 2.2.9
+## v 2.2.10 (minor)
+
+### Bug fixes
+
+* On CentOS5, when both `datadog-agent` and `datadog-agent-base` are installed, `datadog-agent-base` runs with the stock 2.4 python, which allows python modules that support integrations (e.g. mysql) to be installed with yum.
+
+## v 2.2.9 (minor)
 
 ### New features
 
