@@ -4,7 +4,7 @@ The current version is **2.2.9**.
 
 ## Recent Changes
 
-[Change Log](Change-Log)
+[Change Log](wiki/Change-Log)
 
 ## Feeding Datadog with...
-* [Feeding Datadog with Graphite](Feeding-Datadog-with-Graphite) (*experimental*)
+* [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
