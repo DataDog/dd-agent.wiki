@@ -2,7 +2,7 @@
 
 ### Bug fixes
 
-* Prevent counters from wrapping ([#23])
+* Prevent counters from wrapping ([#23](/DataDog/dd-agent/pull/30))
 * Collect shared memory metric, accessible in Datadog via system.mem.shared.
 
 ## v 2.2.10 (minor)
