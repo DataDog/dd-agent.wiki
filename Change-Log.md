@@ -1,3 +1,9 @@
+## v 2.2.11 (minor)
+
+### Bug fixes
+
+* Prevent counters from wrapping (e.g. in the MongoDB checks)
+
 ## v 2.2.10 (minor)
 
 ### Bug fixes
