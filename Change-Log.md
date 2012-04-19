@@ -2,7 +2,8 @@
 
 ### Bug fixes
 
-* Prevent counters from wrapping (e.g. in the MongoDB checks)
+* Prevent counters from wrapping ([#23])
+* Collect shared memory metric, accessible in Datadog via system.mem.shared.
 
 ## v 2.2.10 (minor)
 
