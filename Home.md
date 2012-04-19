@@ -6,5 +6,9 @@ The current version is **2.2.10**.
 
 [Change Log](wiki/Change-Log)
 
+## Installing Datadog Agent
+
+Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings/agent).
+
 ## Feeding Datadog with...
 * [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
