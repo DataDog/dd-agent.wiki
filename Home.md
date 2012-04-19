@@ -12,4 +12,5 @@ Simple instructions available directly in [Datadog](https://app.datadoghq.com/ac
 
 ## Feeding Datadog with...
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
+
 * [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
