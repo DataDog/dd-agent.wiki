@@ -6,9 +6,10 @@ The current version is **2.2.11**.
 
 [Change Log](wiki/Change-Log)
 
-## Installing the Datadog Agent
+## Installing & Configuration
 
-Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings#agent).
+* Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings#agent).
+* [Network Configuration](wiki/Network-Traffic-Proxy-Configuration)
 
 ## Feeding Datadog with...
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
