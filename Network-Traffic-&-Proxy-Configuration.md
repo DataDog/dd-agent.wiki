@@ -23,13 +23,19 @@ In most cases (on linux) you run the agent by installing `datadog-agent`: In tha
 
 ## Using datadog-agent` as a Proxy
 
-1. Designate one or more nodes **that run datadog-agent** as proxies. These nodes must be able to reach https://app.datadoghq.com.
-2. Verify SSL connectivity on the proxies
+1. Designate one node **that runs datadog-agent** as the proxy. In this example assume that the proxy name is `proxy-node`. This node **must** be able to reach https://app.datadoghq.com.
+2. Verify SSL connectivity on `proxy-node`
 
     `curl -v https://app.datadoghq.com/event/stream 2>&1 | grep "200 OK"`
 
-3. Make sure the proxies can be reached from the other nodes over port 17123. Start the agent on the proxy and run on the other nodes:
+3. Make sure `proxy-node` can be reached from the other nodes over port 17123. Start the agent on the `proxy-node` and run on the other nodes:
 
-    `curl -v http://proxy:17123/status 2>&1 | grep "200 OK"`
+    `curl -v http://proxy-node:17123/status 2>&1 | grep "200 OK"`
 
-4. Update non-proxy nodes to forward to the proxies. Click [here](wiki/Proxy-Configuration-CentOS5) if you use RedHat or CentOS 5, and [here](wiki/Proxy-Configuration) otherwise.
+4. Update non-proxy nodes to forward to `proxy-node`. Simply change the following line in `/etc/dd-agent/datadog.conf` from:
+
+    `dd_url: https://app.datadoghq.com`
+to
+    `dd_url: http://proxy-node:17123`
+
+5. Verify on the [Infrastructure page](https://app.datadoghq.com/infrastructure#overview) that all nodes report data to Datadog.
