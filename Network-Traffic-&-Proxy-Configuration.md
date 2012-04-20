@@ -1,9 +1,10 @@
 If your network configuration restricted outbound traffic, you can choose to proxy all agent traffic through one or several agents that have more permissive outbound policies.
 
-## Security Notes
+## Network Security
 
-**Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
-The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change.
+1. **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
+2. The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change.
+3. All traffic is sent over SSL to https://app.datadoghq.com
 
 ## Default Agent Network Traffic
 
