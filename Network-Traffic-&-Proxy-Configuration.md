@@ -23,10 +23,10 @@ In most cases (on linux) you run the agent by installing `datadog-agent`: In tha
 1. Designate one or more nodes **that run datadog-agent** as proxies. These nodes must be able to reach https://app.datadoghq.com.
 2. Verify SSL connectivity on the proxies
 
-    curl -v https://app.datadoghq.com/event/stream > /dev/null
+    `curl -v https://app.datadoghq.com/event/stream 2>&1 | grep "200 OK"`
 
 3. Make sure the proxies can be reached from the other nodes over port 17123
 
-    curl -v http://proxy:17123/status > /dev/null
+    `curl -v http://proxy:17123/status 2>&1 | grep "200 OK"`
 
 4. Update non-proxy nodes to forward to the proxies (Redhat & CentOS, Debian & Ubuntu)
