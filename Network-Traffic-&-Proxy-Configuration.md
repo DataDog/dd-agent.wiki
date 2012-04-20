@@ -21,7 +21,7 @@ In most cases (on linux) you run the agent by installing `datadog-agent`: In tha
 
     datadog-agent-base --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
 
-## Using datadog-agent` as a Proxy
+## Using datadog-agent as a Proxy
 
 1. Designate one node **that runs datadog-agent** as the proxy. In this example assume that the proxy name is `proxy-node`. This node **must** be able to reach https://app.datadoghq.com.
 2. Verify SSL connectivity on `proxy-node`
