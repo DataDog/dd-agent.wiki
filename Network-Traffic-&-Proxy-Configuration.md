@@ -1,0 +1,32 @@
+If your network configuration restricted outbound traffic, you can choose to proxy all agent traffic through one or several agents that have more permissive outbound policies.
+
+**Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
+
+## Default Agent Network Traffic
+
+### RedHat and CentOS 5 (python2.4-based)
+
+If you run CentOS 5 you can run the agent by simply installing `datadog-agent-base`. In this case traffic flows like this:
+
+    datadog-agent-base --(https)--> https://app.datadoghq.com
+
+Note that app.datadoghq.com is a CNAME. Thus its IP address is subject to change.
+
+### Debian, Ubuntu, Mac OS X (python2.6-based)
+
+In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
+
+    datadog-agent-base --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
+
+## Using `datadog-agent` as a Proxy
+
+1. Designate one or more nodes **that run datadog-agent** as proxies. These nodes must be able to reach https://app.datadoghq.com.
+2. Verify SSL connectivity on the proxies
+
+    curl -v https://app.datadoghq.com/event/stream > /dev/null
+
+3. Make sure the proxies can be reached from the other nodes over port 17123
+
+    curl -v http://proxy:17123/status > /dev/null
+
+4. Update non-proxy nodes to forward to the proxies (Redhat & CentOS, Debian & Ubuntu)
