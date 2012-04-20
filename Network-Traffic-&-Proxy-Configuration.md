@@ -1,6 +1,9 @@
 If your network configuration restricted outbound traffic, you can choose to proxy all agent traffic through one or several agents that have more permissive outbound policies.
 
+## Security Notes
+
 **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
+The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change.
 
 ## Default Agent Network Traffic
 
@@ -10,7 +13,6 @@ If you run CentOS 5 you can run the agent by simply installing `datadog-agent-ba
 
     datadog-agent-base --(https)--> https://app.datadoghq.com
 
-Note that app.datadoghq.com is a CNAME. Thus its IP address is subject to change.
 
 ### Debian, Ubuntu, Mac OS X (python2.6-based)
 
