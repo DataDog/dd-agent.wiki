@@ -1,3 +1,9 @@
+## v 2.2.12 (minor)
+
+### Bug fixes
+
+* Cacti check should fail gracefully if it cannot find RRD files.
+
 ## v 2.2.11 (minor)
 
 ### Bug fixes
