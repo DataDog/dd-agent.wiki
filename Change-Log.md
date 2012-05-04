@@ -1,8 +1,13 @@
-## v 2.2.13 (minor)
+## v 2.2.14 (minor)
 
 ### Bug fixes
 
 * Used memory was not reported on 2.2.12 when running the agent on Debian Lenny.
+* Cacti memory is reported in MB, not in bytes.
+
+## v 2.2.13 (skipped)
+
+* This version was never published.
 
 ## v 2.2.12 (minor)
 
