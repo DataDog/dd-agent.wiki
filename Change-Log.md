@@ -1,3 +1,9 @@
+## v 2.2.15 (minor)
+
+### Bug fixes
+
+* Fixes MongoDB configuration parsing.
+
 ## v 2.2.14 (minor)
 
 ### Bug fixes
