@@ -20,5 +20,5 @@ All stable integrations are documented in [Datadog](https://app.datadoghq.com/ac
 
 We are working on letting you easily extend the Datadog Agent. Right now you can:
 
-* Parse log files to extract and submit your own metrics to Datadog.
-* Parse log files to extract and submit your own events to Datadog.
+* Parse log files to extract and submit your own [metrics](wiki/Log-Parsing) to Datadog.
+* Parse log files to extract and submit your own [events](wiki/Log-Parsing) to Datadog.
