@@ -15,3 +15,10 @@ The current version is **2.2.15**.
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
 
 * [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
+
+## Extending Datadog
+
+We are working on letting you easily extend the Datadog Agent. Right now you can:
+
+* Parse log files to extract and submit your own metrics to Datadog.
+* Parse log files to extract and submit your own events to Datadog.
