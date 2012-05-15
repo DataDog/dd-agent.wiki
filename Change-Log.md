@@ -1,3 +1,10 @@
+## v 2.2.16 (minor)
+
+### New features
+
+* Agent auto-detects the fact that it is running on Amazon EC2
+* Agent supports custom event parsers
+
 ## v 2.2.15 (minor)
 
 ### Bug fixes
