@@ -100,7 +100,9 @@ You'll want to be able to test your parser outside of the agent, so for the abov
 
 And you can test your parsing logic by calling `python /path/to/parsers.py`.
 
-## Event parsing
+<a href="#event">
+<h2>Event parsing</h2>
+</a>
 
 Event parsing is done via the same custom parsing functions as described above, except if you return a dict from your custom parsing function, Datadog will treat it as an event instead of a metric
 
