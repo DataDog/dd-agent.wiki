@@ -1,9 +1,19 @@
+## v 2.2.17 (minor)
+
+### Bug fixes
+
+* On CentOS, pid was always saved in /tmp/dd-agent.pid (#51)
+
+### Configuration change
+
+* When running on EC2, the instance id will be used in lieu of the hostname, unless `use_ec2_instance_id` is set no `no`.
+
 ## v 2.2.16 (minor)
 
 ### New features
 
 * Agent auto-detects the fact that it is running on Amazon EC2
-* Agent supports custom event parsers
+* Agent supports [custom event parsers](wiki/Log-Parsing)
 
 ## v 2.2.15 (minor)
 
