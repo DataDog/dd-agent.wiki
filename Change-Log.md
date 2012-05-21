@@ -1,3 +1,13 @@
+## v 2.2.18 (urgent)
+
+### Bug fixes
+
+* When using `use_ec2_instance_id: yes` on a non-ec2 box, don't hang! (introduced with 2.2.17)
+
+### New features
+
+* Initial Varnish support
+
 ## v 2.2.17 (minor)
 
 ### Bug fixes
