@@ -1,8 +1,14 @@
+## v 2.2.20 (urgent)
+
+### Bug fixes
+
+* fix MongoDB support, broken in 2.2.19.
+
 ## v 2.2.19 (minor)
 
 ### Bug fixes
 
-* varnish support now xml-based, to not break when reading bitmap values
+* varnish support is now xml-based, to not break when reading bitmap values (#42)
 * less verbose errors in dogstream (#55)
 
 ### New features
