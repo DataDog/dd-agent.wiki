@@ -1,3 +1,14 @@
+## v 2.2.19 (minor)
+
+### Bug fixes
+
+* varnish support now xml-based, to not break when reading bitmap values
+* less verbose errors in dogstream (#55)
+
+### New features
+
+* Now capturing master/slave changes in Mongo
+
 ## v 2.2.18 (urgent)
 
 ### Bug fixes
