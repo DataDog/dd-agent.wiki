@@ -1,3 +1,11 @@
+## v 2.2.21 (minor)
+
+If you use ganglia, you want this version.
+
+### Bug fixes
+
+* major ganglia speedup, getting telnetlib out of the equation
+
 ## v 2.2.20 (urgent)
 
 ### Bug fixes
