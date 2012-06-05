@@ -1,3 +1,19 @@
+## v 2.2.24 (urgent)
+
+### Bug fixes
+
+* fixes used memory metric
+* fixes mongo support on Ubuntu 11.10 (with pymongo 1.11)
+* fixes IO metrics on Ubuntu 12.04 (thanks @dcrosta)
+
+## v 2.2.23 (never published)
+
+## v 2.2.22 (minor)
+
+### New features
+
+* supports Varnish 2.x
+
 ## v 2.2.21 (minor)
 
 If you use ganglia, you want this version.
@@ -10,7 +26,7 @@ If you use ganglia, you want this version.
 
 ### Bug fixes
 
-* fix MongoDB support, broken in 2.2.19.
+* fixes MongoDB support, broken in 2.2.19.
 
 ## v 2.2.19 (minor)
 
