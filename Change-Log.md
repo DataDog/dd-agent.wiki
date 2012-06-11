@@ -1,3 +1,15 @@
+## v 2.2.25 (minor)
+
+### Bug fixes
+
+* [#68](https://github.com/DataDog/dd-agent/issues/68) Fixes off-by-one dog parsing error
+* [#65](https://github.com/DataDog/dd-agent/issues/65) More robust uninstall script on Debian & Ubuntu
+
+### New Features
+
+* [#71](https://github.com/DataDog/dd-agent/issues/71) Supports for network metrics on Mac OS X
+* [#62](https://github.com/DataDog/dd-agent/issues/62) Sends instance-related EC2 metadata to Datadog to enable host aliases
+
 ## v 2.2.24 (urgent)
 
 ### Bug fixes
