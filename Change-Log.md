@@ -1,3 +1,9 @@
+## v 2.2.26 (minor)
+
+### Bug fixes
+
+* [#76](https://github.com/DataDog/dd-agent/issues/76) Fixes nagios perfdata parsing (if templates contained brackets)
+
 ## v 2.2.25 (minor)
 
 ### Bug fixes
