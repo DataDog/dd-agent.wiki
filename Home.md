@@ -1,6 +1,6 @@
 Welcome to the wiki of [Datadog](http://www.datadoghq.com)'s agent.
 
-The current version is **2.2.26**. See our [Change Log](wiki/Change-Log) for details.
+The current version is **2.2.27**. See our [Change Log](wiki/Change-Log) for details.
 
 ## Installing & Configuration
 
