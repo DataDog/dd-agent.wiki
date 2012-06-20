@@ -1,3 +1,13 @@
+## v 2.2.27 (minor)
+
+### Bug fixes
+
+* [#80](https://github.com/DataDog/dd-agent/issues/80) Agent now runs happily in locales with different radix separator
+
+### New features
+
+* [#73](https://github.com/DataDog/dd-agent/issues/73) Allow checks to record tag metrics
+
 ## v 2.2.26 (minor)
 
 ### Bug fixes
