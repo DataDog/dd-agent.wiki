@@ -1,3 +1,11 @@
+## v 2.2.28 (minor)
+
+### New features
+
+* [#83](https://github.com/DataDog/dd-agent/issues/83) Support authenticated connections to redis. Simply use the following stanza in `/etc/dd-agent/datadog.conf` to support multiple servers
+
+    redis_urls: host:port, password@host:port
+
 ## v 2.2.27 (minor)
 
 ### Bug fixes
