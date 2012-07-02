@@ -1,0 +1,1 @@
+Version 2.2.x and 3.0.0 shipped with an incorrect version of the supervisor configuration.
