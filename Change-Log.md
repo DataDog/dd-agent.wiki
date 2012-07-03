@@ -1,3 +1,17 @@
+## v 3.0.1 (minor; urgent)
+
+### Bug fixes
+
+* Support for ElasticSearch 0.18
+* [#95](https://github.com/DataDog/dd-agent/issues/95) Fix for incorrect supervisord configuration on debian.
+
+## v 3.0.0 (major)
+
+### New features
+
+* [dogstatsd](http://api.datadoghq.com/guides/dogstatsd), a drop-in replacement of statsd with tagging magic, bundled with the agent. Compatible with all statsd clients.
+* [#21](https://github.com/DataDog/dd-agent/issues/21) Support for ElasticSearch.
+
 ## v 2.2.28 (minor)
 
 ### New features
