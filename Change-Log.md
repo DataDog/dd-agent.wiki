@@ -3,7 +3,7 @@
 ### Bug fixes
 
 * Support for ElasticSearch 0.18
-* [#95](https://github.com/DataDog/dd-agent/issues/95) Fix for incorrect supervisord configuration on debian.
+* [#95](https://github.com/DataDog/dd-agent/issues/95) Fix for incorrect supervisord configuration on debian. More details [here](https://github.com/DataDog/dd-agent/wiki/How-to-fix-supervisor) to test whether you are affected.
 
 ## v 3.0.0 (major)
 
