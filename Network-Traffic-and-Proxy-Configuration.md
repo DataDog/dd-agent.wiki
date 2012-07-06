@@ -4,7 +4,7 @@ If your network configuration restricted outbound traffic, you can choose to pro
 
 1. **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
 2. All traffic is sent over SSL.
-3. The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change but belong to the ranges:
+3. The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change but belongs to the ranges:
 
 >     23.20.0.0/14 (23.20.0.0 – 23.23.255.255)
 >     50.16.0.0/15 (50.16.0.0 - 50.17.255.255)
