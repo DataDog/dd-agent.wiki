@@ -1,5 +1,9 @@
 ## v 3.0.3 (minor)
 
+### Bug fixes
+
+* [#82](https://github.com/DataDog/dd-agent/issues/82) Now proudly runs on Amazon Web Services Linux.
+
 ### New features
 
 * [#110](https://github.com/DataDog/dd-agent/issues/110) More ElasticSearch metrics
