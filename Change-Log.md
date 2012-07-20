@@ -1,3 +1,9 @@
+## v 3.0.3 (minor)
+
+### New features
+
+* [#110](https://github.com/DataDog/dd-agent/issues/110) More ElasticSearch metrics
+
 ## v 3.0.2 (minor)
 
 ### Bug fixes
