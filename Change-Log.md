@@ -1,3 +1,11 @@
+## v 3.0.4 (minor)
+
+### New features
+
+* [#112](https://github.com/DataDog/dd-agent/issues/112) Thanks to @charles-difys-net, the agent supports extra `emitters`. An emitter is an output for events and metrics.
+* [#117](https://github.com/DataDog/dd-agent/issues/117) Thanks to @rl-0x0, the agent can now parse supervisord logs and turn them into events and metrics.
+* [#121](https://github.com/DataDog/dd-agent/issues/121) Thanks to @charles-difys-net, the agent supports custom checks. Check out our README for more details.
+
 ## v 3.0.3 (minor)
 
 ### Bug fixes
