@@ -19,7 +19,7 @@ Assuming the agent runs on the same hosts as the `carbon-relay` daemon:
 # You must have exactly one section with 'default = true'
 [default]
 default = true
-destinations = 127.0.0.1:17124:a
+servers = 127.0.0.1:17124
 ```
 If you already use `carbon-relay`, refer to the [documentation](http://graphite.readthedocs.org/en/latest/config-carbon.html#relay-rules-conf) for more details.
 5. Restart `carbon-relay`
