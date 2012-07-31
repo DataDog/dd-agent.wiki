@@ -24,6 +24,8 @@ destinations = 127.0.0.1:17124:a
 If you already use `carbon-relay`, refer to the [documentation](http://graphite.readthedocs.org/en/latest/config-carbon.html#relay-rules-conf) for more details.
 5. Restart `carbon-relay`
 
+If you run on Ubuntu and don't have graphite installed, you can follow [these steps](https://gist.github.com/3219402) to get started.
+
 # Sending a Subset of Graphite Metrics to Datadog
 
 If you only don't want all your graphite metrics to be sent to Datadog, you can easily tweak `relay-rules.conf` to that effect. In
