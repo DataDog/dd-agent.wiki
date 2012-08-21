@@ -1,10 +1,9 @@
 ## v 3.1.0 (major)
 
-### Features
+### New features
 
 * Deploy Pup along with the Agent (though Pup doesn't run on CentOS 5)
 * Added a one line install script
-* Upgraded to Supervisor v3
 
 ### Bug fixes
 
@@ -13,8 +12,9 @@
 * Small fixes to the HAProxy and Elastic Search integrations.
 * Fixed a couple of host aliasing issues.
 
-### Changes
+### Notes
 
+* This version depends on Supervisor version 3 instead of version 2.3.
 * [changeset](https://github.com/DataDog/dd-agent/compare/3.0.5...3.1.0)
 
 ## v 3.0.5 (minor; urgent)
