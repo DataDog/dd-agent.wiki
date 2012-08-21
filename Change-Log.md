@@ -1,3 +1,21 @@
+## v 3.1.0 (major)
+
+### Features
+
+* Deploy Pup along with the Agent (though Pup doesn't run on CentOS 5)
+* Added a one line install script
+* Upgraded to Supervisor v3
+
+### Bug fixes
+
+* Run the Agent on Redhat reboots
+* [#150](https://github.com/DataDog/dd-agent/issues/150) - Fix Pexpect dependency
+* Small fixes to the HAProxy and Elastic Search integrations.
+
+### Changes
+
+* [changeset](https://github.com/DataDog/dd-agent/compare/3.0.5...3.1.0)
+
 ## v 3.0.5 (minor; urgent)
 
 ### Bug fixes
