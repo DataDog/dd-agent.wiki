@@ -11,6 +11,7 @@
 * Run the Agent on Redhat reboots
 * [#150](https://github.com/DataDog/dd-agent/issues/150) - Fix Pexpect dependency
 * Small fixes to the HAProxy and Elastic Search integrations.
+* Fixed DogStatsd host aliasing issue.
 
 ### Changes
 
