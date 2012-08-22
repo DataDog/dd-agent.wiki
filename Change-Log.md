@@ -4,6 +4,7 @@
 
 * Deploy Pup along with the Agent (though Pup doesn't run on CentOS 5)
 * Added a one line install script
+* HAProxy integration
 
 ### Bug fixes
 
