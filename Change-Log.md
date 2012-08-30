@@ -3,6 +3,7 @@
 ### New features
 
 * Multi-instance JMX check
+* dogstatsd counters now send 0 for up to 10 minutes after the last increment(). They work with alerts.
 
 ### Bug fixes
 
