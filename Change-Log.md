@@ -1,3 +1,14 @@
+## v 3.1.1 (minor)
+
+### New features
+
+* Multi-instance JMX check
+
+### Bug fixes
+
+* [part 1 of #165](https://github.com/DataDog/dd-agent/issues/165) dogstatsd's average is fixed
+* HAProxy logging level was logging debug messages by default.
+
 ## v 3.1.0 (major)
 
 ### New features
