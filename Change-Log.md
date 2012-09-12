@@ -1,3 +1,15 @@
+## v 3.1.3 (minor)
+
+### Bug fixes
+
+* Fixes invalid configuration parsing in the case of pure JVM metrics.
+
+## v 3.1.2 (minor)
+
+### New features
+
+* Dogstream (parsing logs with dd-agent) supports parsing classes in addition to parsing functions.
+
 ## v 3.1.1 (minor)
 
 ### New features
