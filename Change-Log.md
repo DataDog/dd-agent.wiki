@@ -1,4 +1,4 @@
-## [v 3.1.3](https://github.com/DataDog/dd-agent/compare/3.1.3...3.1.4) (minor)
+## [v 3.1.4](https://github.com/DataDog/dd-agent/compare/3.1.3...3.1.4) (minor)
 
 ### New features
 
