@@ -1,3 +1,18 @@
+## [v 3.1.3](https://github.com/DataDog/dd-agent/compare/3.1.3...3.1.4) (minor)
+
+### New features
+
+* memcached and nginx checks now support multiple instances per host.
+* Statsd
+  * Added `sets` metric type. Read the [docs](http://docs.datadoghq.com/guides/metrics/#sets).
+  * Now supports multiple metrics per packet.
+* Some under the hood work to support more platforms.
+* Bug fixes
+
+### Bug fixes
+
+* Fixes invalid configuration parsing in the case of pure JVM metrics.
+
 ## v 3.1.3 (minor)
 
 ### Bug fixes
