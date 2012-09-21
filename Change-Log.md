@@ -1,3 +1,9 @@
+## [v 3.1.5](https://github.com/DataDog/dd-agent/compare/3.1.5...3.1.5) (minor)
+
+### Bug fixes
+
+* Fixes network traffic reporting bug.
+
 ## [v 3.1.4](https://github.com/DataDog/dd-agent/compare/3.1.3...3.1.4) (minor)
 
 ### New features
