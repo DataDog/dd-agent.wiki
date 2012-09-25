@@ -2,7 +2,7 @@
 
 ### Bug fixes
 
-* Fixes network traffic reporting bug.
+* Fixes network traffic reporting bug introduced in 3.1.4. If you're running 3.1.4 we recommended that you upgrade.
 
 ## [v 3.1.4](https://github.com/DataDog/dd-agent/compare/3.1.3...3.1.4) (minor) - 2012.09.21
 
