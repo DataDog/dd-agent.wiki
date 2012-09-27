@@ -1,3 +1,10 @@
+## [v 3.1.5](https://github.com/DataDog/dd-agent/compare/3.1.5...3.1.6) (minor) - 2012.09.27
+
+### Bug fixes
+
+* Fixes memcached integration bug running under Python 2.4 [[#201](https://github.com/DataDog/dd-agent/issues/201)
+* Removes token from the Cassandra Stats, because it is not always a number. Fixes case [[#202](https://github.com/DataDog/dd-agent/issues/202)
+
 ## [v 3.1.5](https://github.com/DataDog/dd-agent/compare/3.1.4...3.1.5) (minor) - 2012.09.21
 
 ### Bug fixes
