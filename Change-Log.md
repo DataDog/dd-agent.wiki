@@ -2,7 +2,7 @@
 
 ### Bug fixes
 
-* Fixes the case where you have the `python-redis` module and the check will run with default host/port even if you don't have any redis configuration.
+* Fixes the case where you have the `python-redis` module and the check will run with default host/port even if you don't have any redis configuration. Fixes case [#200](https://github.com/DataDog/dd-agent/issues/200).
 
 ## [v 3.1.6](https://github.com/DataDog/dd-agent/compare/3.1.5...3.1.6) (minor) - 2012.09.27
 
