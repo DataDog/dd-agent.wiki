@@ -1,3 +1,10 @@
+## [v 3.2.0](https://github.com/DataDog/dd-agent/compare/3.1.7...3.2.0) (major) - 2012.10.05
+
+### New Features
+
+* Add new AgentCheck interface for all future checks.
+* Split checks and configuration with `checks.d`/`conf.d`.
+
 ## [v 3.1.7](https://github.com/DataDog/dd-agent/compare/3.1.6...3.1.7) (minor) - 2012.09.28
 
 ### Bug fixes
