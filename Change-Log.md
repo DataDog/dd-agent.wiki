@@ -1,3 +1,9 @@
+## [v 3.2.1](https://github.com/DataDog/dd-agent/compare/3.2.0...3.2.1) (minor) - 2012.10.05
+
+### Bug fixes
+
+* Fixes an issue with duplicate events being created in `checks.d` checks.
+
 ## [v 3.2.0](https://github.com/DataDog/dd-agent/compare/3.1.7...3.2.0) (major) - 2012.10.05
 
 ### New Features
