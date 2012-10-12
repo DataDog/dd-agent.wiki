@@ -1,3 +1,9 @@
+## [v 3.2.2](https://github.com/DataDog/dd-agent/compare/3.2.1...3.2.2) (minor) - 2012.10.05
+
+### Bug fixes
+
+* Fixes an issue with events in checks.d where only events from the last instance would be sent.
+
 ## [v 3.2.1](https://github.com/DataDog/dd-agent/compare/3.2.0...3.2.1) (minor) - 2012.10.05
 
 ### Bug fixes
