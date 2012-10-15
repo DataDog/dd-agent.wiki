@@ -1,3 +1,13 @@
+## [v 3.2.3](https://github.com/DataDog/dd-agent/compare/3.2.2...3.2.3) (minor) - 2012.10.15
+
+### New Features
+
+* Windows support is officially added.
+* Added a SQL Server check.
+* Added an IIS check.
+* Track request_rate in HAProxy.
+* Move DogstatsD to the `datadog-agent-base` package.
+
 ## [v 3.2.2](https://github.com/DataDog/dd-agent/compare/3.2.1...3.2.2) (minor) - 2012.10.05
 
 ### Bug fixes
