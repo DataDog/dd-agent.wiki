@@ -1,6 +1,6 @@
 ## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (minor) - 2012.10.25
 
-### Features
+### New Features
 
 * Added HTTP and TCP Service Checks ([read the docs](http://docs.datadoghq.com/guides/service_checks/))
 * Added the Windows Event Log Integration
