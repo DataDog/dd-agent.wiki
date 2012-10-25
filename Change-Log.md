@@ -1,4 +1,4 @@
-## [v 3.2.4](https://github.com/DataDog/dd-agent/compare/3.2.3...3.2.4) (minor) - 2012.10.25
+## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (minor) - 2012.10.25
 
 ### Features
 
@@ -9,7 +9,8 @@
 
 * Fixed disk space metrics bug
 * Run dogstatsd on older OS's as well.
-* Fixed host aliasing issue. 
+* Fixed host aliasing issue.
+* Use a better query to get the Cacti device name.
 
 ## [v 3.2.3](https://github.com/DataDog/dd-agent/compare/3.2.2...3.2.3) (minor) - 2012.10.15
 
