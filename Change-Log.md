@@ -2,7 +2,7 @@
 
 ### New Features
 
-* Added HTTP and TCP Service Checks ([read the docs](http://docs.datadoghq.com/guides/service_checks/))
+* Added HTTP and TCP Service Checks ([read the docs](http://docs.datadoghq.com/guides/services_checks/))
 * Added the Windows Event Log Integration
 * Use the _much_ faster simplejson library, if it's available, otherwise use the standard json library.
 
