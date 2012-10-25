@@ -4,6 +4,7 @@
 
 * Added HTTP and TCP Service Checks ([read the docs](http://docs.datadoghq.com/guides/service_checks/))
 * Added the Windows Event Log Integration
+* Use the _much_ faster simplejson library, if it's available, otherwise use the standard json library.
 
 ### Bug Fixes
 
@@ -11,6 +12,7 @@
 * Run dogstatsd on older OS's as well.
 * Fixed host aliasing issue.
 * Use a better query to get the Cacti device name.
+* Ensure pup uses the same JSON parsing library as the rest of the application.
 
 ## [v 3.2.3](https://github.com/DataDog/dd-agent/compare/3.2.2...3.2.3) (minor) - 2012.10.15
 
