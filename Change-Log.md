@@ -8,13 +8,16 @@
 * Allow custom `PYTHONPATH` in checks.d config (#227)
 * Added new Redis metrics.
 * Added normalized load, that is load per cpu.
+* Port Apache, NginX and Varnish checks to checks.d.
 
 ### Bug Fixes
 
+* #257 - More useful Apache rates not averaged from the beginning of time.
 * #277 - Run dogstatsd on older debian boxes.
+* #245 - Expire counter values.
+* #261 - Fix Windows checks.d location lookup.
 * Improved dogstatsd performance.
 * Stylistic code improvements.
-* Various windows bug fixes.
 
 ## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (major) - 2012.10.25
 
