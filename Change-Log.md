@@ -1,3 +1,13 @@
+## [v 3.4.0](https://github.com/DataDog/dd-agent/compare/3.2.3...master) (major) - 2012.11.27
+
+### New Features
+
+* 
+### Bug Fixes
+
+* #277 - Run dogstatsd on older debian boxes.
+* 
+
 ## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (major) - 2012.10.25
 
 ### New Features
