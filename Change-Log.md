@@ -16,6 +16,7 @@
 * #277 - Run dogstatsd on older debian boxes.
 * #245 - Expire counter values.
 * #261 - Fix Windows checks.d location lookup.
+* #253 - Sum Dogstream counters.
 * Improved dogstatsd performance.
 * Stylistic code improvements.
 
