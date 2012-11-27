@@ -2,11 +2,18 @@
 
 ### New Features
 
-* 
+* Added FreeBSD support, thanks to @loris.
+* Removed `datadog-agent` and `datadog-agent-base` dependencies. Now you only install one package per machine (instructions are the same).
+* The agent now compresses payloads sent over the wire.
+* Allow custom `PYTHONPATH` in checks.d config (#227)
+* Added new Redis metrics.
+* Added normalized load, that is load per cpu.
+
 ### Bug Fixes
 
 * #277 - Run dogstatsd on older debian boxes.
-* 
+* Improved dogstatsd performance.
+* Stylistic code improvements.
 
 ## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (major) - 2012.10.25
 
