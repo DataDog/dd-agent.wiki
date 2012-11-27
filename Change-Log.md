@@ -14,6 +14,7 @@
 * #277 - Run dogstatsd on older debian boxes.
 * Improved dogstatsd performance.
 * Stylistic code improvements.
+* Various windows bug fixes.
 
 ## [v 3.3.0](https://github.com/DataDog/dd-agent/compare/3.2.3...3.3.0) (major) - 2012.10.25
 
