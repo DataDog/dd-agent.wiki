@@ -54,7 +54,7 @@ In most cases (on linux) you run the agent by installing `datadog-agent`: In tha
 
 3. Allow non-local traffic on `proxy-node` by changing the following line in `/etc/dd-agent/datadog.conf`
 
-    # non_local_traffic: no
+    non_local_traffic: no
 
 should read
 
