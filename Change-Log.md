@@ -12,6 +12,7 @@
 
 ### Bug Fixes
 
+* #290, #291 - disable non-local traffic by default, suppress stack traces in 404s
 * #257 - More useful Apache rates not averaged from the beginning of time.
 * #277 - Run dogstatsd on older debian boxes.
 * #245 - Expire counter values.
