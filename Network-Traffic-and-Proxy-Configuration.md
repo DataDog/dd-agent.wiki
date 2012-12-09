@@ -52,15 +52,8 @@ In most cases (on linux) you run the agent by installing `datadog-agent`: In tha
 
     `curl -v https://app.datadoghq.com/event/stream 2>&1 | grep "200 OK"`
 
-3. Allow non-local traffic on `proxy-node` by changing the following line in `/etc/dd-agent/datadog.conf`
+3. Allow non-local traffic on `proxy-node` by changing the following line in `/etc/dd-agent/datadog.conf`. `# non_local_traffic: no` should read `non_local_traffic: yes`.
 
-    non_local_traffic: no
-
-should read
-
-    non_local_traffic: yes
-
-    
 4. Make sure `proxy-node` can be reached from the other nodes over port 17123. Start the agent on the `proxy-node` and run on the other nodes:
 
     `curl -v http://proxy-node:17123/status 2>&1 | grep "200 OK"`
