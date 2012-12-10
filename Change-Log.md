@@ -3,7 +3,7 @@
 ### New Features
 
 * Added an `info` command  (`sudo /etc/init.d/datadog-agent info`) which prints status info about the agent processes
-* Added an check for [Zookeeper](http://zookeeper.apache.org/).
+* Added a check for [Zookeeper](http://zookeeper.apache.org/).
 
 ### Bug Fixes
 
