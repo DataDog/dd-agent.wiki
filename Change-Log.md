@@ -2,14 +2,14 @@
 
 ### New Features
 
-* Added an `info` command  (`sudo /etc/init.d/datadog-agent info`) which prints status info about the agent processes
+* Added an `info` command  (`sudo /etc/init.d/datadog-agent info`) which prints status info about the agent processes.
 * Added a check for [Zookeeper](http://zookeeper.apache.org/).
 
 ### Bug Fixes
 
-* Fixes packaging bugs introduced in 3.4.0
-* Agents installed with RPM will restart on upgrade (starting with the next version)
-* Fixed normalized counter rounding error
+* Fixes packaging bugs introduced in 3.4.0.
+* Agents installed with RPM will restart on upgrade (starting with the next version).
+* Fixed normalized counter rounding error.
 * By default, don't open ports other than localhost.
 
 
