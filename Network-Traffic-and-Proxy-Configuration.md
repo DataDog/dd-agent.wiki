@@ -30,6 +30,8 @@ If your network configuration restricted outbound traffic, you can choose to pro
 * 17124: optional graphite adapter
 * 17125: local metric frontend, a.k.a. Pup
 
+Starting with version 3.4.0, these ports are available on localhost (127.0.0.1, ::1 and fe80::1 only), unless `non_local_traffic` is set to true.
+
 ## Default Agent Network Traffic
 
 ### RedHat and CentOS 5 (python2.4-based)
