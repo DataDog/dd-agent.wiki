@@ -21,7 +21,7 @@ dogstatsd ---(http)------> |
                          v v
 collector ---(http)---> forwarder ---(https)---> datadoghq
     |
-    >--------(http)---> pup ---(http/17125)----> localhost browser
+    >--------(http)---> pup <---(http/17125)---- localhost browser
 
 ```
 
@@ -53,4 +53,12 @@ The collector also supports the execution of python-based, user-provided checks,
 
 The forwarder listens over HTTP for incoming requests to buffer and forward over HTTPS to Datadog HQ. Bufferring allows for network splits to not affect metric reporting. Metrics will be buffered in memory until a limit in size or number of outstanding requests to send is reached. Afterwards the oldest metrics will be discarded to keep the forwarder's memory footprint manageable.
 
+Interprocess communication is not authenticated or encrypted.
+
 Note that the collector has the ability to send its results directly to Datadog HQ  over HTTPS in case the forwarder is not present, but it cannot buffer results.
+
+# dogstatsd
+
+Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/statsd) metric aggregation daemon. It is used to receive and roll up arbitrary metrics over UDP, thus allowing custom code to be instrumented without adding latency to the mix.
+
+dogstatsd reads
