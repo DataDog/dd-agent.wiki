@@ -67,8 +67,9 @@ dogstatsd accepts unauthenticated datagrams over `udp/8125`. The format of the d
 
     metric_name|type|value|unit|@sample_rate#tags
 
-# pup
+# Pup
 
 You can read more about Pup [here](http://www.datadoghq.com/2012/08/easy-app-metrics-with-pup/)
 
-Pup is a read-only, web application that is designed to be accessed the local server.
+Pup is a read-only, web application that is designed to be accessed the local server. It is designed as an aid to development and debugging, not a full-fledged front-end production service.
+
