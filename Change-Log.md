@@ -13,7 +13,7 @@
 * By default, don't open ports other than localhost.
 
 
-## [v 3.4.0](https://github.com/DataDog/dd-agent/compare/3.3.0...3.4.0) (major) - TBD
+## [v 3.4.0](https://github.com/DataDog/dd-agent/compare/3.3.0...3.4.0) (major) - 2012.11.28
 
 ### New Features
 
