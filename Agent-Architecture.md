@@ -1,0 +1,1 @@
+This page gives you an overview of the agent, what its components are, how they interact with each other and how we collect data on the machine.
