@@ -12,11 +12,24 @@ The agent is composed of 5 major components, all written in Python. Each compone
 4. **pup** (`pup.py`), a simple web-socket frontend to display metrics being collected in real time
 5. **[supervisord](http://supervisord.org/)**, responsible for keeping all previous processes up and running.
 
+```
+graphite  ---(tcp/17124)--->
+                           |
+                           |
+dogstatsd ---(http)------> |
+                         | |
+                         v v
+collector ---(http)---> forwarder ---(https)---> datadoghq
+    |
+    >--------(http)---> pup ---(http/17125)----> localhost browser
+
+```
+
 When running on platforms with Python <= 2.4, only the `collector` and `dogstatsd` are available.
 
 # Supervision, Privileges and Network Ports
 
-**supervisord** runs a master process as root and forks all subprocesses as the user `dd-agent`. The agent configuration resides at `/etc/dd-agent/datadog.conf` and must be readable by `dd-agent`. The recommended permissions on that file are `0600` since it contains your API key and other credentials needed to access metrics (e.g. mysql, postgresql metrics).
+**supervisord** runs a master process as root and forks all subprocesses as the user `dd-agent`. The agent configuration resides at `/etc/dd-agent/datadog.conf` and `/etc/dd-agent/conf.d`. All configuration must be readable by `dd-agent`. The recommended permissions are `0600` since configuration files contain your API key and other credentials needed to access metrics (e.g. mysql, postgresql metrics).
 
 The following ports are open for normal operations:
 
@@ -28,4 +41,16 @@ All listening processes are bound by default to 127.0.0.1 and/or ::1 on v 3.4.1 
 
 # The Collector
 
-This is where all standard metrics 
+This is where all standard metrics are gathered, every 15 seconds. To do so, the collector uses a number of methods:
+
+1. Temporarily `exec`ing standard utilities such as `vmstat`, `mpstat`, `iostat`, `varnishstat` and parsing their results returned over process pipes.
+2. Connecting to applications' monitoring interfaces over tcp and http and parsing their results (e.g. Apache, MySQL, JMX-based applications)
+3. Tailing open files to extract metrics (e.g. nagios, jenkins)
+
+The collector also supports the execution of python-based, user-provided checks, stored in `/usr/share/datadog/agent/checks.d`. User-provided checks must inherit from the `AgentCheck` abstract class defined in [checks/__init__.py](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py).
+
+# The Forwarder
+
+The forwarder listens over HTTP for incoming requests to buffer and forward over HTTPS to Datadog HQ. Bufferring allows for network splits to not affect metric reporting. Metrics will be buffered in memory until a limit in size or number of outstanding requests to send is reached. Afterwards the oldest metrics will be discarded to keep the forwarder's memory footprint manageable.
+
+Note that the collector has the ability to send its results directly to Datadog HQ  over HTTPS in case the forwarder is not present, but it cannot buffer results.
