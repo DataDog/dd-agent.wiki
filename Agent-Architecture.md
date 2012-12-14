@@ -66,3 +66,9 @@ Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/
 dogstatsd accepts unauthenticated datagrams over `udp/8125`. The format of the datagrams is:
 
     metric_name|type|value|unit|@sample_rate#tags
+
+# pup
+
+You can read more about Pup [here](http://www.datadoghq.com/2012/08/easy-app-metrics-with-pup/)
+
+Pup is a read-only, web application that is designed to be accessed the local server.
