@@ -14,6 +14,8 @@ All stable integrations are documented in [Datadog](https://app.datadoghq.com/ac
 
 ## Extending Datadog
 
+First off, read about the [agent architecture](wiki/Agent-Architecture).
+
 We are working on letting you easily extend the Datadog Agent. Right now you can:
 
 * Parse log files to extract and submit your own [metrics](wiki/Log-Parsing) to Datadog.
