@@ -39,6 +39,8 @@ The following ports are open for normal operations:
 
 All listening processes are bound by default to 127.0.0.1 and/or ::1 on v 3.4.1 and greater of the agent. In earlier versions, they were bound to 0.0.0.0 (i.e. all interfaces).
 
+For more advanced network information, see the [Network & Proxy Configuration page](https://github.com/DataDog/dd-agent/wiki/Network-Traffic-and-Proxy-Configuration)
+
 # The Collector
 
 This is where all standard metrics are gathered, every 15 seconds. To do so, the collector uses a number of methods:
@@ -64,4 +66,3 @@ Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/
 dogstatsd accepts unauthenticated datagrams over `udp/8125`. The format of the datagrams is:
 
     metric_name|type|value|unit|@sample_rate#tags
-
