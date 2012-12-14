@@ -61,4 +61,7 @@ Note that the collector has the ability to send its results directly to Datadog 
 
 Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/statsd) metric aggregation daemon. It is used to receive and roll up arbitrary metrics over UDP, thus allowing custom code to be instrumented without adding latency to the mix.
 
-dogstatsd reads
+dogstatsd accepts unauthenticated datagrams over `udp/8125`. The format of the datagrams is:
+
+    metric_name|type|value|unit|@sample_rate#tags
+
