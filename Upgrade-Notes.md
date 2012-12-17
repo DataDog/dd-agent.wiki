@@ -1,3 +1,5 @@
+This page details additional notes about Datadog agent versions.
+
 ## 3.4.*
 
 The 3.4* saw a change in the Datadog Agent packaging. Previously the agent was shipped as two or three packages, depending on your operating system. On older operating systems (e.g Centos 5, Debian Lenny), we installed `datadog-agent-base` and `datadog-agent-lib`. On newer operating systems (e.g. Ubuntu Lucid, Centos 6) we installed `datadog-agent`, `datadog-agent-base` and `datadog-agent-lib`.
