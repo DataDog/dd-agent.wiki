@@ -17,3 +17,5 @@ This split caused some upgrading issues for some users. This section notes those
 
 - error running yum upgrade
    - Run `yum remove datadog-agent datadog-agent-base datadog-agent-lib -y` and then re-install the `datadog-agent` or `datadog-agent-base`
+
+Apologies for any confusion caused with this release.
