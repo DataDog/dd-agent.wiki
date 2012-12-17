@@ -1,3 +1,14 @@
+## [v 3.4.2](https://github.com/DataDog/dd-agent/compare/3.4.1...3.4.2) (minor)
+
+### New Features
+
+* Added a new JMS 
+
+### Bug Fixes
+
+* Create `/etc/dd-agent/conf.d` on install
+* Reduce verbosity of the logs
+
 ## [v 3.4.1](https://github.com/DataDog/dd-agent/compare/3.4.0...3.4.1) (minor)
 
 ### New Features
