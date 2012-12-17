@@ -4,7 +4,7 @@ The 3.4* saw a change in the Datadog Agent packaging. Previously the agent was s
 
 As of 3.4.*, you should only have to install one Datadog package per machine. On older os's install `datadog-agent-base`, on newer OS's install `datadog-agent`. 
 
-This split caused some upgrading issues for some users. This section notes those cases and provides workarounds. In particular:
+This split unfortunately had some bugs and caused some upgrading issues for some users. This section notes those cases and provides workarounds. In particular:
 
 ### Debian
 
@@ -18,4 +18,4 @@ This split caused some upgrading issues for some users. This section notes those
 - error running yum upgrade
    - Run `yum remove datadog-agent datadog-agent-base datadog-agent-lib -y` and then re-install the `datadog-agent` or `datadog-agent-base`
 
-Apologies for any confusion caused with this release.
+Apologies for any confusion caused with this release. And thanks for your patience and the incredibly helpful bug reports.
