@@ -2,7 +2,8 @@
 
 ### New Features
 
-* Added a new JMS 
+* Check multiple Cassandra, Tomcat and Solr instances per host
+* Added a `JMXCheck` base class which can be used to easily track metrics from services that support JMX.
 
 ### Bug Fixes
 
