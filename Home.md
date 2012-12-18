@@ -20,3 +20,7 @@ We are working on letting you easily extend the Datadog Agent. Right now you can
 
 * Parse log files to extract and submit your own [metrics](wiki/Log-Parsing) to Datadog.
 * Parse log files to extract and submit your own [events](wiki/Log-Parsing#event) to Datadog.
+
+## OS-specific Notes
+
+* [SmartOS](wiki/SmartOS)
