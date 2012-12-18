@@ -18,7 +18,7 @@ First off, read about the [agent architecture](wiki/Agent-Architecture).
 
 We are working on letting you easily extend the Datadog Agent. Right now you can:
 
-* Write your own custom plugins called [Agent Checks](http://docs.datadoghq.com/guides/agent_checks/)
+* Write your own custom plugins called [Agent Checks](http://docs.datadoghq.com/guides/agent_checks/).
 * Parse log files to extract and submit your own [metrics and events](http://docs.datadoghq.com/guides/logs/) to Datadog.
 
 ## OS-specific Notes
