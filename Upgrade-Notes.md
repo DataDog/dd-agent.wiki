@@ -28,6 +28,7 @@ This split unfortunately had some bugs and caused some upgrading issues for some
 If you get an error running `apt-get upgrade`, usually running it a second time is enough to fix it. If that is insufficient run:
 
     sudo apt-get remove datadog-agent datadog-agent-base datadog-agent-lib
+    sudo apt-get install datadog-agent # (or -base in case of python 2.4)
 
 and then re-install the appropriate package `datadog-agent-base` (python-2.4) or `datadog-agent` (python-2.6).
 
