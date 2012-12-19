@@ -1,8 +1,8 @@
 Welcome to the wiki of [Datadog](http://www.datadoghq.com)'s agent.
 
-The current version is **3.4.2**. See our [Change Log](wiki/Change-Log) for details.
+The current version is **3.4.2**. See our [Change Log](wiki/Change-Log) for details and our [Upgrade Notes](wiki/Upgrade-Notes).
 
-## Installing & Configuration
+## Installing & Configuring
 
 * Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings#agent).
 * Want to what kind of traffic to expect from the agent? Want to proxy all agent traffic through one agent? [Network Traffic and Proxy Configuration](wiki/Network-Traffic-and-Proxy-Configuration) is for you.
