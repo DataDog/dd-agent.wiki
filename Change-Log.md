@@ -2,9 +2,9 @@
 
 ### Bug fixes
 
-* Fix memory leaks in memcache check (#278)
-* Fix umask issue (#293)
-* Fix bad error message in CentOS 5 installation (#320)
+* Fix memory leaks in memcache check ([#278](https://github.com/DataDog/dd-agent/issues/278))
+* Fix umask issue ([#293](https://github.com/DataDog/dd-agent/issues/293))
+* Fix bad error message in CentOS 5 installation ([#320](https://github.com/DataDog/dd-agent/issues/320))
 
 ## [v 3.4.2](https://github.com/DataDog/dd-agent/compare/3.4.1...3.4.2) (minor)
 
