@@ -1,3 +1,11 @@
+## [v 3.4.3](https://github.com/DataDog/dd-agent/compare/3.4.2...3.4.3) (minor)
+
+### Bug fixes
+
+* Fix memory leaks in memcache check (#278)
+* Fix umask issue (#293)
+* Fix bad error message in CentOS 5 installation (#320)
+
 ## [v 3.4.2](https://github.com/DataDog/dd-agent/compare/3.4.1...3.4.2) (minor)
 
 **If you're having issues upgrading, please read the [upgrade notes](https://github.com/DataDog/dd-agent/wiki/Upgrade-Notes)**
