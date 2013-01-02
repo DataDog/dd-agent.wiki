@@ -1,3 +1,11 @@
+## [v 3.4.3](https://github.com/DataDog/dd-agent/compare/3.4.3...3.4.4) (minor)
+
+### Bug fixes
+
+* Fix memory leaks in redis check, and potentially in custom checks.d checks that supply duplicate tags ([#325](https://github.com/DataDog/dd-agent/issues/325))
+* Fix mongo auth issue ([#318](https://github.com/DataDog/dd-agent/issues/318))
+* Add configurable socket timeout to zookeeper check ([#310](https://github.com/DataDog/dd-agent/issues/310))
+
 ## [v 3.4.3](https://github.com/DataDog/dd-agent/compare/3.4.2...3.4.3) (minor)
 
 ### Bug fixes
