@@ -40,14 +40,14 @@ Starting with version 3.4.0, these ports are available on localhost (127.0.0.1, 
 
 If you run CentOS 5 you can run the agent by simply installing `datadog-agent-base`. In this case traffic flows like this:
 
-    datadog-agent-base --(https)--> https://app.datadoghq.com
+    datadog-agent --(https)--> https://app.datadoghq.com
 
 
 ### Debian, Ubuntu, Mac OS X (python2.6-based)
 
 In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
 
-    datadog-agent-base --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
+    datadog-agent --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
 
 ## Using datadog-agent as a Proxy
 
