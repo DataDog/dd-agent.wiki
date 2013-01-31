@@ -11,13 +11,13 @@
 * New System Metrics: `system.mem.pct_usable` and `system.swap.pct_free` ([#334](https://github.com/DataDog/dd-agent/pull/334))
 * SmartOS support (see [the agent setup page](https://app.datadoghq.com/account/settings#agent))
 * Invoke custom emitters from the forwarder, instead of the agent, to capture statsd output ([#271](https://github.com/DataDog/dd-agent/pull/272). Thanks to @charles-dyfis-net) 
+* Allow strings to be elements in dogstatsd sets ([#300](https://github.com/DataDog/dd-agent/issues/326))
 
 ### Bug fixes
 
 * Limit the number of threads used by service checks ([#351](https://github.com/DataDog/dd-agent/issues/351))
 * Better JMX performance ([#313](https://github.com/DataDog/dd-agent/issues/313), [#348](https://github.com/DataDog/dd-agent/issues/348))
 * Fix names of some Apache metrics ([#326](https://github.com/DataDog/dd-agent/issues/326))
-* Allow strings to be elements in dogstatsd sets ([#300](https://github.com/DataDog/dd-agent/issues/326))
 
 ## [v 3.4.4](https://github.com/DataDog/dd-agent/compare/3.4.3...3.4.4) (minor)
 
