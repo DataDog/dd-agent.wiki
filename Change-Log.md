@@ -2,7 +2,7 @@
 
 ### New features
 
-* Logging overhaul: Consistent locations in /var/log/datadog/, defaults to INFO level ([#297](https://github.com/DataDog/dd-agent/pull/297))
+* Logging overhaul: Consistent locations in `/var/log/datadog/`, defaults to INFO level ([#297](https://github.com/DataDog/dd-agent/pull/297))
 * Add more memcached metrics ([#283](https://github.com/DataDog/dd-agent/pull/283)). Thanks to @jkoppe
 * RabbitMQ integration ([#330](https://github.com/DataDog/dd-agent/pull/330)). Thanks to @brettlangdon
 * Riak integration ([#332](https://github.com/DataDog/dd-agent/pull/332)). Thanks to @stefan-mees
