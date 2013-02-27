@@ -1,3 +1,10 @@
+## [v 3.5.1](https://github.com/DataDog/dd-agent/compare/3.5.0...3.5.1) (minor)
+This is a **RedHat-only** release.
+
+### Bug fixes
+
+* Fix dogstatsd crash on RedHat 5.x and its derivatives ([#381](https://github.com/DataDog/dd-agent/pull/381))
+
 ## [v 3.5.0](https://github.com/DataDog/dd-agent/compare/3.4.4...3.5.0) (major)
 
 ### New features
