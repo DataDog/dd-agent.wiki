@@ -1,5 +1,10 @@
 This page details additional notes about Datadog agent versions.
 
+# 3.5.x
+
+* From 3.4.1 and newer, simply upgrade using your package manager.
+* From 3.4.0 and older, see instructions for 3.4.x below.
+
 # 3.4.x
 
 ## Description
