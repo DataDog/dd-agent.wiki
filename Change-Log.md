@@ -1,3 +1,21 @@
+## [v 3.6.0](https://github.com/DataDog/dd-agent/compare/3.5.1...3.6.0) (major)
+
+### New features
+
+* Allows the agent to connect behind a proxy ([#377](https://github.com/DataDog/dd-agent/pull/377))
+* Port MongoDB to checks.d ([#397](https://github.com/DataDog/dd-agent/pull/397))
+* Add more network metrics ([#396](https://github.com/DataDog/dd-agent/pull/396))
+* Add Lighttpd check ([#385](https://github.com/DataDog/dd-agent/pull/385))
+* Added config option to allow pup to bind to a specific interface ([#394](https://github.com/DataDog/dd-agent/pull/394)). Thanks to @shamada-kuuluu
+* Add a partial response in HTTP Check ([#375](https://github.com/DataDog/dd-agent/pull/375)). Thanks to @dcrosta
+* Update the WMI check to checks.d with further configuration ([#359](https://github.com/DataDog/dd-agent/pull/359))
+* More reliable and consistent host-name detection ([84e715c](https://github.com/DataDog/dd-agent/commit/84e715c90d806f92667640d5647bc07194b36d71))
+
+### Bug fixes
+* Better retry handling for JMX checks ([#369](https://github.com/DataDog/dd-agent/issues/369))
+* Fix JMX Python 2.4 support
+([#401](https://github.com/DataDog/dd-agent/issues/401))
+
 ## [v 3.5.1](https://github.com/DataDog/dd-agent/compare/3.5.0...3.5.1) (minor)
 This is a **RedHat-only** release.
 
