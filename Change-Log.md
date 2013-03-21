@@ -1,4 +1,18 @@
-## [v 3.6.0](https://github.com/DataDog/dd-agent/compare/3.5.1...3.6.0) (major)
+## [v 3.6.1](https://github.com/DataDog/dd-agent/compare/3.6.0...3.6.1) (minor) - 2013.03.21
+
+### New features
+* Port Jenkins to checks.d
+* Lighttpd check now supports Lighttpd 2.0 ([#412](https://github.com/DataDog/dd-agent/pull/412)) (Thanks to [@brettlangdon](https://github.com/brettlangdon))
+* Additional configurable checks.d directory ([#413](https://github.com/DataDog/dd-agent/pull/413)) (Thanks to [@brettlangdon](https://github.com/brettlangdon))
+
+
+### Bug fixes
+* Better Jenkins check performance (reduce CPU consumption) ([#402](https://github.com/DataDog/dd-agent/issues/402))
+* Fix Graphite listener ([#415](https://github.com/DataDog/dd-agent/issues/415))
+* Less logging for pup ([#414](https://github.com/DataDog/dd-agent/issues/414))
+
+
+## [v 3.6.0](https://github.com/DataDog/dd-agent/compare/3.5.1...3.6.0) (major) - 2013.03.13
 
 ### New features
 
