@@ -1,3 +1,18 @@
+## [v 3.6.2](https://github.com/DataDog/dd-agent/compare/3.6.1...3.6.2) (minor) - 2013.04.05
+
+### New features
+* Port MySQL to checks.d ([#408](https://github.com/DataDog/dd-agent/pull/408)) (Thanks to [@CaptTofu](https://github.com/CaptTofu))
+* Add KyotoTycoon Check ([#426](https://github.com/DataDog/dd-agent/pull/426)) (Thanks to [@dcrosta](https://github.com/dcrosta))
+* Add command line option to run a particular agent check ([#408](https://github.com/DataDog/dd-agent/pull/417)) 
+
+### Bug fixes
+* Force include elementtree.ElementTree in Windows install ([#423](https://github.com/DataDog/dd-agent/issues/423))
+* Fix elasticsearch check for version < 0.19 ([#419](https://github.com/DataDog/dd-agent/issues/419))
+* Disable HAProxy events by default
+* Aggregate RabbitMq Metrics over queues and nodes
+* Better hostname detection
+* Fix broken json serialization in centos5 ([#422](https://github.com/DataDog/dd-agent/issues/422))
+
 ## [v 3.6.1](https://github.com/DataDog/dd-agent/compare/3.6.0...3.6.1) (minor) - 2013.03.21
 
 ### New features
