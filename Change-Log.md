@@ -1,3 +1,10 @@
+## [v 3.6.3](https://github.com/DataDog/dd-agent/compare/3.6.2...3.6.3) (minor) - 2013.04.14
+
+### Bug fixes
+* Customizable field names for cacti check ([#404](https://github.com/DataDog/dd-agent/issues/404))
+* Enable replication monitoring by default for old style check configuration for mysql
+* Always collect metrics for config specified queues/nodes for rabbitmq
+
 ## [v 3.6.2](https://github.com/DataDog/dd-agent/compare/3.6.1...3.6.2) (minor) - 2013.04.05
 
 ### New features
