@@ -63,13 +63,10 @@ Note that the collector has the ability to send its results directly to Datadog 
 
 Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/statsd) metric aggregation daemon. It is used to receive and roll up arbitrary metrics over UDP, thus allowing custom code to be instrumented without adding latency to the mix.
 
-dogstatsd accepts unauthenticated datagrams over `udp/8125`. The format of the datagrams is:
-
-    metric_name|type|value|unit|@sample_rate#tags
+Learn more about dogstatsd in our [documentation](http://docs.datadoghq.com/guides/dogstatsd/).
 
 # Pup
 
 You can read more about Pup [here](http://www.datadoghq.com/2012/08/easy-app-metrics-with-pup/)
 
 Pup is a read-only, web application that is designed to be accessed the local server. It is designed as an aid to development and debugging, not a full-fledged front-end production service.
-
