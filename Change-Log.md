@@ -1,3 +1,9 @@
+## [v 3.6.4](https://github.com/DataDog/dd-agent/compare/3.6.3...3.6.4) (minor, Windows only) - 2013.04.25
+
+### Bug fixes
+* IIS: Use Total metrics and calculate rates in the Agent instead of using PerSec metrics. ([#465](https://github.com/DataDog/dd-agent/pull/465))
+* IIS: Optionally give a list of sites to pull metrics from, defaulting to all.
+
 ## [v 3.6.3](https://github.com/DataDog/dd-agent/compare/3.6.2...3.6.3) (minor) - 2013.04.14
 
 ### Bug fixes
