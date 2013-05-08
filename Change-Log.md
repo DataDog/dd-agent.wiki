@@ -1,3 +1,23 @@
+## [v 3.7.0](https://github.com/DataDog/dd-agent/compare/3.6.4...3.7.0) (major) - 2013.05.08
+
+### New Features
+* Restart the agent if it uses too much memory ([#426](https://github.com/DataDog/dd-agent/pull/429)) (Thanks to [@echohead](https://github.com/echohead))
+* Port Memcache to checks.d ([#390](https://github.com/DataDog/dd-agent/pull/439))
+* Add a process memory check ([#434](https://github.com/DataDog/dd-agent/pull/434)) (Thanks to [@mastrolinux](https://github.com/mastrolinux))
+* Add a gearman check ([#435](https://github.com/DataDog/dd-agent/pull/429)) (Thanks to [@CaptTofu](https://github.com/CaptTofu))
+* Add a Web Info Page to check the status of the agent (http://localhost:17125/status) ([#483](https://github.com/DataDog/dd-agent/pull/483))
+* Create an info page for the source install ([#481](https://github.com/DataDog/dd-agent/pull/481))
+* Add a “warning” method to the AgentCheck class that will display warnings in the info page 
+
+
+### Bug fixes
+* Customizable Java directory for JMX Checks ([#472](https://github.com/DataDog/dd-agent/issues/472))
+* Do not try to write logs in /var/log when using the source install
+([#478](https://github.com/DataDog/dd-agent/issues/478))
+* Use a Unix socket in supervisor for the source installation
+* Display more information when the agent stops because there is no valid hostname
+([#475](https://github.com/DataDog/dd-agent/issues/475))
+
 ## [v 3.6.4](https://github.com/DataDog/dd-agent/compare/3.6.3...3.6.4) (minor, Windows only) - 2013.04.25
 
 ### Bug fixes
