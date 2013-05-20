@@ -1,5 +1,3 @@
-If your network configuration restricted outbound traffic, you can choose to proxy all agent traffic through one or several agents that have more permissive outbound policies.
-
 ## Network Security
 
 1. **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
@@ -28,12 +26,15 @@ If your network configuration restricted outbound traffic, you can choose to pro
 
 ## Open Ports
 
-* 17123: agent forwarder, used to buffer traffic in case of network splits between the agent and Datadog
+* 17123: agent forwarder, used to buffer traffic in case of network
+  splits between the agent and Datadog
 * 17124: optional graphite adapter
 * 17125: local metric frontend, a.k.a. Pup
 * 8125: dogstatsd
 
-Starting with version 3.4.0, these ports are available on localhost (127.0.0.1, ::1 and fe80::1 only), unless `non_local_traffic` is set to true.
+Starting with version 3.4.0, these ports are available on localhost
+(127.0.0.1, ::1 and fe80::1 only), unless `non_local_traffic` is set
+to true.
 
 ## Default Agent Network Traffic
 
@@ -43,30 +44,12 @@ If you run CentOS 5 you can run the agent by simply installing `datadog-agent-ba
 
     datadog-agent --(https)--> https://app.datadoghq.com
 
-
 ### Debian, Ubuntu, Mac OS X (python2.6-based)
 
 In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
 
     datadog-agent --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
 
-## Using datadog-agent as a Proxy
+## Using Proxies
 
-1. Designate one node **that runs datadog-agent** as the proxy. In this example assume that the proxy name is `proxy-node`. This node **must** be able to reach https://app.datadoghq.com.
-2. Verify SSL connectivity on `proxy-node`
-
-    `curl -v https://app.datadoghq.com/event/stream 2>&1 | grep "200 OK"`
-
-3. Allow non-local traffic on `proxy-node` by changing the following line in `/etc/dd-agent/datadog.conf`. `# non_local_traffic: no` should read `non_local_traffic: yes`.
-
-4. Make sure `proxy-node` can be reached from the other nodes over port 17123. Start the agent on the `proxy-node` and run on the other nodes:
-
-    `curl -v http://proxy-node:17123/status 2>&1 | grep "200 OK"`
-
-5. Update non-proxy nodes to forward to `proxy-node`. Simply change the following line in `/etc/dd-agent/datadog.conf` from:
-
-    `dd_url: https://app.datadoghq.com`
-to
-    `dd_url: http://proxy-node:17123`
-
-6. Verify on the [Infrastructure page](https://app.datadoghq.com/infrastructure#overview) that all nodes report data to Datadog.
+For a detailed configuration guide on proxy setup, head over to [Proxy Configuration](Proxy-Configuration).
