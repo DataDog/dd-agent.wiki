@@ -68,7 +68,7 @@ in your network and you wish to proxy a large number of agents.
 
 We assume that HAProxy is installed on a host that has connectivity to
 Datadog. You can use the following configuration file if you do not
-have you can use already.
+already have it configured.
 
 ```
 # Basic configuration
