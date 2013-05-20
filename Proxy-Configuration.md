@@ -7,7 +7,7 @@ permissive outbound policies.
 You have a few options to send traffic to Datadog over SSL/TLS for
 hosts that are not directly connected to the internet.
 
-1. Using the agent as a proxy (**up to 16 agents** per proxy)
+1. Using the agent as a proxy (for **up to 16 agents** per proxy)
 2. Using a web proxy (e.g. Squid, Microsoft Web Proxy) that is already deployed in your network
 3. Using HAProxy (if you want to proxy **more than 16-20 agents** through the
 same proxy)
@@ -60,6 +60,9 @@ solution offering proxying for TCP and HTTP applications. While
 HAProxy is usually used as a load balancer to distribute incoming
 requests to pools servers, you can also use it to proxy agent traffic
 to Datadog from hosts that have no outside connectivity.
+
+This is the best option if you do not have a web proxy readily available
+in your network and you wish to proxy a large number of agents.
 
 `agent ---> haproxy ---> Datadog`
 
