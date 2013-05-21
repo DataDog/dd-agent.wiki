@@ -1,3 +1,21 @@
+## [v 3.7.1](https://github.com/DataDog/dd-agent/compare/3.7.0...3.7.1) (minor) - 2013.05.21
+
+### New Features
+* Add basic auth support for apache check
+([#410](https://github.com/DataDog/dd-agent/issues/410))
+* Support any redis parameter during the connection
+([#276](https://github.com/DataDog/dd-agent/issues/276))
+* Better launching script for source install
+
+### Bug fixes
+* Fix process check (Missing import and support version 0.4 of psutil) ([#502](https://github.com/DataDog/dd-agent/issues/502))
+* Fix JVM Heap issue when launching java process ( Disable memory consumption watcher by default) ([#507](https://github.com/DataDog/dd-agent/issues/507))
+* Info page shows errors when failing to initialize a check.d ([#427](https://github.com/DataDog/dd-agent/issues/427))
+* Added file option to supervisorctl stop arg too 
+([#498](https://github.com/DataDog/dd-agent/pull/498)) (Thanks to [@mastrolinux](https://github.com/mastrolinux))
+* Fix mysql version detection
+([#501](https://github.com/DataDog/dd-agent/issues/501))
+
 ## [v 3.7.0](https://github.com/DataDog/dd-agent/compare/3.6.4...3.7.0) (major) - 2013.05.08
 
 ### New Features
