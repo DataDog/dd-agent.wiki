@@ -1,3 +1,8 @@
+## [v 3.7.2](https://github.com/DataDog/dd-agent/compare/3.7.1...3.7.2) (minor) - 2013.05.22
+
+### Bug fixes
+* Fix redis check when used with additional tags ([#515](https://github.com/DataDog/dd-agent/issues/515))
+
 ## [v 3.7.1](https://github.com/DataDog/dd-agent/compare/3.7.0...3.7.1) (minor) - 2013.05.21
 
 ### New Features
