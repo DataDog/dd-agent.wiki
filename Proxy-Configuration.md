@@ -130,7 +130,7 @@ hostname.
 
 To do that you need to edit the supervisor configuration found at:
 * `/etc/dd-agent/supervisor_ddagent.conf` on debian-based systems
-* `/etc/dd-agent/` on redhat-based systems
+* `/etc/dd-agent/supervisor.conf` on redhat-based systems
 * `/opt/local/datadog/supervisord/supervisord.conf` on SmartOS
 * `/usr/local/etc/datadog/supervisord/supervisord.conf` on FreeBSD
 * `~/.datadog-agent/supervisord/supervisord.conf` on Mac OS X
