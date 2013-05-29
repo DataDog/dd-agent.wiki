@@ -63,6 +63,9 @@ The decision to notify or not is based on the past check history. To mimic Nagio
 ### Who to notify
 For the initial implementation, the mapping between a check and a recipient is initially statically defined in the configuration of the scheduler.
 
+### How notifications are sent
+Since notifications are Datadog events and to have as little coupling as possible between the Scheduler and the rest of the agent, events are sent to `dogstatsd`.
+
 ```yaml
 notifications
   # default notification route
