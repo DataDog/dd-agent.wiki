@@ -51,6 +51,8 @@ The 2 basic questions that this part answers are:
 1. Whether to notify
 2. Who to notify (and what to say)
 
+Notifications are created as Datadog events.
+
 ### Whether to notify
 The decision to notify or not is based on the past check history. To mimic Nagios behavior, up to the last 4 results are maintained (ok -> fail -> fail -> fail -> notify). This logic should be nicely self-contained and only rely on access to the check history.
 
@@ -65,7 +67,7 @@ notifications
   - checks:
     - check_name: @me @you this is bad
     - check_name: @someoneelse fix this
-    - check_path: @yetanotherperson check by path
+    - check_path: @pagerduty check by path
 ```
 
 To effect any change, simply restart the collector.
@@ -73,7 +75,6 @@ To effect any change, simply restart the collector.
 In future versions, this mapping will be dynamically controlled from our servers so that notification routes can be updated without changing the configuration.
 
 ## Configuration
-
 Here is an example of `scheduler.conf`
 
 ```yaml
@@ -102,3 +103,27 @@ notifications:
 ```
 
 # Nagios Checks
+
+Nagios checks return results like this:
+
+```
+OK - load average: 0.44, 0.17, 0.13|load1=0.440;2.000;3.000;0; load5=0.170;2.000;3.000;0; load15=0.130;2.000;3.000;0; 
+```
+
+```
+WARNING - load average: 0.85, 0.27, 0.16|load1=0.850;0.100;1.000;0; load5=0.270;0.100;1.000;0; load15=0.160;0.100;1.000;0; 
+```
+
+The Scheduler destructures these results into 2 distinct parts:
+
+1. the event part (before the |)
+2. the metrics part (after the |)
+
+The event part is turned into a check result, complete with status and message. Notifications will be based on events.
+
+The metrics part is turned into individual metrics, prefixed with `nagios`.
+
+In the examples above we would have:
+
+1. event: status=ok, message='load average: 0.44, 0.17, 0.13'
+2. metrics: nagios.load1=0.44, nagios.load5=0.17, nagios.load15=0.13
