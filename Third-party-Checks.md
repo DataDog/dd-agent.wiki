@@ -39,7 +39,11 @@ All values can be configured via `scheduler.conf`.
 The scheduler itself wakes up every few seconds or so to update the schedule.
 
 ## Runtime
-Each check is expected to be self-contained, i.e. checks should not have external dependencies that they cannot resolve themselves. The environment is set up anew and torn down after execution. **No arguments** are passed from the Scheduler to the check, **no environment variables** are set prior to execution. Similarly, signals sent by the check are trapped by the Scheduler.
+Each check is expected to be self-contained, i.e. checks should not have external dependencies that they cannot resolve themselves. The environment is set up anew and torn down after execution.
+
+1. **No arguments** are passed from the Scheduler to the check.
+2. **No environment variables** are set prior to execution.
+3. Signals sent by the check are **trapped** by the Scheduler.
 
 Files, locks, etc. created by the check should be managed by the check itself. The Scheduler does not track any resource used by the check (files, network connections, etc.)
 
