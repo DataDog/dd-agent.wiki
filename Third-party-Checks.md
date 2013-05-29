@@ -55,18 +55,50 @@ The 2 basic questions that this part answers are:
 The decision to notify or not is based on the past check history. To mimic Nagios behavior, up to the last 4 results are maintained (ok -> fail -> fail -> fail -> notify). This logic should be nicely self-contained and only rely on access to the check history.
 
 ### Who to notify
-The mapping between a check and a recipient is initially statically defined in the configuration of the scheduler.
+For the initial implementation, the mapping between a check and a recipient is initially statically defined in the configuration of the scheduler.
 
 ```yaml
-- notifications
+notifications
   # default notification route
   - default: @me @you
   # per-check notifications if needed
   - checks:
     - check_name: @me @you this is bad
     - check_name: @someoneelse fix this
+    - check_path: @yetanotherperson check by path
 ```
 
+To effect any change, simply restart the collector.
+
+In future versions, this mapping will be dynamically controlled from our servers so that notification routes can be updated without changing the configuration.
+
 ## Configuration
+
+Here is an example of `scheduler.conf`
+
+```yaml
+core:
+  - schedule:
+    - period: 60s
+    - ttl: 10s
+    - quiet: 45s
+    - timeout: 3s
+
+checks:
+  - locations:
+    - /opt/datadog/checks:
+      - glob: *
+    - /usr/share/nagios/plugins/:
+      - glob: check*mysql
+
+notifications:
+  # default notification route
+  - default: @me @you
+  # per-check notifications if needed
+  - checks:
+    - check_name: @me @you this is bad
+    - check_name: @someoneelse fix this
+    - check_path: @yetanotherperson check by path
+```
 
 # Nagios Checks
