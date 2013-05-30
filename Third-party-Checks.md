@@ -34,11 +34,10 @@ will create a Datadog event with the appropriate content. Usually this
 is done when the status changes but any provision to not notify on
 transient errors or on flapping states.
 
-## Relationship to the other agent processes To provide more isolation
-and still take advantage of shared code, the collector forks into a
-separate process at start time. This new process is called `bernard`.
-When the collector exits it sends a signal to `bernard` to
-initiate termination.
+## Relationship to the other agent processes
+
+To provide more isolation and still take advantage of shared code, the
+this new process, called `bernard` is meant be standalone.
 
 `bernard` shares the same configuration as the collector but only
 communicates events and metrics to `dogstatsd`. `dogstatsd` will in
