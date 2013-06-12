@@ -5,7 +5,7 @@ The current version is **3.7.2**. See our [Change Log](wiki/Change-Log) for deta
 ## Installing & Configuring
 
 * Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings#agent).
-* Want to what kind of traffic to expect from the agent? Want to proxy all agent traffic through one agent? [Network Traffic and Proxy Configuration](wiki/Network-Traffic-and-Proxy-Configuration) is for you.
+* Want to what kind of traffic to expect from the Agent? Want to proxy all agent traffic through one agent? [Network Traffic and Proxy Configuration](wiki/Network-Traffic-and-Proxy-Configuration) is for you.
 
 ## Feeding Datadog with...
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
