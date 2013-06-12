@@ -1,4 +1,4 @@
-Welcome to the wiki of [Datadog](http://www.datadoghq.com)'s agent.
+Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
 
 The current version is **3.7.2**. See our [Change Log](wiki/Change-Log) for details and our [Upgrade Notes](wiki/Upgrade-Notes).
 
