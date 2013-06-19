@@ -1,4 +1,4 @@
-## [v 3.8.0](https://github.com/DataDog/dd-agent/compare/3.7.2...3.8.0) (major) - 2013.07.19
+## [v 3.8.0](https://github.com/DataDog/dd-agent/compare/3.7.2...3.8.0) (major) - 2013.06.19
 
 ### New Features
 * Add status command to Debian
