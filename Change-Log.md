@@ -1,3 +1,19 @@
+## [v 3.8.0](https://github.com/DataDog/dd-agent/compare/3.7.2...3.8.0) (major) - 2013.07.19
+
+### New Features
+* Add status command to Debian
+* Debian version now uses its own supervisor config instead of using the system config
+* Add `-v` option to info command, which currently gives stack traces for errors that occurred during checks
+* Add I/O metrics to OS X ([#131](https://github.com/DataDog/dd-agent/issues/131))
+
+### Bug fixes
+* Log exception when dogstatsd server fails to start
+([#480](https://github.com/DataDog/dd-agent/issues/480))
+* Fix `Error: Invalid user name dd-agent` appearing during source install ([#521](https://github.com/DataDog/dd-agent/issues/521))
+* Debian and Red Hat init.d scripts now verify that `/etc/dd-agent/datadog.conf` is present before launching supervisor([#544](https://github.com/DataDog/dd-agent/issues/544))
+* Fix AttributeErrors for `timeout_event` and `status_code_event` in Riak check ([#546](https://github.com/DataDog/dd-agent/pull/546))
+
+
 ## [v 3.7.2](https://github.com/DataDog/dd-agent/compare/3.7.1...3.7.2) (minor) - 2013.05.22
 
 ### Bug fixes
