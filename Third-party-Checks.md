@@ -60,7 +60,7 @@ Each check has its own schedule configuration.
 or a smaller period if it needs to confirm a state change (need
 $attempts runs to confirm)
 
-All values can be configured via `bernard.conf`.
+All values can be configured via `bernard.yaml`.
 
 
 ## Runtime
@@ -115,7 +115,7 @@ our servers so that notification routes can be updated without
 changing the configuration.
 
 ## Configuration
-Here is an example of `bernard.conf`
+Here is an example of `bernard.yaml`
 
 ```yaml
 core:
