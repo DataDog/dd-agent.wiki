@@ -10,8 +10,7 @@ checks into Datadog events and metrics. Think of it as a pretty
 generic integration that lets you build on what you already have
 deployed.
 
-This document will walk you through the design of this generic
-integration. Contrary to most application-specific integration, there
+Contrary to most application-specific integration, there
 is no emphasis on specific metrics and it does not require custom
 code, simply adherence to a common protocol to communicate between the
 check and the agent.
@@ -92,10 +91,10 @@ Notifications are created as Datadog events.
 
 ### Whether to notify
 
-The decision to notify or not is based on the past check history. To
-mimic Nagios behavior, up to the last 4 results are maintained (ok ->
-fail -> fail -> fail -> notify). This logic is
-self-contained and only rely on access to the check history.
+The decision to notify or not is based on the past check history. 
+The last $attempts+1 results are maintained. If the last $attempts
+results confirm the state change, an event is triggered. This logic 
+is self-contained and only rely on access to the check history.
 
 ### Who to notify
 
