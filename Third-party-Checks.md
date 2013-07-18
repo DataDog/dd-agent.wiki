@@ -53,24 +53,16 @@ of the agent, i.e. it uses `/var/log/datadog/bernard.log` by default
 and can forward messages to `syslog` if desired.
 
 ## Scheduling
-Each check is scheduled to start run:
+Each check has its own schedule configuration.
 
-* every 60 seconds (N1) with a TTL of 10 seconds (N2)
-* at least 45 seconds after the end of the previous run (N3)
-* for no longer than 3 seconds at a time (N4)
-
-N1 and N2 are designed to have periodical events scheduled for
-execution. In case the machine is busy doing actual work, missed
-checks won't execute until there are enough cycles to get them
-started.
-
-N3 and N4 are here as safety valves to prevent `bernard` from
-spinning.
+* run every $period, less if the scheduler is running behind
+* timeout after $timeout
+* reschedule for a longer period if the execution failed
+or a smaller period if it needs to confirm a state change (need
+$attempts runs to confirm)
 
 All values can be configured via `bernard.conf`.
 
-`bernard` checks every few seconds or so to update the
-schedule.
 
 ## Runtime
 
@@ -78,17 +70,16 @@ Each check is expected to be self-contained, i.e. checks should not
 have external dependencies that they cannot resolve themselves. The
 environment is set up anew and torn down after execution.
 
-1. **No arguments** are passed from `bernard` to the check.
-2. **No environment variables** are set prior to execution.
-3. Signals sent by the check are **trapped** by `bernard`.
+1. **No environment variables** are set prior to execution.
+2. Signals sent by the check are **trapped** by `bernard`.
 
 Files, locks, etc. created by the check should be managed by the check
 itself. `bernard` does not track any resource used by the check
 (files, network connections, etc.)
 
 Once the check is forked to execute, it will do so with a timer set to
-terminate the check if more than N seconds have elapsed (wall-clock
-time).
+terminate the check if more than $timeout seconds have elapsed 
+(wall-clock time).
 
 ## Notifications
 
@@ -103,7 +94,7 @@ Notifications are created as Datadog events.
 
 The decision to notify or not is based on the past check history. To
 mimic Nagios behavior, up to the last 4 results are maintained (ok ->
-fail -> fail -> fail -> notify). This logic should be nicely
+fail -> fail -> fail -> notify). This logic is
 self-contained and only rely on access to the check history.
 
 ### Who to notify
@@ -118,18 +109,7 @@ Since notifications are Datadog events and to have as little coupling
 as possible between `bernard` and the rest of the agent, events are
 sent to `dogstatsd`.
 
-```yaml
-notifications
-  # default notification route
-  - default: @me @you
-  # per-check notifications if needed
-  - checks:
-    - check_name: @me @you this is bad
-    - check_name: @someoneelse fix this
-    - check_path: @pagerduty check by path
-```
-
-To effect any change, simply restart the collector.
+To effect any change, simply restart `bernard`.
 
 In future versions, this mapping will be dynamically controlled from
 our servers so that notification routes can be updated without
@@ -140,27 +120,17 @@ Here is an example of `bernard.conf`
 
 ```yaml
 core:
-  - schedule:
-    - period: 60s
-    - ttl: 10s
-    - quiet: 45s
-    - timeout: 3s
-
+  schedule:
+    timeout: 3
+    period: 90
+  notification: "@all"
 checks:
-  - locations:
-    - /opt/datadog/checks:
-      - glob: *
-    - /usr/share/nagios/plugins/:
-      - glob: check*mysql
-
-notifications:
-  # default notification route
-  - default: @me @you
-  # per-check notifications if needed
-  - checks:
-    - check_name: @me @you this is bad
-    - check_name: @someoneelse fix this
-    - check_path: @yetanotherperson check by path
+  - path: /path2/default_checks/
+    attempts: 2
+  - path: /path1/my_checks/
+    timeout: 2
+    period: 50
+    notification: "@my_email Take a look"
 ```
 
 # Nagios Checks
@@ -184,9 +154,9 @@ The event part is turned into a check result, complete with status and
 message. Notifications will be based on events.
 
 The metrics part is turned into individual metrics, prefixed with
-`nagios`.
+`bernard.$check_name`.
 
 In the examples above we would have:
 
 1. event: status=ok, message='load average: 0.44, 0.17, 0.13'
-2. metrics: nagios.load1=0.44, nagios.load5=0.17, nagios.load15=0.13
+2. metrics: bernard.load.load1=0.44, bernard.load.load5=0.17, bernard.load.load15=0.13
