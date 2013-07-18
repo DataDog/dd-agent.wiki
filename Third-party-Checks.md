@@ -114,25 +114,10 @@ In future versions, this mapping will be dynamically controlled from
 our servers so that notification routes can be updated without
 changing the configuration.
 
-## Configuration
-Here is an example of `bernard.yaml`
-
-```yaml
-core:
-  schedule:
-    timeout: 3
-    period: 90
-  notification: "@all"
-checks:
-  - path: /path2/default_checks/
-    attempts: 2
-  - path: /path1/my_checks/
-    timeout: 2
-    period: 50
-    notification: "@my_email Take a look"
-```
-
 # Nagios Checks
+
+
+Currently, Bernard only support Nagios checks.
 
 Nagios checks return results like this:
 
@@ -159,3 +144,31 @@ In the examples above we would have:
 
 1. event: status=ok, message='load average: 0.44, 0.17, 0.13'
 2. metrics: bernard.load.load1=0.44, bernard.load.load5=0.17, bernard.load.load15=0.13
+
+
+# Set up Bernard
+
+## Configuration
+
+`Bernard` is a stand alone process which will run if the `bernard.yaml` file exists 
+and contains the definition of at least one check. 
+
+Each field is describe in `bernard.yaml.example`, here is another example: 
+```yaml
+checks:
+- args: [-H, 10.2.0.25, -w, '200,50%', -c, '1000,80%', -n, '1']
+  filename: /usr/lib/nagios/plugins/check_fping
+- args: [-H, 10.2.0.25, -b, bat_charge=all/ctrl_fw=all/ctrl_driver=all/pdisk_cert=all]
+  filename: /usr/lib/nagios/plugins/snmpcheck/check_openmanage_v3
+- args: [10.2.0.25, '85', '/var:/home:/usr']
+  filename: /usr/lib/nagios/plugins/snmpcheck/disk.pl
+
+core:
+  notification: 'Bernard has something to tell us @all'
+  notify_startup: 'critical'
+  schedule: 
+    attempts: 3 
+    period: 60 
+    timeout: 5
+```
+
