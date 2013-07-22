@@ -162,7 +162,7 @@ checks:
   filename: /usr/lib/nagios/plugins/snmpcheck/check_openmanage_v3
 - args: [10.2.0.25, '85', '/var:/home:/usr']
   filename: /usr/lib/nagios/plugins/snmpcheck/disk.pl
-
+- path: /Users/me/dd-agent/nagios/
 core:
   notification: 'Bernard has something to tell us @all'
   notify_startup: 'critical'
@@ -172,3 +172,35 @@ core:
     timeout: 5
 ```
 
+## Usage
+
+To see the state of `Bernard`, look at the [info page](http://docs.datadoghq.com/guides/basic_agent_usage/).
+It will display the execution status and the result of each check.
+
+Example:
+```
+  Checks
+  ======
+  
+    http_staging: [ok] #1 run is ok
+      HTTP OK: HTTP/1.1 302 Found - 121 bytes in 0.942 second response time
+    load: [ok] #1 run is warning
+      WARNING - load average: 3.06, 3.01, 2.00
+    swap: [invalid_output] #1 run is unknown
+      Failed to parse the output of the check: swap, returncode: 127, output: 
+    tcp_google: [ok] #1 run is ok
+      TCP OK - 0.009 second response time on port 80
+    error: [invalid_output] #1 run is unknown
+      Failed to parse the output of the check: error, returncode: 12, output: fake_wrong_check
+    donotexist: [exception] #1 run is unknown
+      Failed to execute the check: donotexist, exception: [Errno 2] No such file or directory
+```
+
+## Notifications
+
+Notifications appear as event on the event stream. The aggregation is based on the check name.
+
+Example:
+> ### load is warning on server-42
+> WARNING - load average: 3.09, 3.04, 2.77
+> Bernard has something to tell us @all
