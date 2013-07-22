@@ -201,6 +201,8 @@ Example:
 Notifications appear as event on the event stream. The aggregation is based on the check name.
 
 Example:
-> ### load is warning on server-42
+> load is warning on server-42
+> ***
 > WARNING - load average: 3.09, 3.04, 2.77
+>
 > Bernard has something to tell us @all
