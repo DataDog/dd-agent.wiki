@@ -188,7 +188,7 @@ To see the state of `Bernard`, look at the [info page](http://docs.datadoghq.com
 It will display the execution status and the result of each check.
 
 Example:
-```
+```text
 ==================
 Bernard (v 3.99.0)
 ==================
