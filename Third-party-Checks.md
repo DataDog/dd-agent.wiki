@@ -189,6 +189,19 @@ It will display the execution status and the result of each check.
 
 Example:
 ```
+==================
+Bernard (v 3.99.0)
+==================
+
+  Status date: 2013-07-29 13:10:23 (2s ago)
+  Pid: 38726
+  Platform: Darwin-12.4.0-x86_64-i386-64bit
+  Python Version: 2.6.7
+  Logs: <stderr>, syslog:/var/run/syslog
+
+  Schedule count: 15
+  Check count: 15
+
   Checks
   ======
   
