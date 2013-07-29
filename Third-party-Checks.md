@@ -51,10 +51,12 @@ Of course `bernard` uses the same logging infrastructure as the rest
 of the agent, i.e. it uses `/var/log/datadog/bernard.log` by default
 and can forward messages to `syslog` if desired.
 
+
 ## Scheduling
+
 Each check has its own schedule configuration.
 
-* run every $period, less if the scheduler is running behind
+* run every $period, less often if the scheduler is running behind
 * timeout after $timeout
 * reschedule for a longer period if the execution failed
 or a smaller period if it needs to confirm a state change (need
