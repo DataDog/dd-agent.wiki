@@ -155,23 +155,30 @@ In the examples above we would have:
 `Bernard` is a stand alone process which will run if the `bernard.yaml` file exists 
 and contains the definition of at least one check. 
 
-Each field is describe in `bernard.yaml.example`, here is another example: 
+
+
+Here is a description of the `bernard.yaml` structure and the meaning of each field. It can also be found in `bernard.yaml.example`: 
 ```yaml
-checks:
-- args: [-H, 10.2.0.25, -w, '200,50%', -c, '1000,80%', -n, '1']
-  filename: /usr/lib/nagios/plugins/check_fping
-- args: [-H, 10.2.0.25, -b, bat_charge=all/ctrl_fw=all/ctrl_driver=all/pdisk_cert=all]
-  filename: /usr/lib/nagios/plugins/snmpcheck/check_openmanage_v3
-- args: [10.2.0.25, '85', '/var:/home:/usr']
-  filename: /usr/lib/nagios/plugins/snmpcheck/disk.pl
-- path: /Users/me/dd-agent/nagios/
+## Default core configuration. All fields are optional and can be override at the check-level.
 core:
-  notification: 'Bernard has something to tell us @all'
-  notify_startup: 'critical'
-  schedule: 
-    attempts: 3 
-    period: 60 
-    timeout: 5
+  schedule:
+    timeout:  5           # To check will timeout and exit after {timeout} seconds
+    period:  60           # Scheduled once every {period} seconds
+    attempts: 3           # The state change is confirmed only after {attempts} attempts (1 for instant change).
+  notification: ""        # String added in the event body
+  notify_startup: none    # Which state to notify at startup, can be all, warning, critical or none
+
+## Checks configuration example. To run, Bernard need at least one valid check definition. To be defined, a check need at least the `filename` or the `path` option. Other fields are optional. 
+checks:
+- filename: /usr/lib/nagios/plugins/check_http    # Check to execute
+  args: [-H, www.google.com]                      # Arguments passed to the check
+  name: http_google                               # Set check name (displayed in info page and event content). By default, it is based on the filename
+  period: 20                                      # Override core `period` option for this check
+  timeout: 1                                      # Override core `timeout` option for this check
+- path: /Users/me/dd-agent/nagios/                # Create one check per file in the `path` directory
+  attempts: 2                                     # Override core `attempts` option for these checks
+  notify_startup: all                             # Override core `notify_startup` option for these checks
+  notification: "That is not good..."             # Override core `notification` option for these checks
 ```
 
 ## Usage
@@ -184,7 +191,7 @@ Example:
   Checks
   ======
   
-    http_staging: [ok] #1 run is ok
+    http_google: [ok] #1 run is ok
       HTTP OK: HTTP/1.1 302 Found - 121 bytes in 0.942 second response time
     load: [ok] #1 run is warning
       WARNING - load average: 3.06, 3.01, 2.00
