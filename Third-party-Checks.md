@@ -173,9 +173,10 @@ core:
 checks:
 - filename: /usr/lib/nagios/plugins/check_http    # Check to execute
   args: [-H, www.google.com]                      # Arguments passed to the check
-  name: http_google                               # Set check name (displayed in info page and event content). By default, it is based on the filename
   period: 20                                      # Override core `period` option for this check
   timeout: 1                                      # Override core `timeout` option for this check
+  name: http_google                               # Set check name (displayed in info page and event content). 
+                                                  # By default, it is based on the filename
 - path: /Users/me/dd-agent/nagios/                # Create one check per file in the `path` directory
   attempts: 2                                     # Override core `attempts` option for these checks
   notify_startup: all                             # Override core `notify_startup` option for these checks
