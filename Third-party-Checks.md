@@ -168,7 +168,8 @@ core:
   notification: ""        # String added in the event body
   notify_startup: none    # Which state to notify at startup, can be all, warning, critical or none
 
-## Checks configuration example. To run, Bernard need at least one valid check definition. To be defined, a check need at least the `filename` or the `path` option. Other fields are optional. 
+## Checks configuration example. To run, Bernard needs at least one valid check definition. 
+## To be defined, a check needs at least the `filename` or the `path` option. Other fields are optional. 
 checks:
 - filename: /usr/lib/nagios/plugins/check_http    # Check to execute
   args: [-H, www.google.com]                      # Arguments passed to the check
@@ -191,7 +192,7 @@ Example:
   Checks
   ======
   
-    http_google: [ok] #1 run is ok
+    http_staging: [ok] #1 run is ok
       HTTP OK: HTTP/1.1 302 Found - 121 bytes in 0.942 second response time
     load: [ok] #1 run is warning
       WARNING - load average: 3.06, 3.01, 2.00
