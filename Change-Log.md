@@ -1,3 +1,39 @@
+## [v3.9.0](https://github.com/DataDog/dd-agent/compare/3.8.0...3.9.0) (major) - 2013.08.05
+
+### Integrations Affected
+* HDFS
+* Postgres
+* MySQL
+* Jenkins
+* Nginx
+* RedisDB
+
+### New Features
+* New HDFS check added ([#551](https://github.com/DataDog/dd-agent/pull/551)) (thanks to @dcrosta)
+* New Directory check added ([#581](https://github.com/DataDog/dd-agent/pull/581)) (thanks to @brettlangdon)
+* Events can now be sent to the Agent DogStatsD server from supported client libraries ([#532](https://github.com/DataDog/dd-agent/pull/532))
+* HTTP check now supports custom headers ([#541](https://github.com/DataDog/dd-agent/issues/541)) (thanks to @tomduckering)
+* Optional `response_time` metric has been added to TCP and HTTP checks
+* `info` command will exit with a non-zero value when errors were displayed by the command
+* Basic Jenkins metrics are now collected by Jenkins check ([#567](https://github.com/DataDog/dd-agent/issues/567))
+* A non-default port can now be specified in the MySQL check ([#575](https://github.com/DataDog/dd-agent/issues/575))
+* Logs now follow The BSD syslog Protocol ([#577](https://github.com/DataDog/dd-agent/issues/577))
+
+
+### Bug Fixes
+* Expat XML Parser dependency is now installed by SmartOS Agent installation script ([#450](https://github.com/DataDog/dd-agent/issues/450))
+* Fix collection of Postgres `rollbacks` metric
+* Fix Postgres integration crashing when tags are None
+* Fix version detection in MySQL check ([#558](https://github.com/DataDog/dd-agent/issues/558)
+* MySQL InnoDB metrics are now only collected with InnoDB is enabled ([#566](https://github.com/DataDog/dd-agent/issues/566))
+* The source `status` and `info` commands will no longer attempt to start the Agent ([#512](https://github.com/DataDog/dd-agent/issues/512))
+* Upon a failed EC2 metadata lookup, the last successfully collected metadata will now be report ([#554](https://github.com/DataDog/dd-agent/issues/554))
+* Nginx check no longer asserts number of connections ([#569](https://github.com/DataDog/dd-agent/issues/569))
+* Deb and RPM `start` command will now poll the Agent status when starting instead of waiting a fixed amount of time ([#582](https://github.com/DataDog/dd-agent/issues/582))
+* RedisDB check will now cast a parsed port to an integer ([#600](https://github.com/DataDog/dd-agent/pull/600))
+* `supervisord` location is no longer hardcoded on Debian ([#580](https://github.com/DataDog/dd-agent/issues/580)) (Thanks to @mastrolinux) 
+
+
 ## [v 3.8.0](https://github.com/DataDog/dd-agent/compare/3.7.2...3.8.0) (major) - 2013.06.19
 
 ### New Features
