@@ -24,7 +24,7 @@
 * Expat XML Parser dependency is now installed by SmartOS Agent installation script ([#450](https://github.com/DataDog/dd-agent/issues/450))
 * Fix collection of Postgres `rollbacks` metric
 * Fix Postgres integration crashing when tags are None
-* Fix version detection in MySQL check ([#558](https://github.com/DataDog/dd-agent/issues/558)
+* Fix version detection in MySQL check ([#558](https://github.com/DataDog/dd-agent/issues/558))
 * MySQL InnoDB metrics are now only collected with InnoDB is enabled ([#566](https://github.com/DataDog/dd-agent/issues/566))
 * The source `status` and `info` commands will no longer attempt to start the Agent ([#512](https://github.com/DataDog/dd-agent/issues/512))
 * Upon a failed EC2 metadata lookup, the last successfully collected metadata will now be report ([#554](https://github.com/DataDog/dd-agent/issues/554))
