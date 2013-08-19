@@ -1,3 +1,21 @@
+## [v3.9.1](https://github.com/DataDog/dd-agent/compare/3.9.0...3.9.1) (Windows Only) - 2013.08.19
+
+### Integrations Affected
+* SQL Server
+* IIS
+
+### New Features
+* Add a Management GUI to the Windows Agent for service and check management
+* Log to a log file (located in C:\ProgramData\Datadog\logs )
+* Create shortcuts in the Start Menu
+
+### Bug fixes
+* Fix status page
+* Fix logging in the event viewer and only logs errors ([#496](https://github.com/DataDog/dd-agent/issues/496))
+* Add debug info in the sql server check ([#608](https://github.com/DataDog/dd-agent/issues/608))
+* IIS: By default use _Total, but allow a configurable list of sites ([6885a97bc](https://github.com/DataDog/dd-agent/commit/00053a5397581d88f29803e3f3e01276885a97bc))
+
+
 ## [v3.9.0](https://github.com/DataDog/dd-agent/compare/3.8.0...3.9.0) (major) - 2013.08.05
 
 ### Integrations Affected
