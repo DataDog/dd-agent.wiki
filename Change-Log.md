@@ -1,3 +1,18 @@
+## [v3.9.2](https://github.com/DataDog/dd-agent/compare/3.9.1...3.9.2) (Windows Only) - 2013.08.29
+
+### Integrations Affected
+* SQL Server
+
+### New Features
+* Default SQL Server to integrated security if no username/password is provided ([#622](https://github.com/DataDog/dd-agent/pull/622
+))(Thanks to [@jamescrowley](https://github.com/jamescrowley)) 
+* Allow skipping ssl certificate validation (useful when the agent runs behind haproxy)  ([#641](https://github.com/DataDog/dd-agent/issues/641))
+
+### Bug fixes
+* Fix proxy support on Windows
+* Better management of config files with the GUI
+
+
 ## [v3.9.1](https://github.com/DataDog/dd-agent/compare/3.9.0...3.9.1) (Windows Only) - 2013.08.19
 
 ### Integrations Affected
