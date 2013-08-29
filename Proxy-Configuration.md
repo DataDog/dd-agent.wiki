@@ -128,7 +128,8 @@ to prevent python from complaining about the discrepancy between the
 hostname on the SSL certificate (app.datadoghq.com) and your HAProxy
 hostname.
 
-To do that you need to edit the supervisor configuration found at:
+###  On GNU/Linux, Mac OS X, FreeBSD, SmartOS:
+You need to edit the supervisor configuration found at:
 * `/etc/dd-agent/supervisor_ddagent.conf` on debian-based systems
 * `/etc/dd-agent/supervisor.conf` on redhat-based systems
 * `/opt/local/datadog/supervisord/supervisord.conf` on SmartOS
@@ -138,6 +139,12 @@ To do that you need to edit the supervisor configuration found at:
 Assuming that file is found at `SUP_FILE`
 ```bash
 sed -i 's/ddagent.py/ddagent.py --sslcheck=0/' SUP_FILE
+```
+
+### On Windows (Starting from agent 3.9.2):
+You need to edit your configuration file (datadog.conf) and add this option:
+```
+skip_ssl_validation: yes
 ```
 
 Finally restart the agent.
