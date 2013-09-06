@@ -1,3 +1,26 @@
+## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) - 2013.09.06
+
+
+### Integrations Affected
+* HTTP Check
+* Mongo
+* MySQL
+* Network
+* Process
+
+### New Features
+* GUnicorn check [#619](https://github.com/DataDog/dd-agent/pull/619)
+* Dogstatsd Autorestart [#624](https://github.com/DataDog/dd-agent/pull/624)
+* Add tags to metrics collected by the HTTP Check  [#647](https://github.com/DataDog/dd-agent/pull/647) (Thanks to [@ordenull](https://github.com/ordenull))
+* Allow MySQL check configuration via a MySQL config file [#590](https://github.com/DataDog/dd-agent/pull/590) (Thanks to [@micktwomey](https://github.com/micktwomey))
+* Filter disk, io & network metrics by device [#615](https://github.com/DataDog/dd-agent/pull/615)
+* Collect metrics from the MongoDB database selected in the connection string [#657](https://github.com/DataDog/dd-agent/pull/657)
+* Add CPU and thread utilisation metrics to the Process check [#646](https://github.com/DataDog/dd-agent/pull/646) (Thanks to [@morskoyzmey](https://github.com/morskoyzmey))
+
+### Bug fixes
+* Add a timeout to the Mongo connection [#627](https://github.com/DataDog/dd-agent/issues/627)
+
+
 ## [v3.9.2](https://github.com/DataDog/dd-agent/compare/3.9.1...3.9.2) (Windows Only) - 2013.08.29
 
 ### Integrations Affected
