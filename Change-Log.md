@@ -1,4 +1,4 @@
-## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) - 2013.09.06
+## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) - 2013.09.06 (Linux or Source Install only)
 
 
 ### Integrations Affected
