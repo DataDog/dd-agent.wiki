@@ -1,3 +1,16 @@
+## [v3.9.3](https://github.com/DataDog/dd-agent/compare/3.9.2...3.9.3) (Windows Only) - 2013.09.11
+
+### Integrations Affected
+* SQL Server
+
+### New Features
+*  Allow optional custom tags in SQL Server check ([#654](https://github.com/DataDog/dd-agent/pull/654
+))
+
+### Bug fixes
+* Fix log file location on Windows XP
+
+
 ## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) - 2013.09.06 (Linux or Source Install only)
 
 
