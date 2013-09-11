@@ -11,7 +11,7 @@
 * Fix log file location on Windows XP
 
 
-## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) - 2013.09.06 (Linux or Source Install only)
+## [v3.10.0](https://github.com/DataDog/dd-agent/compare/3.9.0...3.10.0) (Linux or Source Install only) - 2013.09.06 
 
 
 ### Integrations Affected
