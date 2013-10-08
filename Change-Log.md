@@ -1,3 +1,26 @@
+## [v3.11.0](https://github.com/DataDog/dd-agent/compare/3.9.3...3.11.0) (Windows Only) - 2013.10.08
+
+### Note
+* This Release is for Windows Only
+
+### Integrations Affected
+* Cassandra
+* Tomcat
+* ActiveMQ
+* SolR
+* Java
+* MySQL
+* Riak
+
+### New Features
+* Make Cassandra, Tomcat, ActiveMQ, SolR, Java and MySQL integrations work on Windows
+* Make pup work on Windows
+* Add an additional metric to the Nginx integration [#665](https://github.com/DataDog/dd-agent/pull/665) (Thanks to [@dcrosta](https://github.com/dcrosta))
+* Add additional metrics to Riak metrics [#643](https://github.com/DataDog/dd-agent/pull/643) (Thanks to [@stefan-mees](https://github.com/stefan-mees))
+
+### Bug fixes
+* Fix Service checks on Windows  [#632](https://github.com/DataDog/dd-agent/issues/632)
+
 ## [v3.9.3](https://github.com/DataDog/dd-agent/compare/3.9.2...3.9.3) (Windows Only) - 2013.09.11
 
 ### Integrations Affected
