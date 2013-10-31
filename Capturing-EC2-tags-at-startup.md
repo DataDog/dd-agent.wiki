@@ -12,3 +12,8 @@ In order to gather all tags including custom tags, the agent has to query the EC
 3. It will then use the EC2 API `DescribeTags` (http://docs.aws.amazon.com/AWSEC2/latest/APIReference/ApiReference-query-DescribeTags.html) to get all the EC2 tags
 4. Last it will merge these tags with the regular instance tags (e.g. `region:us-west-1`).
 5. Once the tags are sent, `boto`, the python library to query the EC2 API is unloaded until the next time it is needed (assuming tags are sent on a regular basis).
+
+# Implementation
+
+* `boto`, bundled with the agent and deployed to `/usr/share/datadog/agent`
+* Configuration entries in `datadog.conf` to specify the IAM role to query to retrieve temporary credentials
