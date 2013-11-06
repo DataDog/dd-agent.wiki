@@ -1,3 +1,13 @@
+## [v3.10.1](https://github.com/DataDog/dd-agent/compare/3.10.0...3.10.1) (Linux or Source Install only) - 2013.11.06
+### Note
+* This Release is for Linux or Source Install only
+
+### Bug Fixes
+* Fix Mongo Integration for newer versions of MongoDB [#677](https://github.com/DataDog/dd-agent/issues/677)
+* Fix memory metrics for Mac Os X Mavericks
+* Fix tagging issues for HTTP Check [8ab75](d1e09e3605f7c09177c5a6fb4f3e2b86a698ab75)
+* Fix local issues  [4230](https://github.com/DataDog/dd-agent/commit/0d41c241a763bf8edbbb3419cda43f3ba1ad4230)
+
 ## [v3.11.0](https://github.com/DataDog/dd-agent/compare/3.9.3...3.11.0) (Windows Only) - 2013.10.08
 
 ### Note
