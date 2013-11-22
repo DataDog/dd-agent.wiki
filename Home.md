@@ -10,6 +10,7 @@ The current version is **3.10.0**. See our [Change Log](wiki/Change-Log) for det
 ## Feeding Datadog with...
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
 
+* [Feeding Datadog with Ganglia](wiki/Feeding-Datadog-with-Ganglia)
 * [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
 
 ## Extending Datadog
