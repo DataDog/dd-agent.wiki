@@ -11,3 +11,7 @@ ganglia_port: 8651
 ```
 
 All the ganglia metrics should appear in Datadog within a few minutes, prefixed with `ganglia.`.
+
+# Technical Details
+
+The agent's [checks/ganglia.py](https://github.com/DataDog/dd-agent/blob/master/checks/ganglia.py) simply connects to ganglia's `gmetad`, and connects to `ganglia_port` (usually 8651) to convert ganglia metrics into Datadog metrics.
