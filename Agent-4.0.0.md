@@ -41,7 +41,7 @@ collect_aggregates_only: False```
 In the previous version of the Agent, the metric ```redis.net.commands```  was wrongly computed.
 The new version fixes that which means **that you might see a significant change of its value** when you'll upgrade to the new version of the Agent.
 
-## Rest of the ChangeLog
+## Other new features and bug fixes
 
 ### New features
 - Add an option to forward every packet received to the Dogstatsd server: [How to use](https://github.com/DataDog/dd-agent/blob/master/datadog.conf.example#L85-L90)
