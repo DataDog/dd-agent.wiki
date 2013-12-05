@@ -1,0 +1,25 @@
+
+The Datadog Agent 4.0.0 is the most recent version of the agent.
+
+It is planned for release on **12-12-2013**
+
+This version contains various bug fixes and new features that are mostly impacting the following integrations:
+- Cassandra
+- HAProxy
+- Redis
+
+## Cassandra
+
+### If you had the Cassandra integration configured with datadog.conf
+You were then using the previous version of our Cassandra check that was collecting metrics using NodeTool.
+The new version is collecting metrics directly from the JMX MBeanserver. Your configuration of the check will automatically be migrated to a checks.d, which means it will create a cassandra.yaml file in your conf.d directory.
+The new version of the check will give you more detailed metrics (on a per Column Family basis).
+However most of your metrics **will have a different name.**
+It means that if you had any existing custom dashboards or alerts **you will have to update them**.
+
+### If you had the Cassandra integration configured using conf.d cassandra.yaml
+You are already collecting metrics directly from JMX. You won't need to update any dashboard or alerts.
+
+### In both cases
+The new version of the check **will be limited to 100 metrics** per instance. This limit was implemented as depending on your number of Column Families and of your configuration, the check could collect thousands of metrics which would cause 
+
