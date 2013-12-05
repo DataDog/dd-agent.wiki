@@ -44,8 +44,12 @@ The new version fixes that which means **that you might see a significant change
 ## Rest of the ChangeLog
 
 ### New features
+- Add an option to forward every packet received to the Dogstatsd server: [How to use](https://github.com/DataDog/dd-agent/blob/master/datadog.conf.example#L85-L90)
 - Collect EC2 tags at startup using IAM: [(fd404f2c7)](https://github.com/DataDog/dd-agent/commit/fd404f2c7e425cbb5be50e2b530f57ae135fee22)
 - Add a CouchBase integration [#700](https://github.com/DataDog/dd-agent/pull/700) (Thanks [@jslatts](https://github.com/jslatts))
 - Add a Postfix integration [#610](https://github.com/DataDog/dd-agent/pull/610) (Thanks [@phantasm66](https://github.com/phantasm66))
+- Add the connections creation rate in the nginx check [#665](https://github.com/DataDog/dd-agent/pull/665) (Thanks [@dcrosta](https://github.com/dcrosta))
 - Add more metrics to the postgres integration for postgres > 9.2 [#683](https://github.com/DataDog/dd-agent/issues/683)
+- Make postgres database name configurable [#656](https://github.com/DataDog/dd-agent/pull/656)
+- Add the possibility to monitor more RabbitMQ Queues: [(51dd72b)](https://github.com/DataDog/dd-agent/commit/51dd72b9aae7007c2752147c1bdbc422935b1bd4)
 - Add more metrics to the haproxy integration regarding response codes: [(07f180ae)](https://github.com/DataDog/dd-agent/commit/07f180ae03e9cdbb5eccf3d5b26b8b8d36b2d74f)
