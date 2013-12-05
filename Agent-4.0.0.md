@@ -1,4 +1,3 @@
-
 The Datadog Agent 4.0.0 is the most recent version of the agent.
 
 It is planned for release on **12-12-2013**
@@ -21,5 +20,11 @@ It means that if you had any existing custom dashboards or alerts **you will hav
 You are already collecting metrics directly from JMX. You won't need to update any dashboard or alerts.
 
 ### In both cases
-The new version of the check **will be limited to 100 metrics** per instance. This limit was implemented as depending on your number of Column Families and of your configuration, the check could collect thousands of metrics which would cause 
+The new version of the check **will be limited to 100 metrics** per instance. This limit was implemented as depending on your number of Column Families and of your configuration, the check could collect thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
+
+To see if you are hitting that limit, you can simply read the info page after the agent has started.
+
+* If you are hitting the limit, you can easily customize the metrics you want to collect by following this guide:
+http://docs.datadoghq.com/integrations/java/
+* If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
