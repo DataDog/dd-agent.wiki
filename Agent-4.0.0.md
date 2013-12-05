@@ -7,7 +7,7 @@ This version contains various bug fixes and new features that are mostly impacti
 
 If you are already using these integrations, please **read the corresponding sections** before upgrading to 4.0.0.
 
-The Datadog Agent 4.0.0 also contains some new features and bug fixes, here is the rest of the ChangeLog.
+The Datadog Agent 4.0.0 also contains some new features and bug fixes,[here is the rest of the Changelog.](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#other-new-features-and-bug-fixes).
 
 
 ## Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
