@@ -3,11 +3,12 @@ The Datadog Agent 4.0.0 is the most recent version of the agent.
 It is planned for release on **12-12-2013**
 
 This version contains various bug fixes and new features that are mostly impacting the following integrations:
-- Cassandra
+- Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
 - HAProxy
 - Redis
 
-## Cassandra
+## Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
+The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm).
 
 ### If you had the Cassandra integration configured with datadog.conf
 You were then using the previous version of our Cassandra check that was collecting metrics using NodeTool.
@@ -34,5 +35,9 @@ http://docs.datadoghq.com/integrations/java/
 
 - By default, the new version of the agent will only collect metrics from the "aggregate" lines of HAProxy as those are the most useful. If you want to keep collecting metrics from every backend, you need to add the following flag in your haproxy.yaml file:
 ```
-collect_aggregates_only: False
-``` (See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
+collect_aggregates_only: False```
+(See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
+
+## Redis
+In the previous version of the Agent, the metric redis.net.commands  was wrongly computed.
+The new version fixes that which means **that you might see a significant change of its value** when you'll upgrade to the new version of the Agent.
