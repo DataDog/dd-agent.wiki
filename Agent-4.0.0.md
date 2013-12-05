@@ -5,7 +5,9 @@ This version contains various bug fixes and new features that are mostly impacti
 - HAProxy
 - Redis
 
-If you are already using these integrations, please **read the dedicated parts of this page** before upgrading to 4.0.0.
+If you are already using these integrations, please **read the corresponding sections** before upgrading to 4.0.0.
+
+
 
 ## Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
 The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm). The new connector **will be limited to 100 metrics per instance**. This limit was implemented as depending on your configuration, the check could collect tens of thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
