@@ -12,7 +12,8 @@ This version contains various bug fixes and new features that are mostly impacti
 ### If you had the Cassandra integration configured with datadog.conf
 You were then using the previous version of our Cassandra check that was collecting metrics using NodeTool.
 The new version is collecting metrics directly from the JMX MBeanserver. Your configuration of the check will automatically be migrated to a checks.d, which means it will create a cassandra.yaml file in your conf.d directory.
-The new version of the check will give you more detailed metrics (on a per Column Family basis).
+Using directly JMX will make the check more reliable and more efficient.
+It will also give you more detailed metrics (on a per Column Family/Keyspace basis).
 However most of your metrics **will have a different name.**
 It means that if you had any existing custom dashboards or alerts **you will have to update them**.
 
@@ -28,3 +29,8 @@ To see if you are hitting that limit, you can simply read the info page after th
 http://docs.datadoghq.com/integrations/java/
 * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
+## HAProxy
+The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of fellow customers have reported that this is confusing and we've updated the integration in the next major release of the agent (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ).
+
+The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will have another tag to identify them (as explained in the github issue).
+It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
