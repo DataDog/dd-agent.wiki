@@ -30,7 +30,9 @@ http://docs.datadoghq.com/integrations/java/
 * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
 ## HAProxy
-The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of fellow customers have reported that this is confusing and we've updated the integration in the next major release of the agent (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ).
+ - The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of fellow customers have reported that this is confusing and we've updated the integration in the next major release of the agent (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ). The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will have another tag to identify them (as explained in the github issue). It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
 
-The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will have another tag to identify them (as explained in the github issue).
-It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
+- By default, the new version of the agent will only collect metrics from the "aggregate" lines of HAProxy as those are the most useful. If you want to keep collecting metrics from every backend, you need to add the following flag in your haproxy.yaml file:
+```
+collect_aggregates_only: False
+``` (See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
