@@ -37,5 +37,5 @@ collect_aggregates_only: False```
 (See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
 
 ## Redis
-In the previous version of the Agent, the metric redis.net.commands  was wrongly computed.
+In the previous version of the Agent, the metric ```redis.net.commands```  was wrongly computed.
 The new version fixes that which means **that you might see a significant change of its value** when you'll upgrade to the new version of the Agent.
