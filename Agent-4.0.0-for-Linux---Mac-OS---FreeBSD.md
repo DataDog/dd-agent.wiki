@@ -7,15 +7,15 @@ This version contains various bug fixes and new features that are mostly impacti
 
 If you are already using these integrations, please **read the corresponding sections** before upgrading to 4.0.0.
 
-The Datadog Agent 4.0.0 also contains some new features and bug fixes, [here is the rest of the Changelog.](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#other-new-features-and-bug-fixes).
+The Datadog Agent 4.0.0 also contains some new features and bug fixes, [here is the rest of the Changelog](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#other-new-features-and-bug-fixes).
 
 
 ## Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
-* The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm). The new connector **will be limited to 100 metrics per instance**. This limit was implemented as depending on your configuration, the check could collect tens of thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
+* The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm). The new connector **will be limited to 100 metrics per instance**. This limit was implemented, as depending on your configuration, the check could collect tens of thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
 To see if you are hitting that limit, you can simply read the info page after the agent has started.
 
   * If you are hitting the limit, you can easily customize the metrics you want to collect by following this guide:
-http://docs.datadoghq.com/integrations/java/
+     * http://docs.datadoghq.com/integrations/java/
   * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
 * For these integrations (JMX, Tomcat, Cassandra, Solr, ActiveMQ), support of old-style configuration (using datadog.conf) **is removed**. Agent 4.0.0 **includes an automatic migration script** which will create matching yaml configuration file in your conf.d directory. However, it won't modify your datadog.conf file whcih means that if you had old-style configuration in datadog.conf and if you edit one of those checks in datadog.conf, **it won't have any effect**. To edit the configuration of the integrations, edit the matching file in your conf.d directory.
