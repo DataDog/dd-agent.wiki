@@ -3,7 +3,6 @@ The Datadog Agent 4.0.0 is planned for release on **12-12-2013**
 This version contains various bug fixes and new features that are mostly impacting the following integrations:
 - [Cassandra, Tomcat, SolR, ACtiveMQ and JMX checks](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#cassandra-tomcat-solr-activemq-and-jmx-checks)
 - [HAProxy](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#haproxy)
-- [Redis](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#redis)
 
 If you are already using these integrations, please **read the corresponding sections** before upgrading to 4.0.0.
 
@@ -18,17 +17,6 @@ To see if you are hitting that limit, you can simply read the info page after th
 http://docs.datadoghq.com/integrations/java/
 * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
-### If you had the Cassandra integration configured with datadog.conf
-You were then using the previous version of our Cassandra check that was collecting metrics using NodeTool.
-The new version is collecting metrics directly from the JMX MBeanserver. Your configuration of the check will automatically be migrated to a checks.d, which means it will create a cassandra.yaml file in your conf.d directory.
-Using directly JMX will make the check more reliable and more efficient.
-It will also give you more detailed metrics (on a per Column Family/Keyspace basis).
-However most of your metrics **will have a different name.**
-It means that if you had any existing custom dashboards or alerts **you will have to update them**.
-
-### If you had the Cassandra integration configured using conf.d cassandra.yaml
-You are already collecting metrics directly from JMX. You won't need to update any dashboard or alerts.
-
 ## HAProxy
  - The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of fellow customers have reported that this is confusing and we've updated the integration in the next major release of the agent (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ). The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will have another tag to identify them (as explained in the github issue). It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
 
@@ -37,9 +25,6 @@ You are already collecting metrics directly from JMX. You won't need to update a
 collect_aggregates_only: False```
 (See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
 
-## Redis
-In the previous version of the Agent, the metric ```redis.net.commands```  was wrongly computed.
-The new version fixes that which means **that you might see a significant change of its value** when you'll upgrade to the new version of the Agent.
 
 ## Other new features and bug fixes
 
@@ -47,10 +32,7 @@ The new version fixes that which means **that you might see a significant change
 - Add an option to forward every packet received to the Dogstatsd server: [How to use](https://github.com/DataDog/dd-agent/blob/master/datadog.conf.example#L85-L90)
 - Collect EC2 tags at startup using IAM: [(fd404f2c7)](https://github.com/DataDog/dd-agent/commit/fd404f2c7e425cbb5be50e2b530f57ae135fee22)
 - Add a CouchBase integration [#700](https://github.com/DataDog/dd-agent/pull/700) (Thanks [@jslatts](https://github.com/jslatts))
-- Add a Postfix integration [#610](https://github.com/DataDog/dd-agent/pull/610) (Thanks [@phantasm66](https://github.com/phantasm66))
 - Add the connections creation rate in the nginx check [#665](https://github.com/DataDog/dd-agent/pull/665) (Thanks [@dcrosta](https://github.com/dcrosta))
-- Add more metrics to the postgres integration for postgres > 9.2 [#683](https://github.com/DataDog/dd-agent/issues/683)
-- Make postgres database name configurable [#656](https://github.com/DataDog/dd-agent/pull/656)
 - Add the possibility to monitor more RabbitMQ Queues: [(51dd72b)](https://github.com/DataDog/dd-agent/commit/51dd72b9aae7007c2752147c1bdbc422935b1bd4)
 - Add more metrics to the HAProxy integration regarding response codes: [(07f180ae)](https://github.com/DataDog/dd-agent/commit/07f180ae03e9cdbb5eccf3d5b26b8b8d36b2d74f)
 
