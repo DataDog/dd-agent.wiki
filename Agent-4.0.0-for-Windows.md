@@ -17,6 +17,10 @@ To see if you are hitting that limit, you can simply read the info page after th
 http://docs.datadoghq.com/integrations/java/
 * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
 
+### Regarding ActiveMQ 5.8 and above
+The latest versions of ActiveMQ included a change in the JMX MBean names, and therefore it requires a different configuration to collect metrics from the proper MBeans:
+ - To use the ActiveMQ **integration for ActiveMQ >= 5.8, you need to use the activemq_58.yaml file** which is preconfigured to get metrics from the latests versions of ActiveMQ.
+
 ## HAProxy
  - The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of fellow customers have reported that this is confusing and we've updated the integration in the next major release of the agent (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ). The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will have another tag to identify them (as explained in the github issue). It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
 
