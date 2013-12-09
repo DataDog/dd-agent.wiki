@@ -31,6 +31,10 @@ It means that if you had any existing custom dashboards or alerts **you will hav
 ### If you had the Cassandra integration configured using conf.d cassandra.yaml
 You are already collecting metrics directly from JMX. You won't need to update any dashboard or alerts. **However the 100 limits per instance limit will apply** (see above).
 
+## Regarding ActiveMQ 5.8 and above
+The latest versions of ActiveMQ included a change in the JMX MBean names, and therefore it requires a different configuration to collect metrics from the proper MBeans:
+ - To use the ActiveMQ **integration for ActiveMQ >= 5.8, you need to use the activemq_58.yaml file** which is preconfigured to get metrics from the latests versions of ActiveMQ.
+
 ## HAProxy
  - The previous version of the integration, bundled with dd-agent 3.x creates artificial hosts for each backend present in the HAProxy instance. A number of customers have reported that this is confusing and we've fixed that (the technical details are here: https://github.com/DataDog/dd-agent/issues/617 ). The new version of the integration won't report the backend metrics as coming from these artificial hosts. There will be another tag to identify them (as explained in the github issue). It means that **you will have to update any custom dashboard and metric alerts** that you may have created to use the new tags.
 
