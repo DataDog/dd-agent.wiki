@@ -40,3 +40,7 @@ collect_aggregates_only: False```
 - Fix a bug where the RabbitMQ check could fail [#742](https://github.com/DataDog/dd-agent/issues/742)
 - Better performance and error handling of the MySQL check [#660](https://github.com/DataDog/dd-agent/pull/660) and [#671](https://github.com/DataDog/dd-agent/pull/671)
 - Fix MongoDB integration which was broken on some versions of MongoDB [#677](https://github.com/DataDog/dd-agent/issues/677)
+- Fix a small memory leak relative to WMI imports [34c059](https://github.com/DataDog/dd-agent/commit/34c0593d914f792193404b2f9ec78a2282b2d7c1)
+- Make agent more stable by using different processes instead of different threads [#684](https://github.com/DataDog/dd-agent/issues/684)
+- Disable logging to the event viewer by default
+- Fix event viewer integration that was sending duplicate events [#751](https://github.com/DataDog/dd-agent/issues/751)
