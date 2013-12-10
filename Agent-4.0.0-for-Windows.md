@@ -1,8 +1,8 @@
 The Datadog Agent 4.0.0 is planned for release on **12-16-2013**
 
 This version contains various bug fixes and new features that are mostly impacting the following integrations:
-- [Cassandra, Tomcat, SolR, ActiveMQ and JMX checks](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#cassandra-tomcat-solr-activemq-and-jmx-checks)
-- [HAProxy](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0#haproxy)
+- [Cassandra, Tomcat, SolR, ActiveMQ and JMX checks](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0-for-Windows#cassandra-tomcat-solr-activemq-and-jmx-checks)
+- [HAProxy](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0-for-Windows#haproxy)
 
 If you are already using these integrations, please **read the corresponding sections** before upgrading to 4.0.0.
 
