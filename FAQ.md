@@ -17,3 +17,13 @@ cd /
 curl https://gist.github.com/clofresh/7883109/raw/75718cf42179d2199643daeea47fcec387e42281/dogstatsd_debug.py.patch | sudo patch -p 0 -R
 sudo service datadog-agent restart
 ```
+
+### Why is my agent process dying?
+
+Best place to check are the logs in /var/log/datadog/. If you see something like:
+
+```
+2013-12-11 20:52:11,887 | ERROR | dd.dogstatsd | util(util.py:281) | Self-destructing...
+```
+
+It means an iteration of the agent took too long and its internal watchdog thread killed itself in order to prevent it from hanging.
