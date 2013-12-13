@@ -28,7 +28,7 @@ It will also give you more detailed metrics (on a per Column Family/Keyspace bas
 However most of your metrics **will have a different name.**
 It means that if you had any existing custom dashboards or alerts **you will have to update them**.
 
-### If you had the Cassandra integration configured using conf.d cassandra.yaml
+### If you had the Cassandra integration configured using `conf.d/cassandra.yaml`
 You are already collecting metrics directly from JMX. You won't need to update any dashboard or alerts. **However the 100 limits per instance limit will apply** (see above).
 
 ### Regarding ActiveMQ 5.8 and above
