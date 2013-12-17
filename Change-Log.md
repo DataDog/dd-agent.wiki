@@ -1,3 +1,10 @@
+## [v4.0.0] All Platforms - 2013/12/16
+
+See platform-specific pages for detailed changes:
+
+- [[Agent 4.0.0 for Linux , Mac OS and FreeBSD]]
+- [[Agent 4.0.0 for Windows]]
+
 ## [v3.10.1](https://github.com/DataDog/dd-agent/compare/3.10.0...3.10.1) (Linux or Source Install only) - 2013.11.06
 ### Note
 * This Release is for Linux or Source Install only
