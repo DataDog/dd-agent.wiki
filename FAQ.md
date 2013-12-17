@@ -27,3 +27,8 @@ Best place to check are the logs in /var/log/datadog/. If you see something like
 ```
 
 It means an iteration of the agent took too long and its internal watchdog thread killed itself in order to prevent it from hanging.
+
+### How often is data collected?
+
+* Data from existing checks like mysql or nginx are collected every 15s via the collector process.
+* Data submitted via statsd gets aggregated locally and flushed every 10s to Datadog via the dogstatsd process.
