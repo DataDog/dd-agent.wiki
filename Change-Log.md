@@ -1,4 +1,4 @@
-## [v4.0.0]((https://github.com/DataDog/dd-agent/compare/3.10.1...4.0.0)) All Platforms - 2013/12/16
+## [v4.0.0]((https://github.com/DataDog/dd-agent/compare/3.10.1...4.0.0) All Platforms - 2013/12/16
 
 See platform-specific pages for detailed changes:
 
