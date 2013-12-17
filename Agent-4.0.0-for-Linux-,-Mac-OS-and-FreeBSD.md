@@ -1,4 +1,4 @@
-The Datadog Agent 4.0.0 is planned for release on **12-16-2013**
+The Datadog Agent 4.0.0 was released on **12-16-2013**
 
 This version contains various bug fixes and new features that are mostly impacting the following integrations:
 - [Cassandra, Tomcat, SolR, ActiveMQ and JMX checks](https://github.com/DataDog/dd-agent/wiki/Agent-4.0.0-for-Linux-,-Mac-OS-and-FreeBSD#cassandra-tomcat-solr-activemq-and-jmx-checks)
