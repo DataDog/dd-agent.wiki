@@ -1,3 +1,13 @@
+## [v4.0.1](https://github.com/DataDog/dd-agent/compare/4.0.0...4.0.1) (Linux or Source Install only) - 2013/12/17
+### Note
+* This Release is for Linux or Source Install only
+
+### Bug Fixes
+* Fix Postgresql check that was sending bad values in some cases.
+* Fix replication lag calculation in MySql check.
+
+
+
 ## [v4.0.0](https://github.com/DataDog/dd-agent/compare/3.10.1...4.0.0) All Platforms - 2013/12/16
 
 See platform-specific pages for detailed changes:
