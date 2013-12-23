@@ -35,4 +35,4 @@ It means an iteration of the agent took too long and its internal watchdog threa
 
 ### What does this metric mean? How is it collected?
 
-See the [Metricspedia](wiki/Metricspedia)
+See the [Metricspedia](Metricspedia)
