@@ -32,3 +32,7 @@ It means an iteration of the agent took too long and its internal watchdog threa
 
 * Data from existing checks like mysql or nginx are collected every 15s via the collector process.
 * Data submitted via statsd gets aggregated locally and flushed every 10s to Datadog via the dogstatsd process.
+
+### What does this metric mean? How is it collected?
+
+See the [Metricspedia](wiki/Metricspedia)
