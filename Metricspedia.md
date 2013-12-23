@@ -1,4 +1,10 @@
-# Memory metrics
+# System check
+
+System checks are implemented per OS:
+* [*Nix](https://github.com/DataDog/dd-agent/blob/4.0.1/checks/system/unix.py)
+* [Windows](https://github.com/DataDog/dd-agent/blob/4.0.1/checks/system/win32.py)
+
+## Memory
 
 We pull system.mem.free directly from what the OS gives us, and we precompute `system.mem.used` as `system.mem.total` - `system.mem.free`. To exclude cached memory, you can subtract cached from the used:
 
