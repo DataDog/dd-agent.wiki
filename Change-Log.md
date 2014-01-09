@@ -1,3 +1,12 @@
+## [v4.0.2](https://github.com/DataDog/dd-agent/compare/4.0.0...4.0.2) (Windows only) - 2014/01/08
+### Note
+* This Release is for Windows only
+
+### Bug Fixes
+* Fix WMI Check
+
+
+
 ## [v4.0.1](https://github.com/DataDog/dd-agent/compare/4.0.0...4.0.1) (Linux or Source Install only) - 2013/12/17
 ### Note
 * This Release is for Linux or Source Install only
