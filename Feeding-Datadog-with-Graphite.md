@@ -2,7 +2,7 @@ Datadog can ingest [Graphite](http://graphite.wikidot.com) data in real-time. `d
 
 # Step-by-step
 
-1. Install `dd-agent` version 2.2.1 or later. Detailed instructions are available [here](http://help.datadoghq.com/kb/agent/datadog-repositories).
+1. Install `dd-agent` version 2.2.1 or later. Detailed instructions are available [here](http://docs.datadoghq.com/guides/basic_agent_usage/).
 2. Update `/etc/dd-agent/datadog.conf` and enable the graphite listener
 ```
 [Main]
