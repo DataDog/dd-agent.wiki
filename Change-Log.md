@@ -1,3 +1,45 @@
+## [v4.1.0](https://github.com/DataDog/dd-agent/compare/4.0.2...4.1.0) - 2014/02/04
+
+### Integrations affected
+* PostgreSQL
+* ElasticSearch
+* Lighttpd
+* Nginx
+* HAProxy
+* MongoDB
+* Redis
+* Varnish
+* Couchbase
+
+### New features
+* Support for older versions of psycopg2
+* New tool to help configuring JMX Checks: See http://docs.datadoghq.com/integrations/java/
+* Add basic authentication to Couchbase check [#787](https://github.com/DataDog/dd-agent/issues/787)
+* Add basic authentication to ElasticSearch check [#806](https://github.com/DataDog/dd-agent/issues/806)
+* Add basic authentication to Lighttpd check
+* Add basic authentication to Nginx check
+* Calculate used session percentage in HAProxy check [#752](https://github.com/DataDog/dd-agent/pull/752) (Thanks to [@walkeran](https://github.com/walkeran))
+* Add an HAProxy metric that counts the number of active backends [#729](https://github.com/DataDog/dd-agent/issues/729)
+* Turn SSL validation in http check into an option [#770](https://github.com/DataDog/dd-agent/issues/770)
+* Include tags in http service check [#780](https://github.com/DataDog/dd-agent/pull/780)
+* Add more metrics to MongoDB check for newer versions of MongoDB [#735](https://github.com/DataDog/dd-agent/issues/735)
+* Support multiple mongo instances in MongoDB check [08be06f4c](https://github.com/DataDog/dd-agent/commit/b860bdfa2d8e81131204a187bdd9c3908be06f4c)
+* Add more metrics to MySQL check [#72](https://github.com/DataDog/dd-agent/pull/726) (Thanks to [@skingry](https://github.com/skingry) and [@ronaldbradford](https://github.com/ronaldbradford))
+* Add per-table metrics to Postgresql check [#760](https://github.com/DataDog/dd-agent/pull/760)
+* Add more metrics in process check with newer version of psutil
+* Allow configuration of the Redis check using a unix socket path [#730](https://github.com/DataDog/dd-agent/issues/730)
+* Allow multiple instances of Varnish check [#490](https://github.com/DataDog/dd-agent/issues/490)
+* Add the ability to add tags to an elasticsearch instance [#790](https://github.com/DataDog/dd-agent/pull/790) (Thanks to [@clly](https://github.com/clly))
+
+
+
+
+### Bug Fixes
+* Fix automatic start of the Agent on Windows [acf368c](https://github.com/DataDog/dd-agent/commit/5877fdf0f18911c9ead6c101d24b31f19acf368c)
+* Fix Gunicorn check issue where it was failing to identify the process in some cases [#706](https://github.com/DataDog/dd-agent/issues/706)
+* Don’t fail on archived builds in Jenkins check [#766](https://github.com/DataDog/dd-agent/pull/766) (Thanks [@imlucas](https://github.com/imlucas))
+
+
 ## [v4.0.2](https://github.com/DataDog/dd-agent/compare/4.0.0...4.0.2) (Windows only) - 2014/01/08
 ### Note
 * This Release is for Windows only
