@@ -114,7 +114,9 @@ backend datadog
 ```
 
 Once the HAProxy configuration is in place, you can reload it or
-restart HAProxy. 
+restart HAProxy.
+
+**We recommend having a `cron` job that reloads HAProxy 10 minutes** (usually doing something like `service haproxy reload`) to force a refresh of HAProxy's DNS cache, in case `app.datadoghq.com` fails over to another IP.
 
 Then edit each agent to point to HAProxy by setting its `dd_url` to
 the address of HAProxy (e.g. haproxy.example.com). This `dd_url`
