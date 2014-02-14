@@ -99,7 +99,7 @@ listen stats :3835
 # In this example we use port 3834 but you can use any other
 # free port.
 frontend forwarder
-    bind 127.0.0.1:3834 # DTDG
+    bind *:3834 # DTDG
     mode tcp
     default_backend datadog
 
