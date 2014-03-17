@@ -1,5 +1,5 @@
 ## Issue
-Starting on March 17, 2014, when running: 
+Starting on March 15, 2014, when running: 
 ```
 apt-get update
 ```
