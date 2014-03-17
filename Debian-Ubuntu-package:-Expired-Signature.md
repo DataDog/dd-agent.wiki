@@ -1,9 +1,9 @@
 ## Issue
-Starting on March 15, 2014, when running: 
+Starting on March 15, 2014, when running
 ```
 apt-get update
 ```
-you might encounter the following issue 
+you may encounter the following error message: 
 ```
 GPG error: http://apt.datadoghq.com unstable Release: The following
 signatures were invalid: KEYEXPIRED 1394856986 KEYEXPIRED 1394856986
