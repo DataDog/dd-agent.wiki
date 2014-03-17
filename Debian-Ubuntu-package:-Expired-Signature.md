@@ -22,6 +22,9 @@ To fix this issue, you would need to add the new key we use to sign our packages
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7A7DA52
 ```
 
+##Is this urgent?
+You will only encounter this issue when you try to update (or re-install) the agent. Therefore, it is not urgent and you can update the key when you plan to update the agent.
+
 ## Still not working?
 Contact us by email: [support@datadoghq.com](mailto:support@datadoghq.com)
 
