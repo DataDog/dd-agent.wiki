@@ -1,0 +1,28 @@
+## Issue
+Starting on March 17, 2014, when running: 
+```
+apt-get update
+```
+you might encounter the following issue 
+```
+GPG error: http://apt.datadoghq.com unstable Release: The following
+signatures were invalid: KEYEXPIRED 1394856986 KEYEXPIRED 1394856986
+KEYEXPIRED 1394856986
+```
+
+## Cause
+The key that we used to sign our Agent deb package expired on March 15th 2014.
+
+## Am I impacted ?
+If you installed the Datadog Agent on a Ubuntu/Debian system before March 5th 2014, you are likely to be encountering this issue.
+
+## How to fix ?
+You just need to add the new key that we use to sign our packages by running this command:
+```
+sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7A7DA52
+```
+
+## Still not working ?
+Contact us by email: [support@datadoghq.com](mailto:support@datadoghq.com)
+
+or ping us on IRC: #datadog on irc.freenode.org
