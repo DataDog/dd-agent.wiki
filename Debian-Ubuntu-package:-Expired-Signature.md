@@ -16,7 +16,7 @@ The key that we used to sign our Agent deb package expired on March 15th, 2014.
 ## Who is impacted?
 If you installed the Datadog Agent on a Ubuntu/Debian system before March 5th 2014, you are likely to be encountering this issue.
 
-## How to fix ?
+## How do I fix it?
 You just need to add the new key that we use to sign our packages by running this command:
 ```
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7A7DA52
