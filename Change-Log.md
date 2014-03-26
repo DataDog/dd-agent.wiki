@@ -1,3 +1,17 @@
+
+
+
+## The Change log has a [new address](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md)
+
+
+
+
+
+
+
+
+
+
 ## [v4.1.0](https://github.com/DataDog/dd-agent/compare/4.0.2...4.1.0) - 2014/02/04
 
 ### Integrations affected
