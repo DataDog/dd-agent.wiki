@@ -1,6 +1,5 @@
 
-
-## The Change log has a [new address](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md)
+## The agent change log has a [new location](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md)!
 
 
 
