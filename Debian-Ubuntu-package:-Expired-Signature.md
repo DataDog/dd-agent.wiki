@@ -21,6 +21,7 @@ To fix this issue, you would need to add the new key we use to sign our packages
 ```console
 $ sudo apt-key adv --keyserver http://keyserver.ubuntu.com --recv-keys C7A7DA52
 ```
+(or ```sudo apt-key adv --keyserver http://keyserver.ubuntu.com --recv-keys C7A7DA52``` on some versions)
 
 ## Is this urgent?
 You will only encounter this issue when you try to update (or re-install) the Agent. Therefore, it is not urgent and you can update the key when you plan to update the Agent.
