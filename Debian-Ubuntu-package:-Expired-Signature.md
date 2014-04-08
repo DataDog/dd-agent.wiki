@@ -19,7 +19,7 @@ If you installed the Datadog Agent on a Ubuntu/Debian system before March 15th, 
 ## How do I fix it?
 To fix this issue, you would need to add the new key we use to sign our packages. You can do this by running
 ```console
-$ sudo apt-key adv --keyserver //keyserver.ubuntu.com --recv-keys C7A7DA52
+$ sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys C7A7DA52
 ```
 
 ## Is this urgent?
