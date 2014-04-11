@@ -1,6 +1,6 @@
 Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
 
-The current version is **4.2.0 (Linux)/4.2.0 (Windows)**. See our [Change Log](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md) for details and our [Upgrade Notes](wiki/Upgrade-Notes).
+The current version is **4.2.1 (Linux)/4.2.1 (Windows)**. See our [Change Log](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md) for details and our [Upgrade Notes](wiki/Upgrade-Notes).
 
 ## Installing & Configuring
 
