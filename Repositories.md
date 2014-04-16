@@ -14,7 +14,7 @@ Once this is done you can use the new repository and download Datadog's agent.
     sudo apt-get update
     sudo apt-get install datadog-agent
 
-Then copy `/etc/dd-agent/datadog-agent.conf.example` into `/etc/dd-agent/datadog-agent.conf` and plug in the API key found under the [Setup drop-down](https://app.datadoghq.com/account/settings#agent).
+Then copy `/etc/dd-agent/datadog.conf.example` into `/etc/dd-agent/datadog.conf` and plug in the API key found under the [Setup drop-down](https://app.datadoghq.com/account/settings#agent).
 
 Finally start the agent:
 
