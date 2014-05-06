@@ -8,6 +8,8 @@ you may encounter the following error message:
 GPG error: http://apt.datadoghq.com unstable Release: The following
 signatures were invalid: KEYEXPIRED 1394856986 KEYEXPIRED 1394856986
 KEYEXPIRED 1394856986
+# or
+W: GPG error: http://apt.datadoghq.com unstable Release: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 226AE980C7A7DA52
 ```
 
 ## Cause
