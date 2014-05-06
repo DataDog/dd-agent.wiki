@@ -65,6 +65,8 @@ Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/
 
 Learn more about dogstatsd in our [documentation](http://docs.datadoghq.com/guides/dogstatsd/).
 
+Note: A script to benchmark dogstatsd memory consumption is available at this [gist](https://gist.github.com/bunelr/7d0255a827e84dc28125)
+
 # Pup
 
 You can read more about Pup [here](http://www.datadoghq.com/2012/08/easy-app-metrics-with-pup/)
