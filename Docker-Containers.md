@@ -6,6 +6,8 @@ To make your Agent run on a container, you will need to create a Docker image co
 
 **WARNING**: Even with the `--privileged` flag, some system metrics will be incorrect. Metrics such as CPU, network or process memory usage will be restricted to the container. But load, memory, disk usage and latency will reflect the state of the host.
 
+If you want to get all system metrics from your Docker host, you will need to install the Agent outside of Docker.
+
 # Quick Start
 
 Create a `Dockerfile` to set your API key.
