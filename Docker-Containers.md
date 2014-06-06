@@ -23,11 +23,11 @@ Build it.
 
 `docker build .`
 
-Then run it with the `--privileged` flag. This flag allows the container to get access to the host system. It is needed to get system metrics (such as memory or CPU) from the host.
+Then run it. The `--privileged` flag allows the container to get access to the host system for some metrics, such as load or disk usage.
 
 `docker run -d -name dd-agent --privileged dd-agent_image_id`
 
-That's it! Now your Agent is reporting metrics about your host.
+That's it! Now your Agent is reporting metrics to Datadog.
 
 
 ## Integration configuration
