@@ -30,12 +30,7 @@ That's it! Now your Agent is reporting metrics about your host.
 
 The default setup only report system metrics. You can change parameters in `datadog.conf` file the same way as the API key. You can also add files to `/etc/dd-agent/conf.d` and install packages/modules to enable specific integrations.
 
-Example with `Redis`, add to the `Dockerfile`:
-
-```
-RUN apt-get install python-redis -y
-RUN mv /etc/dd-agent/conf.d/redis.yaml.example /etc/dd-agent/conf.d/redis.yaml
-```
+[Here you can find some examples](https://github.com/DataDog/docker-dd-agent/tree/master/examples).
 
 ## DogStatsD
 
