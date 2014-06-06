@@ -4,6 +4,8 @@ If you are using Docker on one of your hosts, you will be interested in the [Doc
 
 To make your Agent run on a container, you will need to create a Docker image containing the Agent and your configuration. We already provide a base image containing the Agent and its dependencies so that you just have to add a [layer](http://docs.docker.io/terms/layer/) with your configuration.
 
+**WARNING**: Even with the `--privileged` flag, some system metrics will be incorrect. Metrics such as CPU, network or process memory usage will be restricted to the container. But load, memory, disk usage and latency will reflect the state of the whole host.
+
 # Quick Start
 
 Create a `Dockerfile` to set your API key.
