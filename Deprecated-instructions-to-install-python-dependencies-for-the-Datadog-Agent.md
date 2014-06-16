@@ -2,6 +2,16 @@ Prior to Agent 5.0.0, some Python dependencies needed by some checks were not bu
 
 This page aims at helping installing these dependencies if you want to use the Datadog Agent < 5.0.0
 
+* [Cacti](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#cacti)
+* [GUnicorn](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#gunicorn)
+* [HDFS](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#hdfs)
+* [Kafka](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#kafka)
+* [Memcached](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#memcached)
+* [MongoDB](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#mongodb)
+* [MySQL](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#mysql)
+* [PostgreSQL](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#postgresql)
+* [Redis](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#redis)
+
 ## Cacti
 <ol>
     <li>Install the python MySQL module on your Cacti server
@@ -184,4 +194,3 @@ echo -e "&#92;033[0;32mredis python module - OK&#92;033[0m"</code></pre>
 
 <br/><strong>Note</strong>: There is a <a href="https://github.com/andymccurdy/redis-py/issues/293">known issue</a> with python-redis 2.0.0 that causes it to fail on running <code>redis-cli info</code> on a slave. If you are going to be capturing metrics from a redis slave, it's recommended that you use <code>easy_install</code> to get the latest version:
 </ol>
-
