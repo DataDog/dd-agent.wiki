@@ -1,6 +1,6 @@
 Prior to Agent 5.0.0, some Python dependencies needed by some checks were not bundled with the Datadog Agent.
 
-This page aims at helping installing these dependencies if you want to use the Datadog Agent < 5.0.0
+If you are using using the Datadog Agent < 5.0.0 and want to install the dependencies, please follow the instructions below.
 
 * [Cacti](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#cacti)
 * [GUnicorn](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#gunicorn)
