@@ -6,7 +6,7 @@ We provide 2 containers, [one for the Agent](https://github.com/DataDog/docker-d
 
 **WARNING**: It is recommended to run the Agent directly on the host as some features are missing if the Agent run inside a Docker container.
 
-Documentation: 
+## Documentation
 
-* [docker-dd-agent README](https://github.com/DataDog/docker-dd-agent)
-* [docker-dogstatsd README](https://github.com/DataDog/docker-dogstatsd)
+* [Agent container](https://github.com/DataDog/docker-dd-agent)
+* [DogStatsD container](https://github.com/DataDog/docker-dogstatsd)
