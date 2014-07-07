@@ -35,7 +35,7 @@ To add Datadog's YUM repository, simply create the file `/etc/yum.repo.d/datadog
 
     [datadog]
     name = Datadog, Inc.
-    baseurl = http://apt.datadoghq.com/rpm/
+    baseurl = http://yum.datadoghq.com/rpm/
     enabled=1
     gpgcheck=0
 
@@ -50,7 +50,7 @@ If you already have python 2.6 installed you can install the agent with the foll
 
 The python 2.6 version has a few extra features, such as resilience to dropped connections between the agent and Datadog, as well as the ability to act as a proxy for other agents.
 
-Alternatively you can  [download](http://apt.datadoghq.com/rpm/) the agent directly.
+Alternatively you can  [download](http://yum.datadoghq.com/rpm/) the agent directly.
 
 Whether you install the rpm via yum or directly the last steps are the same.
 
