@@ -1,3 +1,13 @@
+# DEPRECATED
+
+This page is no longer updated and will be removed at some point in the future.
+
+Please follow the directions located at https://app.datadoghq.com/account/settings#agent and select the correct version for your platform.
+
+----------------------------
+## DEPRECATED
+Yes, it's all deprecated.
+
 Debian and Ubuntu
 ==============
 
@@ -22,6 +32,7 @@ Finally start the agent:
 
 RedHat and CentOS
 ===============
+## DEPRECATED
 
 Prerequisite
 --------------
@@ -60,3 +71,5 @@ Copy and edit the agent's configuration file:
     sudo vim /etc/dd-agent/datadog.conf
     # Update the api key and enable sections based on the applications you want to monitor
     sudo service datadog-agent start
+
+## DEPRECATED
