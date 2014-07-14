@@ -22,7 +22,7 @@ this example assume that the proxy name is `proxy-node`. This node
 
 2. Verify SSL connectivity on `proxy-node`
 
-    `curl -v https://app.datadoghq.com/aacount/login 2>&1 | grep "200 OK"`
+    `curl -v https://app.datadoghq.com/account/login 2>&1 | grep "200 OK"`
 
 3. Allow non-local traffic on `proxy-node` by changing the following line in `/etc/dd-agent/datadog.conf`. `# non_local_traffic: no` should read `non_local_traffic: yes`.
 
