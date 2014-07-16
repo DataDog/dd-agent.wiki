@@ -4,25 +4,34 @@ Datadog can ingest [Graphite](http://graphite.wikidot.com) data in real-time. `d
 
 1. Install `dd-agent` version 2.2.1 or later. Detailed instructions are available [here](http://docs.datadoghq.com/guides/basic_agent_usage/).
 2. Update `/etc/dd-agent/datadog.conf` and enable the graphite listener
-```
-[Main]
-# ...
-# ...
-# Start a graphite listener on this port
-graphite_listen_port: 17124
-# ...
-```
+   
+ ```
+ [Main]
+ # ...
+ # ...
+ # Start a graphite listener on this port
+ graphite_listen_port: 17124
+ # ...
+ ```
 3. Restart `dd-agent`
 4. Update `relay-rules.conf` to send part all your metrics to `dd-agent`.
 Assuming the agent runs on the same hosts as the `carbon-relay` daemon:
-```
-# You must have exactly one section with 'default = true'
-[default]
-default = true
-servers = 127.0.0.1:17124
-```
+
+ ```
+ # You must have exactly one section with 'default = true'
+ [default]
+ default = true
+ destinations = 127.0.0.1:17124
+ ```
 If you already use `carbon-relay`, refer to the [documentation](http://graphite.readthedocs.org/en/latest/config-carbon.html#relay-rules-conf) for more details.
-5. Restart `carbon-relay`
+5. Update the relay section of `carbon.conf`
+
+ ```
+ [relay]
+ ...
+ destinations = 127.0.0.1:17124
+ ```
+6. Restart `carbon-relay` and `carbon-cache`
 
 If you run on Ubuntu and don't have graphite installed, you can follow [these steps](https://gist.github.com/3219402) to get started.
 
