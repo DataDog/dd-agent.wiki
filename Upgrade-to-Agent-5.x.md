@@ -1,22 +1,23 @@
 ## Summary
-* [What is Datadog Agent 5.0.0 ?](#what-is-datadog-agent-500-)
-* [What issues will it solve ?](#what-issues-will-it-solve-)
-* [What will break ?](#what-will-break-)
-* [How to install or update automatically?](#
-* [How to install with chef?](#what-will-break-)
+* [What is Datadog Agent 5.0.0?](#what-is-datadog-agent-500)
+* [What issues will it solve?](#what-issues-will-it-solve)
+* [What will break?](#what-will-break)
+* [How to install or update automatically?](#how-to-install-or-update-automatically)
+* [How to install with Chef?](#what-will-break)
+* [How to install with chef?](#what-will-break)
 
 
 
-## What is Datadog Agent 5.0.0 ?
+## What is Datadog Agent 5.0.0?
 Datadog Agent 5.0.0 is the latest major version of the Datadog Agent. Its main improvement being that it will be self-contained. All dependencies required by the Agent to run will be part of the package.
 
-## What issues will it solve ?
+## What issues will it solve?
 * Conflicts with dependencies (Tornado, Supervisor, Check dependencies: MysqlDB, Postgres....)
 * On Centos 5, there is no forwarder which can create some issues (such as no proxy support for Dogstatsd). This will be solved
 * Full support of Fedora Core
 * Up-to-date dependencies
  
-## What will break ?
+## What will break?
 * If you were using a custom check that needed python dependencies you will have to reinstall them using the bundled pip:
      * 
        ``` 
@@ -32,7 +33,7 @@ Datadog Agent 5.0.0 is the latest major version of the Datadog Agent. Its main i
 DD_API_KEY=YOUR_API_KEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
 ```
         
-## How to install with chef?
+## How to install with Chef?
 * Use the beta branch of our omnibus cookbook by editing your Berksfile to point to it:
 ```
 cookbook 'datadog', :git => 'https://github.com/datadog/chef-datadog.git', :ref => "omnibus"
@@ -44,7 +45,7 @@ cookbook 'datadog', :git => 'https://github.com/datadog/chef-datadog.git', :ref 
 DD_API_KEY=YOUR_API_KEY sh -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/setup_agent.sh)"
 ```
 
-## How to upgrade/install step by step ?
+## How to upgrade/install step by step?
 
 * On Debian/Ubuntu (All versions/All architectures):
    * Edit /etc/apt/sources.list.d/datadog.list to include the following:
