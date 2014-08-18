@@ -29,7 +29,12 @@ Datadog Agent 5.0.0 is the latest major version of the Datadog Agent. Its main i
 * See the full Changelog here: https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md
    
 ## How to install or update automatically?
-* Run this script (make sure to replace "YOUR_API_KEY" by your actual API key):
+* On Windows, download and install the new version of the package:
+```
+https://s3.amazonaws.com/ddagent-windows-stable/ddagent-cli.msi
+```
+
+* On Ubuntu/Debian/CentOS/RHEL/Amazon Linux/Fedora: Run this script (make sure to replace "YOUR_API_KEY" by your actual API key):
 ```
 DD_API_KEY=YOUR_API_KEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
 ```
