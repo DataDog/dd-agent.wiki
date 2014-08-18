@@ -35,10 +35,7 @@ DD_API_KEY=YOUR_API_KEY bash -c "$(curl -L https://raw.githubusercontent.com/Dat
 ```
         
 ## How to install or update with Chef?
-* Use the beta branch of our omnibus cookbook by editing your Berksfile to point to it:
-```
-cookbook 'datadog', :git => 'https://github.com/datadog/chef-datadog.git', :ref => "omnibus"
-```
+* Upgrade to the latest version of the Datadog Cookbook.
 
 ## How to install or update from source?
 * Run this script (make sure to replace "YOUR_API_KEY" by your actual API key):
