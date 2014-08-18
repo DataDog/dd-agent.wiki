@@ -3,8 +3,9 @@
 * [What issues will it solve?](#what-issues-will-it-solve)
 * [What will break?](#what-will-break)
 * [How to install or update automatically?](#how-to-install-or-update-automatically)
-* [How to install with Chef?](#what-will-break)
-* [How to install with chef?](#what-will-break)
+* [How to install or update with Chef?](#how-to-install-or-update-with-chef)
+* [How to install or update from source?](#how-to-install-or-update-from-source)
+* [How to install or update step by step?](#how-to-install-or-update-from-source)
 
 
 
@@ -33,19 +34,19 @@ Datadog Agent 5.0.0 is the latest major version of the Datadog Agent. Its main i
 DD_API_KEY=YOUR_API_KEY bash -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/install_agent.sh)"
 ```
         
-## How to install with Chef?
+## How to install or update with Chef?
 * Use the beta branch of our omnibus cookbook by editing your Berksfile to point to it:
 ```
 cookbook 'datadog', :git => 'https://github.com/datadog/chef-datadog.git', :ref => "omnibus"
 ```
 
-## How to install from source?
+## How to install or update from source?
 * Run this script (make sure to replace "YOUR_API_KEY" by your actual API key):
 ```
 DD_API_KEY=YOUR_API_KEY sh -c "$(curl -L https://raw.githubusercontent.com/DataDog/dd-agent/master/packaging/datadog-agent/source/setup_agent.sh)"
 ```
 
-## How to upgrade/install step by step?
+## How to install or update step by step?
 
 * On Debian/Ubuntu (All versions/All architectures):
    * Edit /etc/apt/sources.list.d/datadog.list to include the following:
