@@ -5,8 +5,8 @@
 * [How to install or update automatically?](#how-to-install-or-update-automatically)
 * [How to install or update with Chef?](#how-to-install-or-update-with-chef)
 * [How to install or update from source?](#how-to-install-or-update-from-source)
-* [How to install or update step by step?](#how-to-install-or-update-from-source)
-
+* [How to install or update step by step?](#how-to-install-or-update-step-by-step)
+* [Support](#support)
 
 
 ## What is Datadog Agent 5.0.0?
