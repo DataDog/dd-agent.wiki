@@ -9,6 +9,7 @@ If you are using using the Datadog Agent version < 5.0.0 and want to install the
 * [Memcached](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#memcached)
 * [MongoDB](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#mongodb)
 * [MySQL](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#mysql)
+* [Nagios](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#nagios)
 * [PostgreSQL](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#postgresql)
 * [Redis](https://github.com/DataDog/dd-agent/wiki/Deprecated-instructions-to-install-python-dependencies-for-the-Datadog-Agent#redis)
 
@@ -143,6 +144,15 @@ echo -e "&#92;033[0;32mpython module - OK&#92;033[0m"</code></pre>
 echo -e "&#92;033[0;31mMissing MySQLdb python module&#92;033[0m" || &#92;
 echo -e "&#92;033[0;32mpython module - OK&#92;033[0m"</code></pre>
      </li>
+</ol>
+
+## Nagios
+<ol>
+    <li>Find the Nagios log on your server. (Usually <em>/var/log/nagios3/nagios.log</em>)
+        <pre class="linux"><code>sudo find /etc -type f -name nagios.cfg -exec grep log_file {} \;</code></pre></li>
+    <li>Configure the Datadog Agent to access Nagios
+<br />Edit /etc/dd-agent/datadog.conf and add:
+        <pre class="linux"><code>nagios_log: /var/log/nagios3/nagios.log</code></pre></li>
 </ol>
 
 ## PostgreSQL
