@@ -11,12 +11,12 @@ The Datadog Agent 4.0.0 also contains some new features and bug fixes, [here is 
 
 
 ## Cassandra, Tomcat, SolR, ActiveMQ and JMX checks
-* The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm). The new connector **will be limited to 100 metrics per instance**. This limit was implemented, as depending on your configuration, the check could collect tens of thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
+* The new version of the Agent includes a new in-house JMX Connector (JMXFetch: https://github.com/Datadog/jmxfetch) which is more efficient and more reliable than the previous connector (JMXTerm). The new connector **will be limited to 350 metrics per instance**. This limit was implemented, as depending on your configuration, the check could collect tens of thousands of metrics which would cause high resources consumption (CPU/Memory/Network).
 To see if you are hitting that limit, you can simply read the info page after the Agent has started.
 
   * If you are hitting the limit, you can easily customize the metrics you want to collect by following this guide:
      * http://docs.datadoghq.com/integrations/java/
-  * If you need to increase the limit of 100 metrics per instance, please get in touch with support@datadoghq.com
+  * If you need to increase the limit of 350 metrics per instance, please get in touch with support@datadoghq.com
 
 * For these integrations (JMX, Tomcat, Cassandra, Solr, ActiveMQ), support of old-style configuration (using datadog.conf) **is removed**. Agent 4.0.0 **includes an automatic migration script** which will create a matching yaml configuration file in your conf.d directory. However, it won't modify your datadog.conf file which means that if you had the old-style configuration in datadog.conf and if you edit one of those checks in this file, **it won't have any effect**. To edit the configuration of the integrations, edit the matching file in your conf.d directory.
 
