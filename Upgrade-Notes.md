@@ -1,4 +1,5 @@
-**NOTE: This page is now deprecated. Please see https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md for details on the latest agent version.**
+**NOTE: This page is now deprecated. Please see https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md 
+for details on the latest agent version.**
 
 
 
