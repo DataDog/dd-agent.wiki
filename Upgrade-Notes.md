@@ -1,3 +1,7 @@
+**NOTE: This page is now deprecated. Please see https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md for details on the latest agent version.**
+
+
+
 This page details additional notes about Datadog agent versions.
 
 # 3.5.x-3.9.x
