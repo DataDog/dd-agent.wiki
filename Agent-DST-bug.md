@@ -14,7 +14,7 @@ If you have monitors on metrics with timeframes shorter than 1 hour, you may rec
 You have 2 options.
 
 1. Upgrade the Agents on the affected servers to 5.0.5 ([Agent install instructions](https://app.datadoghq.com/account/settings#agent))
-1. Schedule an agent restart shortly after DST ends (e.g. use cron to restart the agent at 02:01 local time)
+1. Schedule an agent restart shortly after DST ends (e.g. use cron to restart the agent at 01:01 local time)
 
 # How to tell whether your servers are affected
 
