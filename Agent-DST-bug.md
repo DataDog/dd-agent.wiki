@@ -1,6 +1,6 @@
-We recently discovered an issue that affects Datadog Agents only on servers with clocks set to Daylight Saving Time (DST). If your servers' clock are set to DST, you should upgrade the Agent to v5.0.5 before DST ends or restart the Agent shortly after DST ends. DST ends on Sunday, November 2nd, 2014 at 2AM local time.
+We recently discovered an issue that affects Datadog Agents **only on servers with clocks set to Daylight Saving Time (DST)**. If your servers' clock are set to DST, you should upgrade the Agent to v5.0.5 before DST ends or restart the Agent shortly after DST ends. DST ends on Sunday, November 2nd, 2014 at 2AM local time.
 
-If your servers' clock are set to UTC or to a timezone without DST, you can ignore this message.
+If your servers' clock are set to UTC or to a timezone without DST, your servers are not affected.
 
 # Impact of the DST bug
 
