@@ -49,6 +49,7 @@ DD_API_KEY=YOUR_API_KEY bash -c "$(curl -L https://raw.githubusercontent.com/Dat
         
 ## How to install or update with Chef?
 * Upgrade to the latest version of the Datadog Cookbook.
+* To upgrade, you will need to force the installation of the latest version by setting the attribute [:datadog][:version] to the last version available in the repository.
 
 ## How to install or update from source?
 * Run this script (make sure to replace "YOUR_API_KEY" by your actual API key):
