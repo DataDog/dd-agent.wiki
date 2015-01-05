@@ -54,13 +54,7 @@ to true.
 
 ## Default Agent Network Traffic
 
-### RedHat and CentOS 5 (python2.4-based)
-
-If you run CentOS 5 you can run the agent by simply installing `datadog-agent-base`. In this case traffic flows like this:
-
-    datadog-agent --(https)--> https://app.datadoghq.com
-
-### Debian, Ubuntu, Mac OS X (python2.6-based)
+### Debian, Ubuntu, RedHat, CentOS Mac OS X
 
 In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
 
