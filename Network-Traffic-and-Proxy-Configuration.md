@@ -45,7 +45,6 @@
 * 17123: agent forwarder, used to buffer traffic in case of network
   splits between the agent and Datadog
 * 17124: optional graphite adapter
-* 17125: local metric frontend, a.k.a. Pup
 * 8125: dogstatsd
 
 Starting with version 3.4.0, these ports are available on localhost
