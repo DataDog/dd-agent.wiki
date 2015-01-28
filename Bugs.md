@@ -1,6 +1,6 @@
 So you found a bug in the agent? Don't hesitate to file it, we really need this input to keep improving the code for all environments.
 
-# Specific check bug
+## Specific check bug
 _You installed a check but it's not working? or maybe not working as expected?_
 
 **Run down this checklist to file a bug!**
