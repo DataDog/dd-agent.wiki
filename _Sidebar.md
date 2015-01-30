@@ -11,6 +11,7 @@ _This sidebar is WORK IN PROGRESS_
 
 * [[Debugging tips]]
 * [[FAQ]]
+* [Contact support](http://docs.datadoghq.com/help/)
 
 **Agent design**
 
