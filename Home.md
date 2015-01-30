@@ -1,11 +1,8 @@
 Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
 
-<p align="center"><a href="http://www.datadoghq.com><img src="https://www.datadoghq.com/wp-content/themes/datadog-v2.3/images/logo/datadog_logo_vertical_title_large.png" alt="Datadog Logo" width="300px"></a></p>
+<p align="center"><a href="http://www.datadoghq.com"><img src="https://www.datadoghq.com/wp-content/themes/datadog-v2.3/images/logo/datadog_logo_vertical_title_large.png" alt="Datadog Logo" width="300px"></a></p>
 
-## Installing & Configuring
-
-* Simple instructions available directly in [Datadog](https://app.datadoghq.com/account/settings#agent).
-* Want to know what kind of traffic to expect from the Agent? Want to proxy all agent traffic through one agent? [Network Traffic and Proxy Configuration](wiki/Network-Traffic-and-Proxy-Configuration) is for you.
+**Check out the sidebar to start with.**
 
 ## Feeding Datadog with...
 All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
