@@ -1,7 +1,5 @@
 If you ever land on this page, first, thank you for caring and having some interest in the Datadog agent. 
 
-<p align="center"><img src="https://www.datadoghq.com/wp-content/themes/datadog-v2.3/images/logo/datadog_logo_vertical_title_large.png" alt="Datadog Logo" width="300px"></p>
-
 # So what now?
 
 A few scenarios:
