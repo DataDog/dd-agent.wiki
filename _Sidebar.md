@@ -4,6 +4,8 @@ _This sidebar is WORK IN PROGRESS_
 
 * [[Agent installation]]
 * [Changelog](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md)
+* [Proxy configuration](Network Traffic and Proxy Configuration)
+* [Network traffic](Network Traffic and Proxy Configuration)
 
 **Getting help**
 
