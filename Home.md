@@ -19,10 +19,6 @@ We are working on letting you easily extend the Datadog Agent. Right now you can
 * Write your own custom plugins called [Agent Checks](http://docs.datadoghq.com/guides/agent_checks/).
 * Parse log files to extract and submit your own [metrics and events](http://docs.datadoghq.com/guides/logs/) to Datadog.
 
-## Troubleshooting/FAQ
-
-* See [FAQ](wiki/FAQ)
-
 ## OS-specific Notes
 
 * [SmartOS](wiki/SmartOS)
