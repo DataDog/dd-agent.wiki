@@ -27,8 +27,9 @@ Examples, see:
   * https://github.com/DataDog/dd-agent/commit/677417fe12b1914e4322ac2c1fd1645cb0f1de31
   * and if you like extremism, [this is for you](https://github.com/torvalds/linux/pull/17#issuecomment-5659933)
 
-## New check
+## Pull requests
+When you are ready to submit your changes, submit a pull request.
 
-## Improving check
+It's a good habit to run all tests locally before creating the pull request, because our CI builder will first try to run the tests and we'll try hard to merge the PR only if the build succeds.
 
-## Testing
+Please try to summarize with a good [title](Conventions#github-titles) and message your change and cross-reference any opened bugs on the matter.
