@@ -32,4 +32,4 @@ When you are ready to submit your changes, submit a pull request.
 
 It's a good habit to run all tests locally before creating the pull request, because our CI builder will first try to run the tests and we'll try hard to merge the PR only if the build succeds.
 
-Please try to summarize with a good [title](Conventions#github-titles) and message your change and cross-reference any opened bugs on the matter.
+Please try to summarize with a good [title](Conventions#github-titles) and a message describing your change (or Github will also copy the commit message for you) and cross-reference any opened bugs on the matter.
