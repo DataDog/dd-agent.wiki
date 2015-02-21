@@ -1,9 +1,14 @@
 ## Network Security
 
 1. **Traffic is always initiated by the agent to Datadog. No sessions are ever initiated from Datadog back to the agent**
-2. All traffic is sent over SSL.
-3. The destination for all agent data is `app.datadoghq.com`. It is a **CNAME**; its IP address is subject to change but belongs to the ranges:
+2. All traffic is sent over SSL
+3. The destination for all agent data is
+    1. **Agents < 5.2.0** `app.datadoghq.com`
+    1. **Agents >= 5.2.0** `<version>-app.agent.datadoghq.com`
 
+> This decision was taken after the POODLE problem, see [CHANGELOG](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md#520--02-17-2015)
+
+It is a **CNAME**; its IP address is subject to change but belongs to the ranges:
 ``` 
 23.20.0.0/14 (23.20.0.1 - 23.23.255.254)
 50.16.0.0/15 (50.16.0.1 - 50.17.255.254)
@@ -59,6 +64,8 @@ to true.
 In most cases (on linux) you run the agent by installing `datadog-agent`: In that case traffic flows like this:
 
     datadog-agent --(localhost:17123)--> datadog-agent --(https)--> https://app.datadoghq.com
+
+_Or `<version>-app.agent.datadoghq.com` from version 5.2.x_
 
 ## Using Proxies
 
