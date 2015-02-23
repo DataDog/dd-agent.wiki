@@ -73,4 +73,11 @@ For a detailed configuration guide on proxy setup, head over to [Proxy Configura
 
 ## New agent endpoints
 
-This is related to agents `>= 5.2.0`
+Starting with Agent 5.2.0, we switched to versioned endpoints, i.e. each version of the agent will hit a different endpoint based on the version of the *Forwarder*.
+
+i.e. Agent 5.2.0 will hit 5-2-0-app.agent.datadoghq.com
+This decision was made to allow us to route traffic differently according to the Datadog Agent version so we can provide new functionalities to newer versions of the Agent without breaking compatibility with older versions of the agent.
+
+It is safe to assume that we'll be using *.agent.datadoghq.com for a while, however, the -app suffix will likely change in a future version of the Datadog Agent as we are working on a better separation of metrics and metadata.
+
+As a consequence you should whitelist *.agent.datadoghq.com in your firewalls.
