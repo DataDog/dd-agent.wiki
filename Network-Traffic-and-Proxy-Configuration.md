@@ -6,7 +6,7 @@
     1. **Agents < 5.2.0** `app.datadoghq.com`
     1. **Agents >= 5.2.0** `<version>-app.agent.datadoghq.com`
 
-> This decision was taken after the POODLE problem, see [CHANGELOG](https://github.com/DataDog/dd-agent/blob/master/CHANGELOG.md#520--02-17-2015)
+> This decision was taken after the POODLE problem, see the [new agent endpoints details](#new-agent-endpoints)
 
 It is a **CNAME**; its IP address is subject to change but belongs to the ranges:
 ``` 
@@ -70,3 +70,7 @@ _Or `<version>-app.agent.datadoghq.com` from version 5.2.x_
 ## Using Proxies
 
 For a detailed configuration guide on proxy setup, head over to [Proxy Configuration](Proxy-Configuration).
+
+## New agent endpoints
+
+This is related to agents `>= 5.2.0`
