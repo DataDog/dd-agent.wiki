@@ -110,7 +110,7 @@ backend datadog
     balance roundrobin
     mode tcp
     option tcplog
-    server mothership app.datadoghq.com:443 check port 80
+    server mothership haproxy-app.agent.datadoghq.com:443 check port 80
 ```
 
 Once the HAProxy configuration is in place, you can reload it or
