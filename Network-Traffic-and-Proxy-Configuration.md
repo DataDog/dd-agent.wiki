@@ -47,6 +47,8 @@ It is a **CNAME**; its IP address is subject to change but belongs to the ranges
 216.182.224.0/20 (216.182.224.1 - 216.182.239.254)
 ```
 
+To regenerate this list, you can run this small shell script [located here](https://gist.github.com/darron/811cf41a6ec3dbfcb97a).
+
 ## Open Ports
 
 * 17123: agent forwarder, used to buffer traffic in case of network
