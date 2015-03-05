@@ -20,7 +20,7 @@ Instead, the commit shortlog should focus on describing the change in a sane way
 
 The commit message should describe the reason for the change and extra details that will allow someone later on to understand in 5 seconds the same thing you've been working on for a day.
 
-If your commit is only shipping documentation changes or example files, and is a complete no-op for the test suite, please add the **[skip ci]** suffix to skip the build and let you build slot to someone else _in need :wink:_
+If your commit is only shipping documentation changes or example files, and is a complete no-op for the test suite, please add **[skip ci]** in the commit message body to skip the build and let you build slot to someone else _in need :wink:_
 
 Examples, see:
   * https://github.com/DataDog/dd-agent/commit/44bc927aaaf2925ef081768b5888bbb20a5bb3bd
