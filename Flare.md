@@ -1,0 +1,138 @@
+# Run the flare command
+
+_The flare command asks for confirmation before uploading the logs to Datadog_
+
+## Linux
+
+### On packaged Linux (Debian, CentOS, ...)
+
+Run `sudo /etc/init.d/datadog-agent flare {case_id}`. (`case_id` being the Zendesk case id, optional)
+
+### On source install
+
+Run `sudo ~/.datadog-agent/bin/agent flare {case_id}`. (`case_id` being the Zendesk case id, optional)
+
+Example output:
+```
+2015-03-12 22:51:06,106 | INFO | dd.collector | flare(flare.py:91) | Collecting logs and configuration files:
+2015-03-12 22:51:06,107 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/collector.log
+2015-03-12 22:51:06,111 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/forwarder.log.1
+2015-03-12 22:51:07,767 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/forwarder.log
+2015-03-12 22:51:08,330 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/dogstatsd.log
+2015-03-12 22:51:08,637 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/dogstatsd.log.1
+2015-03-12 22:51:08,650 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/jmxfetch.log
+2015-03-12 22:51:08,876 | INFO | dd.collector | flare(flare.py:163) |   * /var/log/datadog/supervisord.log
+2015-03-12 22:51:08,890 | INFO | dd.collector | flare(flare.py:172) |   * /etc/dd-agent/datadog.conf
+2015-03-12 22:51:08,892 | INFO | dd.collector | flare(flare.py:183) |   * /etc/dd-agent/supervisor.conf
+2015-03-12 22:51:08,907 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/fluentd.yaml
+2015-03-12 22:51:08,912 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/jmx.yaml
+2015-03-12 22:51:08,920 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/activemq.yaml - this file contains a password which has been removed in the version collected
+2015-03-12 22:51:08,924 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/etcd.yaml
+2015-03-12 22:51:08,927 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/mysql.yaml - this file contains a password which has been removed in the version collected
+2015-03-12 22:51:08,934 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/consul.yaml
+2015-03-12 22:51:08,936 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/nginx.yaml
+2015-03-12 22:51:08,939 | INFO | dd.collector | flare(flare.py:211) |   * /etc/dd-agent/conf.d/network.yaml
+2015-03-12 22:51:08,940 | INFO | dd.collector | flare(flare.py:95) |   * datadog-agent configcheck output
+2015-03-12 22:51:09,017 | INFO | dd.collector | flare(flare.py:97) |   * datadog-agent status output
+2015-03-12 22:51:10,102 | INFO | dd.collector | flare(flare.py:99) |   * datadog-agent info output
+2015-03-12 22:51:10,286 | INFO | dd.collector | flare(flare.py:102) | Saving all files to /tmp/datadog-agent-2015-03-12-22-51-06.tar.bz2
+/tmp/datadog-agent-2015-03-12-22-51-06.tar.bz2 is going to be uploaded to Datadog.
+Do you want to continue [Y/n]?
+Please enter your email: *****@datadoghq.com
+2015-03-12 22:51:19,913 | INFO | dd.collector | flare(flare.py:114) | Uploading /tmp/datadog-agent-2015-03-12-22-51-06.tar.bz2 to Datadog Support
+2015-03-12 22:51:20,360 | INFO | dd.collector | flare(flare.py:300) | Your logs were successfully uploaded. For future reference, your internal case id is 666
+```
+
+## Mac/Windows
+
+Not yet.
+
+# What is collected
+
+Final content should be a compressed file: `datadog-agent-YYYY-MM-DD-hh-mm-ss.tar.bz2` (with `YYYY-MM-DD-hh-mm-ss` being the collection time).
+
+Once extrated, its content shoud be:
+```
+datadog-{hostname}
+├── configcheck.log
+├── etc
+│   ├── conf.d
+│   │   ├── activemq.yaml
+│   │   ├── consul.yaml
+│   │   ├── etcd.yaml
+│   │   ├── fluentd.yaml
+│   │   ├── jmx.yaml
+│   │   ├── mysql.yaml
+│   │   ├── network.yaml
+│   │   └── nginx.yaml
+│   ├── datadog.conf
+│   └── supervisor.conf
+├── freeze.log
+├── info.log
+├── log
+│   ├── collector.log
+│   ├── collector.log.1
+│   ├── dogstatsd.log
+│   ├── dogstatsd.log.1
+│   ├── forwarder.log
+│   ├── forwarder.log.1
+│   ├── jmxfetch.log
+│   ├── jmxfetch.log.1
+│   └── supervisord.log
+└── status.log
+```
+
+`{hostname}` is the hostname used by the agent.
+
+## Log directory
+
+It contains all agent logs (including rotated logs), `supervisord.log` on Linux.
+
+## Configuration (etc directory)
+
+Comment lines are removed from all configurations.
+
+```
+etc
+├── conf.d
+│   ├── activemq.yaml
+│   ├── consul.yaml
+│   ├── etcd.yaml
+│   ├── fluentd.yaml
+│   ├── jmx.yaml
+│   ├── mysql.yaml
+│   ├── network.yaml
+│   └── nginx.yaml
+├── datadog.conf
+└── supervisor.conf
+```
+
+Only enabled integrations configuration are collected, comment lines are removed and passwords are replaced by `*********`.
+
+The `api_key` in `datadog.conf` is replaced by `************************abcde` (`abcde` being the last 5 characters of the real `api_key`).
+
+## Other files
+
+```
+datadog-{hostname}
+├── configcheck.log
+├── freeze.log
+├── info.log
+└── status.log
+```
+
+### configcheck.log
+
+Output of the `configcheck` of the agent, check that integration configuration files are YAML valid.
+
+### freeze.log
+
+Output of `pip freeze`, versions of all libraries installed and used by the agent.
+
+### info.log
+
+Output of the `info` of the agent (Version of the agent, status and checks enabled).
+
+### status.log
+
+Output of the agent `status` (nothing on Windows), and of `supervisorctl status`.
