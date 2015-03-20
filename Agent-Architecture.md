@@ -9,8 +9,7 @@ The agent is composed of 5 major components, all written in Python. Each compone
 1. The **collector** (`agent.py`), responsible for gathering system and application metrics from the machine.
 2. The **forwarder** (`ddagent.py`), responsible for buffering and communicating with Datadog HQ over SSL.
 3. **dogstatsd** (`dogstatsd.py`), responsible for aggregating local metrics sent from your code
-4. **pup** (`pup.py`), a simple web-socket frontend to display metrics being collected in real time
-5. **[supervisord](http://supervisord.org/)**, responsible for keeping all previous processes up and running.
+4. **[supervisord](http://supervisord.org/)**, responsible for keeping all previous processes up and running.
 
 ```
 graphite  ---(tcp/17124)--->
@@ -20,8 +19,6 @@ dogstatsd ---(http)------> |
                          | |
                          v v
 collector ---(http)---> forwarder ---(https)---> datadoghq
-    |
-    >--------(http)---> pup <---(http/17125)---- localhost browser
 
 ```
 
@@ -35,7 +32,6 @@ The following ports are open for normal operations:
 
 * **forwarder** `tcp/17123` for normal operations and `tcp/17124` if graphite support is turned on
 * **dogstatsd** `udp/8125`
-* **pup** `tcp/17125`
 
 All listening processes are bound by default to 127.0.0.1 and/or ::1 on v 3.4.1 and greater of the agent. In earlier versions, they were bound to 0.0.0.0 (i.e. all interfaces).
 
@@ -66,9 +62,3 @@ Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/
 Learn more about dogstatsd in our [documentation](http://docs.datadoghq.com/guides/dogstatsd/).
 
 Note: A script to benchmark dogstatsd memory consumption is available at this [gist](https://gist.github.com/bunelr/7d0255a827e84dc28125)
-
-# Pup
-
-You can read more about Pup [here](http://www.datadoghq.com/2012/08/easy-app-metrics-with-pup/)
-
-Pup is a read-only, web application that is designed to be accessed the local server. It is designed as an aid to development and debugging, not a full-fledged front-end production service.
