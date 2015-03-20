@@ -4,7 +4,7 @@ This page gives you an overview of the agent, what its components are, how they 
 
 # Components
 
-The agent is composed of 5 major components, all written in Python. Each component runs in a separate process.
+The agent is composed of 4 major components, all written in Python. Each component runs in a separate process.
 
 1. The **collector** (`agent.py`), responsible for gathering system and application metrics from the machine.
 2. The **forwarder** (`ddagent.py`), responsible for buffering and communicating with Datadog HQ over SSL.
