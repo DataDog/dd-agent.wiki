@@ -1,6 +1,6 @@
 # dd-agent flare
 
-Starting from agent **5.3.x**, the agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
+Starting from agent **5.3.0**, the agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
 
 # How to run the flare command?
 
