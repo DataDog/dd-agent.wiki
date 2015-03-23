@@ -4,7 +4,7 @@ Old command line tools `dd-agent`, `dd-forwarder` and `dogstatsd` are deprecated
 
 ## What agents are concerned ?
 
-All packaged Unix agent.
+All packaged Unix `datadog-agent`.
 
 ## Why ?
 
