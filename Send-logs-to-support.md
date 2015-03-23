@@ -1,16 +1,28 @@
-# Run the flare command
+# dd-agent flare
+
+Starting from agent **5.3.x**, the agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
+
+# How to run the flare command?
 
 _The flare command asks for confirmation before uploading the logs to Datadog_
 
 ## Linux
 
-### On packaged Linux (Debian, CentOS, ...)
+### On packaged Linux (Debian, Ubuntu, CentOS, ...)
 
-Run `sudo /etc/init.d/datadog-agent flare {case_id}`. (`case_id` being the Zendesk case id, optional)
+Run 
+```
+sudo /etc/init.d/datadog-agent flare {case_id}
+```
+`case_id` is optional and will be communicated by Datadog support to attach your logs to an existing support case.
 
 ### On source install
 
-Run `sudo ~/.datadog-agent/bin/agent flare {case_id}`. (`case_id` being the Zendesk case id, optional)
+Run
+```
+sudo ~/.datadog-agent/bin/agent flare {case_id}
+```
+`case_id` is optional and will be communicated by Datadog support to attach your logs to an existing support case.
 
 Example output:
 ```
@@ -45,13 +57,13 @@ Please enter your email: *****@datadoghq.com
 
 ## Mac/Windows
 
-Not yet.
+Not yet available.
 
-# What is collected
+# What's collected?
 
 Final content should be a compressed file: `datadog-agent-YYYY-MM-DD-hh-mm-ss.tar.bz2` (with `YYYY-MM-DD-hh-mm-ss` being the collection time).
 
-Once extrated, its content shoud be:
+Once extracted, its content should be:
 ```
 datadog-{hostname}
 ├── configcheck.log
@@ -88,7 +100,7 @@ datadog-{hostname}
 
 It contains all agent logs (including rotated logs), `supervisord.log` on Linux.
 
-## Configuration (etc directory)
+## Configuration (/etc/dd-agent directory)
 
 Comment lines are removed from all configurations.
 
@@ -107,9 +119,9 @@ etc
 └── supervisor.conf
 ```
 
-Only enabled integrations configuration are collected, comment lines are removed and passwords are replaced by `*********`.
+Only enabled checks configurations are collected, comment lines are removed and passwords are redacted with `*********`.
 
-The `api_key` in `datadog.conf` is replaced by `************************abcde` (`abcde` being the last 5 characters of the real `api_key`).
+The `api_key` in `datadog.conf` is redacted with `************************abcde` (`abcde` being the last 5 characters of the real `api_key`).
 
 ## Other files
 
@@ -123,7 +135,7 @@ datadog-{hostname}
 
 ### configcheck.log
 
-Output of the `configcheck` of the agent, check that integration configuration files are YAML valid.
+Output of the `configcheck` of the agent, check that checks configuration files are YAML valid.
 
 ### freeze.log
 
@@ -135,4 +147,4 @@ Output of the `info` of the agent (Version of the agent, status and checks enabl
 
 ### status.log
 
-Output of the agent `status` (nothing on Windows), and of `supervisorctl status`.
+Output of the agent `status` and of `supervisorctl status`.
