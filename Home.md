@@ -5,10 +5,7 @@ Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
 **Check out the sidebar to start with.**
 
 ## Feeding Datadog with...
-All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations). If you like to feed the Datadog with exotic feeds, here's the list:
-
-* [Feeding Datadog with Ganglia](wiki/Feeding-Datadog-with-Ganglia)
-* [Feeding Datadog with Graphite](wiki/Feeding-Datadog-with-Graphite) (*experimental*)
+All stable integrations are documented in [Datadog](https://app.datadoghq.com/account/settings#integrations)
 
 ## Extending Datadog
 
@@ -18,7 +15,3 @@ We are working on letting you easily extend the Datadog Agent. Right now you can
 
 * Write your own custom plugins called [Agent Checks](http://docs.datadoghq.com/guides/agent_checks/).
 * Parse log files to extract and submit your own [metrics and events](http://docs.datadoghq.com/guides/logs/) to Datadog.
-
-## OS-specific Notes
-
-* [SmartOS](wiki/SmartOS)
