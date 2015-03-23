@@ -17,4 +17,4 @@ You can still make the links manually by running:
 sudo ln -s /opt/datadog-agent/agent/dogstatsd.py /usr/bin/dogstatsd
 sudo ln -s /opt/datadog-agent/agent/ddagent.py /usr/bin/dd-forwarder
 ```
-However we strongly advise against using `dd-forwarder`, `dogstatsd`.
+However we strongly advise against using `dd-forwarder`, `dogstatsd`, and `dd-agent` to manage your `datadog-agent` processes.
