@@ -1,6 +1,6 @@
-## GitHub titles
+## GitHub/commit titles
 
-Every PR or issue should be name like the following example:
+Every commit title, PR or issue should be name like the following example:
 ```
 [category] short description of the matter
 ```
