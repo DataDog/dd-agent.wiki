@@ -1,4 +1,4 @@
-Please go to https://datadog.zendesk.com/hc/en-us/categories/200273899-Agent for more information.
+Please go see our [Knowledge base](https://datadog.zendesk.com/hc/en-us/categories/200273899-Agent) for more information.
 
 ### Why is my agent process dying?
 
