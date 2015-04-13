@@ -24,6 +24,6 @@ _This sidebar is WORK IN PROGRESS_
 * [[Submitting Code]]
 * [[Conventions]]
 
-** Development **
+**Development**
 
 * [[Release process]]
