@@ -23,7 +23,3 @@ _This sidebar is WORK IN PROGRESS_
 * [[Bugs]]
 * [[Submitting Code]]
 * [[Conventions]]
-
-**Development**
-
-* [[Release process]]
