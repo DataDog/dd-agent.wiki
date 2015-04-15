@@ -45,7 +45,7 @@ This is where all standard metrics are gathered, every 15 seconds. To do so, the
 2. Connecting to applications' monitoring interfaces over tcp and http and parsing their results (e.g. Apache, MySQL, JMX-based applications)
 3. Tailing open files to extract metrics (e.g. nagios, jenkins)
 
-The collector also supports the execution of python-based, user-provided checks, stored in `/usr/share/datadog/agent/checks.d`. User-provided checks must inherit from the `AgentCheck` abstract class defined in [checks/__init__.py](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py).
+The collector also supports the execution of python-based, user-provided checks, stored in `/opt/datadog-agent/agent/checks.d`. User-provided checks must inherit from the `AgentCheck` abstract class defined in [checks/__init__.py](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py).
 
 # The Forwarder
 
