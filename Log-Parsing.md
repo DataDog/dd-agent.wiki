@@ -3,6 +3,12 @@ The Datadog agent can read metrics directly from your log files, either
 * from the Datadog canonical log format, without additional programming
 * from any other log format, with a customized log parsing function
 
+## Disclaimer
+
+The current implementation of the Datadog log parser is not able to handle really high throughput logs, please run benchmarks with the logs you want to monitor before using it in production.
+
+It is recommended to send metrics and events directly from your application using [Statsd](http://docs.datadoghq.com/guides/metrics/)
+
 ## Reading logs in the  Datadog canonical log format
 
 Datadog logs are formatted as follows:
