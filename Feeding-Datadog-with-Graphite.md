@@ -1,5 +1,11 @@
 Datadog can ingest [Graphite](http://graphite.wikidot.com) data in real-time. `dd-agent` understands the relay graphite protocol  and can be configured to accept connections from [carbon-relay](http://readthedocs.org/docs/graphite/en/latest/carbon-daemons.html#carbon-relay-py).
 
+## Disclaimer
+
+Please note, the Graphite sink is intended to be used as a proof-of-concept to help users have an understanding of what their data looks like within Datadog, it's not intended to be used in production or at scale today. Currently, the Graphite sink is only capable of ingesting a limited number of metrics.
+
+Furthermore, using the Graphite sink removes multiple benefits of Datadog such as our Integrations, agent resilience and tagging amongst other things. We strongly suggest reviewing the Datadog Agent coupled with DogStatsD in favor of longtime use of the Graphite sink.'
+
 # Step-by-step
 
 1. Install `dd-agent` version 2.2.1 or later. Detailed instructions are available [here](http://docs.datadoghq.com/guides/basic_agent_usage/).
