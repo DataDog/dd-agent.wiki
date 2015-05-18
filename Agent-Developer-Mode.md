@@ -1,6 +1,9 @@
 ### Agent Developer Mode
 
-The Agent Developer Mode allows the user to collect a wide array of metrics regarding the performance of the agent itself. It can be enabled by adding `developer_mode : yes` to your `datadog.conf`. There is also an option to override the `datadog.conf` setting with a `--profile` command-line flag when starting the agent. When in developer mode the following functionality is enabled in the agent:
+The Agent Developer Mode allows the user to collect a wide array of metrics concerning the performance of the agent itself. It provides visibility into performance issues and bottlenecks when writing `AgentCheck`s and when making changes to the collector core.
+
+#### Enabling Agent Developer Mode
+The developer mode can be enabled by adding `developer_mode : yes` to your `datadog.conf`. There is also an option to override the `datadog.conf` setting with the `--profile` command-line flag (e.g. `python agent.py start --profile`). When in developer mode the following functionality is enabled in the agent:
 
 1. Metrics for collection time, emit time and CPU used are sent to Datadog on every collector run.
 2. The collector loop is profiled using [cProfile](https://docs.python.org/2/library/profile.html#module-cProfile). At an interval specified by `agentConfig.collector_profile_interval` the `Pstats` output for the collector loop is dumped to `log.debug`.
@@ -31,12 +34,10 @@ Each element in the `process_metrics` list represents a single [psutil.Process](
 
 If the `agent_metrics` check cannot execute a particular method, it logs a warning and continues with its business. For debugging, the list of metrics collected in this check is available in the log(`grep` for `AGENT STATS`)
 
-Metrics collected via the `psutil` methods are parsed and aggregated in a namespace derived from the method name and its output. E.g. `get_memory_info` is parsed to `datadog.agent.collector.memory_info.rss` and `datadog.agent.collector.memory_info.vms`. The logic for this lives [here](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py#L555-L557) and [here](https://github.com/DataDog/dd-agent/blob/master/checks.d/agent_metrics.py#L48-L60). These metrics are then aggregated and forwarded to DataDog as with any other `AgentCheck`
+Metrics collected via the `psutil` methods are parsed and aggregated in a namespace derived from the method name and its output. E.g. `get_memory_info` is parsed to `datadog.agent.collector.memory_info.rss` and `datadog.agent.collector.memory_info.vms`. The logic for this parsing lives [here](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py#L555-L557) and [here](https://github.com/DataDog/dd-agent/blob/master/checks.d/agent_metrics.py#L48-L60). Once computed, these metrics are then aggregated and forwarded to DataDog as with any other `AgentCheck`
 
 #### Profiling an individual check
-It is sometimes useful to profile individual checks to spot bottlenecks and critical paths in agent performance. Individual checks can be profiled by adding the `--profile` flag to the standard `agent.py check` command line call. E.g.: `python agent.py check network --profile`.
-
-Profiling information consists of the following:
+It is sometimes useful to profile individual checks to spot bottlenecks and critical paths in agent performance. When used with `agent.py check` the `--profile` flag dumpa some interesting profiling information to stdout. Presently this consists of the following:
 1. Check runtime
 2. Memory use and Disk I/O if available
 3. [Pstats](https://docs.python.org/2/library/profile.html#module-pstats) output restricted to 20 calls.
