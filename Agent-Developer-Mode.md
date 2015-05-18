@@ -1,6 +1,6 @@
 ### Agent Developer Mode
 
-The Agent Developer Mode allows the user to collect a wide array of metrics concerning the performance of the agent itself. It provides visibility into performance issues and bottlenecks when writing `AgentCheck`s and when making changes to the collector core.
+The Agent Developer Mode allows the user to collect a wide array of metrics concerning the performance of the agent itself. It provides visibility into bottlenecks when writing `AgentCheck`s and when making changes to the collector core.
 
 #### Enabling Agent Developer Mode
 The developer mode can be enabled by adding `developer_mode : yes` to your `datadog.conf`. There is also an option to override the `datadog.conf` setting with the `--profile` command-line flag (e.g. `python agent.py start --profile`). When in developer mode the following functionality is enabled in the agent:
