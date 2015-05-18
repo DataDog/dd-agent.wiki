@@ -33,3 +33,11 @@ Metrics collected via these methods are parsed and aggregated in a namespace der
 `get_memory_info` -> `datadog.agent.collector.memory_info.rss` and `datadog.agent.collector.memory_info.vms`. The logic for this lives [here](https://github.com/DataDog/dd-agent/blob/master/checks/__init__.py#L555-L557) and [here](https://github.com/DataDog/dd-agent/blob/master/checks.d/agent_metrics.py#L48-L60). These metrics are then aggregated and forwarded to DataDog as with any other `AgentCheck`
 
 #### Profiling an individual check
+Individual checks can be profiled by adding the `--profile` flag to the standard `agent.py check` command line call. E.g.: `python agent.py check network --profile`.
+
+Profiling information consists of the following:
+1. Check runtime
+2. Memory and I/O before/after if available
+3. [Pstats](https://docs.python.org/2/library/profile.html#module-pstats) output restricted to 20 calls.
+
+[Here] is an example run for profiling the `network` check.
