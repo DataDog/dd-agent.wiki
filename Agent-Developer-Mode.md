@@ -24,6 +24,7 @@ instances:
     [{}]
 ```
 Each element in the `process_metrics` list represents a single [psutil.Process](https://pythonhosted.org/psutil/#process-class) method that will be executed against the running collector process. The `name` field specifies the name of the method, the `type` field specifies the metric type (currently only gauge and rate are supported), and the `active` field is a utility flag to activate/deactivate certain method calls during the check. Note the method specified in `name` is executed only when:
+
 1. The method is available on the `psutil.Process` class as of `psutil==2.1.1`
 2. The underlying OS supports the execution of that method (e.g `get_io_counters` is not available for OS X processes)
 
