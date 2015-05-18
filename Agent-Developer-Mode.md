@@ -2,8 +2,9 @@
 
 The Agent Developer Mode allows the user to collect a wide array of metrics regarding the performance of the agent itself. It can be enabled by adding `developer_mode : yes` to your `datadog.conf`. When in developer mode the following functionality is added to the agent:
 
-1. Metrics for collection time and emit time are sent to Datadog on every collector run.
-2. An additional check `agent_metrics` is run at the end of every collector loop. This check collects a variety of metrics about the collector's performance, and can be configured with the same interface used to configure regular `AgentCheck`s. Source code for this check can be found under [checks.d/agent_metrics.py](https://github.com/DataDog/dd-agent/blob/master/checks.d/agent_metrics.py)
+1. Metrics for collection time, emit time and CPU used are sent to Datadog on every collector run.
+2. The collector loop is profiled using [cProfile](https://docs.python.org/2/library/profile.html#module-cProfile). At an interval specified by `agentConfig.collector_profile_interval` the `Pstats` output for the collector loop is dumped to `log.debug`.
+3. An additional check `agent_metrics` is run at the end of every collector loop. This check collects a variety of metrics about the collector's performance, and can be configured with the same interface used to configure regular `AgentCheck`s. Source code for this check can be found under [checks.d/agent_metrics.py](https://github.com/DataDog/dd-agent/blob/master/checks.d/agent_metrics.py)
 
 #### Configuring the Agent Metrics Check
 Here is an example configuration for the `agent_metrics` check:
@@ -38,7 +39,7 @@ Individual checks can be profiled by adding the `--profile` flag to the standard
 
 Profiling information consists of the following:
 1. Check runtime
-2. Memory and I/O before/after if available
+2. Memory use and Disk I/O if available
 3. [Pstats](https://docs.python.org/2/library/profile.html#module-pstats) output restricted to 20 calls.
 
-[Here] is an example run for profiling the `network` check.
+[Here](https://gist.github.com/talwai/1ece431742c6ca7dd85f) is an example run for profiling the `network` check.
