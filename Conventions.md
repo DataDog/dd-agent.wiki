@@ -12,7 +12,7 @@ Every commit title, PR or issue should be named like the following example:
 * _dev_: related to development or tooling
 * _check_name_: specific to one check
 
-For descriptions, keep it short and meaningful. Here are few example to illustrate.
+For descriptions, keep it short and meaningful. Here are few examples to illustrate.
 
 ### Bad descriptions
 
