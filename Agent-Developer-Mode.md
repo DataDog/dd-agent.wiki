@@ -8,6 +8,7 @@ The developer mode can be enabled by adding to your `datadog.conf` file
 ```
 developer_mode : yes
 ```
+**Be sure to restart the agent after modifying the configuration file.**
 
 There is also an option to override the `datadog.conf` setting with the `--profile` command-line flag (e.g. `python agent.py start --profile`). When in developer mode the following functionality is enabled in the agent:
 
