@@ -12,7 +12,7 @@ developer_mode : yes
 There is also an option to override the `datadog.conf` setting with the `--profile` command-line flag (e.g. `python agent.py start --profile`). When in developer mode the following functionality is enabled in the agent:
 
 1. Metrics for collection time, emit time and CPU used are sent to Datadog on every collector run.
-2. The collector loop is profiled using [cProfile](https://docs.python.org/2/library/profile.html#module-cProfile). At an interval specified by `collector_profile_interval` in the configuration file. The `pstats` output for the collector loop is dumped to `log.debug`.
+2. The collector loop is profiled using [cProfile](https://docs.python.org/2/library/profile.html#module-cProfile). At an interval specified by `collector_profile_interval` in the configuration file, the `pstats` output for the collector loop is dumped to `log.debug` as well as to the file `./collector-stats.dmp`.
 3. An additional check `agent_metrics` is run at the end of every collector loop. This check collects a variety of metrics about the collector's performance, and can be configured with the same interface used to configure regular `AgentCheck`s. Source code for this check can be found under [checks.d/agent_metrics.py](https://github.com/DataDog/dd-agent/blob/0d59b7ee8/checks.d/agent_metrics.py)
 
 #### Configuring the Agent Metrics Check
