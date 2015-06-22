@@ -6,7 +6,7 @@ The Agent Developer Mode allows the user to collect a wide array of metrics conc
 The developer mode can be enabled by adding to your `datadog.conf` file
 
 ```
-developer_mode : yes
+developer_mode: yes
 ```
 **Be sure to restart the agent after modifying the configuration file.**
 
