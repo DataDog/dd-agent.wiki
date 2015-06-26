@@ -12,9 +12,19 @@ All packaged Unix `datadog-agent`.
 
 ## How to replace them ?
 
+### To manage the agent
+
+Use `sudo /etc/init.d/datadog-agent {start|stop|restart|status}`.
+
+### Additional deprecated `dd-agent` commands (`info`, `configcheck`)
+
+Same, use `sudo /etc/init.d/datadog-agent {info|configcheck}`.
+
+### I still want to use the previous commands anyway
+
 You can still make the links manually by running:
 ```bash
 sudo ln -s /opt/datadog-agent/agent/dogstatsd.py /usr/bin/dogstatsd
 sudo ln -s /opt/datadog-agent/agent/ddagent.py /usr/bin/dd-forwarder
 ```
-However we strongly advise against using `dd-forwarder`, `dogstatsd`, and `dd-agent` to manage your `datadog-agent` processes.
+However we strongly advise against using `dd-forwarder`, `dogstatsd`, and `dd-agent` to manage your `datadog-agent` processes. This possibility will be removed in a future version.
