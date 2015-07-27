@@ -18,6 +18,10 @@ check and the agent.
 In this document we use Nagios checks as an example and a reference
 implementation.
 
+# Disclaimer
+
+Please note, Bernard is still experimental and is not part of the default Agent package.
+
 # Architecture
 
 At the core, the agent assumes 3 functions:
