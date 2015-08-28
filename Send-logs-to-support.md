@@ -58,12 +58,12 @@ Please enter your email: *****@datadoghq.com
 ## Windows
 Available from Datadog agent 5.5.0.
 
-1. Select `Flare` from the `Actions` button's menu.
+1. Select _Flare_ from the _Actions_ button's menu.
 ![flare_button](https://cloud.githubusercontent.com/assets/5708089/9535103/e3fa062e-4ceb-11e5-9436-c3a593df5aff.png)
 2. When invited, enter your existing support case number (or leave the default value to create a new ticket).
 3. Please wait while Datadog agent is archiving logs and configurations (this usually takes about a dozen of seconds)
 4. When invited, enter your email address.
-5. The archive is uploaded and attached to the existing ticket (or a new one). If the upload failed, please consider sending manually the final archive available in `C:\Users\MYUSER\AppData\Local\Temp\datadog-agent-YYYY-MM-DD-hh-mm-ss.tar.bz`
+5. The archive is uploaded and attached to the existing ticket (or a new one). If the upload failed, please consider sending manually the final archive available in `C:\Users\MYUSER\AppData\Local\Temp\datadog-agent-YYYY-MM-DD-hh-mm-ss.tar.bz` (with `YYYY-MM-DD-hh-mm-ss` being the collection time).
 
 ![windows_flare_final](https://cloud.githubusercontent.com/assets/5708089/9535170/6edf7bc0-4cec-11e5-80de-75b4a01745f4.png)
 
