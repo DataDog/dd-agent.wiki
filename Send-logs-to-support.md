@@ -1,24 +1,35 @@
-# dd-agent flare
+# Datadog Agent _flare_
 
-Starting from agent **5.3.0**, the agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
+Datadog agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
 
 # How to run the flare command?
 
 _The flare command asks for confirmation before uploading the logs to Datadog_
 
-## Linux
+# Requirements
+Minimum supported version:
+_Linux: Datadog agent 5.3.0_
+_OSX: Datadog agent 5.4.0_
+_Windows: Datadog agent 5.5.0_
 
-### On packaged Linux (Debian, Ubuntu, CentOS, ...)
+## Linux & OS X
+### On packaged version 
 
-Run 
+On Linux systems, run 
 ```
 sudo /etc/init.d/datadog-agent flare {case_id}
 ```
-`case_id` is optional and will be communicated by Datadog support to attach your logs to an existing support case.
+
+On OS X,
+```
+datadog-agent flare {case_id}
+```
+
+where `case_id` is optional and will be communicated by Datadog support to attach your logs to an existing support case.
 
 ### On source install
 
-Run
+Run,
 ```
 sudo ~/.datadog-agent/bin/agent flare {case_id}
 ```
@@ -56,7 +67,6 @@ Please enter your email: *****@datadoghq.com
 ```
 
 ## Windows
-Available from Datadog agent 5.5.0.
 
 1. Select _Flare_ from the _Actions_ button's menu.
 ![flare_button](https://cloud.githubusercontent.com/assets/5708089/9535103/e3fa062e-4ceb-11e5-9436-c3a593df5aff.png)
@@ -66,9 +76,6 @@ Available from Datadog agent 5.5.0.
 5. The archive is uploaded and attached to the existing ticket (or a new one). If the upload failed, please consider sending manually the final archive available in `C:\Users\MYUSER\AppData\Local\Temp\datadog-agent-YYYY-MM-DD-hh-mm-ss.tar.bz` (with `YYYY-MM-DD-hh-mm-ss` being the collection time).
 
 ![windows_flare_final](https://cloud.githubusercontent.com/assets/5708089/9535170/6edf7bc0-4cec-11e5-80de-75b4a01745f4.png)
-
-## OS X
-Not yet available.
 
 # What's collected?
 
