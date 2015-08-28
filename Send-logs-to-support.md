@@ -2,15 +2,30 @@
 
 Datadog agent embeds a _flare_ command, making it easy for you to ship a tarball with your logs and configs to ease agent troubleshooting.
 
-# How to run the flare command?
+# Requirements
+Minimum supported version:<br />
+<table>
+    <tr>
+        <td>Operating system</td>
+        <td>Datadog agent version</td>
+    </tr>
+    <tr>
+        <td>Linux</td>
+        <td>5.3.0</td>
+    </tr>
+    <tr>
+        <td>OS X</td>
+        <td>5.4.0</td>
+    </tr>
+    <tr>
+        <td>Windows</td>
+        <td>5.5.0</td>
+    </tr>
+</table>
+
+# How to run the _flare_ command?
 
 _The flare command asks for confirmation before uploading the logs to Datadog_
-
-# Requirements
-Minimum supported version:
-_Linux: Datadog agent 5.3.0_
-_OSX: Datadog agent 5.4.0_
-_Windows: Datadog agent 5.5.0_
 
 ## Linux & OS X
 ### On packaged version 
