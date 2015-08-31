@@ -52,6 +52,8 @@ It is a **CNAME**; its IP address is subject to change but belongs to the ranges
 
 To regenerate this list, you can run this small shell script [located here](https://gist.github.com/darron/811cf41a6ec3dbfcb97a).
 
+[You can also subscribe to AWS Public IP Address Changes via Amazon SNS.](https://aws.amazon.com/blogs/aws/subscribe-to-aws-public-ip-address-changes-via-amazon-sns/)
+
 ## Open Ports
 
 * 17123: agent forwarder, used to buffer traffic in case of network
