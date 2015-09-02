@@ -6,8 +6,8 @@ Datadog agent embeds a _flare_ command, making it easy for you to ship a tarball
 Minimum supported version:<br />
 <table>
     <tr>
-        <td>Operating system</td>
-        <td>Datadog agent version</td>
+        <td><b>Operating system</b></td>
+        <td><b>Datadog agent version</b></td>
     </tr>
     <tr>
         <td>Linux</td>
@@ -102,18 +102,23 @@ datadog-{hostname}
 ├── configcheck.log
 ├── etc
 │   ├── conf.d
-│   │   ├── activemq.yaml
-│   │   ├── consul.yaml
-│   │   ├── etcd.yaml
-│   │   ├── fluentd.yaml
+│   │   ├── agent_metrics.yaml.default
+│   │   ├── disk.yaml.default
+│   │   ├── elastic.yaml
 │   │   ├── jmx.yaml
-│   │   ├── mysql.yaml
-│   │   ├── network.yaml
-│   │   └── nginx.yaml
+│   │   ├── network.yaml.default
+│   │   ├── nginx.yaml
+│   │   ├── ntp.yaml.default
+│   │   └── zk.yaml
 │   ├── datadog.conf
 │   └── supervisor.conf
 ├── freeze.log
 ├── info.log
+├── jmxinfo
+│   ├── java_version.log
+│   ├── jmx_status.yaml
+│   ├── list_everything.log
+│   └── list_matching_attributes.log
 ├── log
 │   ├── collector.log
 │   ├── collector.log.1
@@ -124,30 +129,32 @@ datadog-{hostname}
 │   ├── jmxfetch.log
 │   ├── jmxfetch.log.1
 │   └── supervisord.log
+├── permissions.log
 └── status.log
 ```
+_content based on Datadog agent 5.5.0_
 
 `{hostname}` is the hostname used by the agent.
 
-## Log directory
+## Log directory (`/log` directory)
 
 It contains all agent logs (including rotated logs), `supervisord.log` on Linux.
 
-## Configuration (/etc/dd-agent directory)
+## Configuration (`/etc/dd-agent` directory)
 
 Comment lines are removed from all configurations.
 
 ```
 etc
 ├── conf.d
-│   ├── activemq.yaml
-│   ├── consul.yaml
-│   ├── etcd.yaml
-│   ├── fluentd.yaml
+│   ├── agent_metrics.yaml.default
+│   ├── disk.yaml.default
+│   ├── elastic.yaml
 │   ├── jmx.yaml
-│   ├── mysql.yaml
-│   ├── network.yaml
-│   └── nginx.yaml
+│   ├── network.yaml.default
+│   ├── nginx.yaml
+│   ├── ntp.yaml.default
+│   └── zk.yaml
 ├── datadog.conf
 └── supervisor.conf
 ```
@@ -155,6 +162,22 @@ etc
 Only enabled checks configurations are collected, comment lines are removed and passwords are redacted with `*********`.
 
 The `api_key` in `datadog.conf` is redacted with `************************abcde` (`abcde` being the last 5 characters of the real `api_key`).
+
+## JMX information (`/jmxinfo` directory)*
+_\*Since Datadog agent 5.5.0, only available when a JMX integration is set_
+
+```
+jmxinfo
+├── java_version.log
+├── jmx_status.yaml
+├── list_everything.log
+└── list_matching_attributes.log
+```
+
+It contains:
+* Java version
+* JMXFetch status file
+* JMXFetch `list_everything` and `list_matching_attributes` command ouputs. More information: http://docs.datadoghq.com/integrations/java/
 
 ## Other files
 
@@ -177,6 +200,11 @@ Output of `pip freeze`, versions of all libraries installed and used by the agen
 ### info.log
 
 Output of the `info` of the agent (Version of the agent, status and checks enabled).
+
+### permission.log*
+_\*Since Datadog agent 5.5.0, only available on Unix systems_
+
+Unix permissions on collected files.
 
 ### status.log
 
