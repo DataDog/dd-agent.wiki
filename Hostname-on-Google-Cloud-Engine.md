@@ -15,4 +15,4 @@ Datadog's GCE integration relies on the hostname to link agent's data with API's
 If you currently are using the agent on GCE and plan to update to 5.4.5, please contact support@datadoghq.com to synchronize updates.
 
 
-see [PR](#1737) and [issue](#1736) for more details
+see [PR](https://github.com/DataDog/dd-agent/pull/1737) and [issue](https://github.com/DataDog/dd-agent/issues/1736) for more details
