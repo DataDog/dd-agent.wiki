@@ -12,7 +12,7 @@ _This sidebar is WORK IN PROGRESS_
 * [[Debugging tips]]
 * [[FAQ]]
 * [Contact support](http://docs.datadoghq.com/help/)
-* [[Send logs to support]]
+* [[Send logs to support using flare]]
 
 **Agent design**
 
