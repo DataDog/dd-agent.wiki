@@ -117,6 +117,7 @@ datadog-{hostname}
 ├── jmxinfo
 │   ├── java_version.log
 │   ├── jmx_status.yaml
+│   ├── jmx_status_python.yaml
 │   ├── list_everything.log
 │   └── list_matching_attributes.log
 ├── log
@@ -170,13 +171,14 @@ _\*Since Datadog agent 5.5.0, only available when a JMX integration is set_
 jmxinfo
 ├── java_version.log
 ├── jmx_status.yaml
+├── jmx_status_python.yaml
 ├── list_everything.log
 └── list_matching_attributes.log
 ```
 
 It contains:
 * Java version
-* JMXFetch status file
+* JMXFetch status files (`jmx_status_python.yaml` is only present when a JMX integration is misconfigured)
 * JMXFetch `list_everything` and `list_matching_attributes` command ouputs. More information: http://docs.datadoghq.com/integrations/java/
 
 ## Other files
