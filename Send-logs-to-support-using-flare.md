@@ -203,7 +203,7 @@ Output of `pip freeze`, versions of all libraries installed and used by the agen
 
 Output of the `info` of the agent (Version of the agent, status and checks enabled).
 
-### permission.log*
+### permissions.log*
 _\*Since Datadog agent 5.5.0, only available on Unix systems_
 
 Unix permissions on collected files.
