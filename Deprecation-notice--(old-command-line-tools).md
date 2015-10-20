@@ -2,7 +2,7 @@
 
 Old command line tools `dd-agent`, `dd-forwarder` and `dogstatsd` are deprecated as for `5.4.0`. `dd-forwarder` & `dogstatsd` will be removed in a future version, and `dd-agent` functions will be limited to `check`, `jmx` and `flare`.
 
-Please note that the `dd-agent` command as to be ran as the `dd-agent` user : 
+Please note that the `dd-agent` command has to be run as the `dd-agent` user : 
 
 ```
 sudo -u dd-agent dd-agent check mysql
