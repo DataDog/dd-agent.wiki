@@ -61,10 +61,10 @@ To regenerate this list, you can run this small shell script [located here](http
 
 ## Open Ports
 
-* 17123: agent forwarder, used to buffer traffic in case of network
+* 17123/tcp: agent forwarder, used to buffer traffic in case of network
   splits between the agent and Datadog
-* 17124: optional graphite adapter
-* 8125: dogstatsd
+* 17124/tcp: optional graphite adapter
+* 8125/udp: dogstatsd
 
 Starting with version 3.4.0, these ports are available on localhost
 (127.0.0.1, ::1 and fe80::1 only), unless `non_local_traffic` is set
