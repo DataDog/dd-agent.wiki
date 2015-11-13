@@ -20,7 +20,9 @@ implementation.
 
 # Disclaimer
 
-Please note, Bernard is still experimental and is not part of the default Agent package.
+**Please note that Bernard is experimental.**
+
+**It is currently not part of the default Agent package, and we have no plans to add it to the default Agent package in its current form.**
 
 # Architecture
 
