@@ -1,0 +1,93 @@
+# Service discovery (beta)
+
+## Overview
+
+The agent embeds a service discovery feature since version `5.7`. This feature works for Docker containers and can run on platform like Kubernetes, Docker Swarm and Amazon ECS.
+
+It makes it possible to define configuration templates for a specific image in a configuration store, and set up the agent to enable, disable and reconfigure checks dynamically on container start/stop, using these configuration templates and information it will pull from Docker.
+
+## How does it work?
+
+The service discovery module listens to the Docker Event API, looking for events related to container creation, deletion, start or stop. When such events are found, the agent tries to identify which services are running in the new containers, and load the corresponding configuration objects if available.
+
+The configuration reload is done in a few steps:
+- First, the agent looks in the configuration store for a user-supplied configuration template
+- If no template was found in the user-supplied configuration store, the agent tries to match the container image with a list of auto-configurable checks (the simplest ones, mostly)
+- If no match was found, the service discovery stops here and the container is left unmonitored. Of course manually-provided YAML configuration files still apply.
+- If a configuration template was found, the service discovery module will try and replace template variables with data pulled from the docker API
+(host IP, and port for now), and aggregate a list of instances with every instance of the service that this particular agent can have access to.
+
+
+## Dependencies
+
+To run this feature, the only required component on top of the datadog-agent is a Key/Value store where the configuration templates are defined.
+
+For now `etcd` is the only supported store, support for `consul` and `zookeeper` is coming soon.
+
+## How do I configure it?
+
+The first thing to do is to populate the configuration store. The structure should look like this:
+```
+/datadog/
+  check_configs/
+    docker_image_0/
+      - check_name: check_name_0
+      - init_config: {init_config}
+      - instance: {instance_config}
+    docker_image_1/
+      - check_name: check_name_1
+      - init_config: {init_config}
+      - instance: {instance_config}
+    docker_image_2/
+      - check_name: check_name_2
+      - init_config: {init_config}
+      - instance: {instance_config}
+    ...
+```
+
+Let's take the example of monitoring `nginx` with Datadog. The default nginx image doesn't have the `nginx_status` endpoint enabled, so we build a new image named `custom-nginx` that configures this endpoint.
+
+Now if several nginx instances are running in the environment, or if you are using a platform like Kubernetes, there is no elegant way to configure the right agent to monitor the nginx instances. Indeed, there is no way to know in advance on which instance the nginx container is running.
+
+Enter service discovery. Now the only requirement is to add these keys to an etcd cluster the agent can reach:
+```
+./etcdctl mkdir /datadog/check_configs/custom-nginx
+./etcdctl set /datadog/check_configs/custom-nginx/init_config '{}'
+./etcdctl set /datadog/check_configs/custom-nginx/instance '{"nginx_status_url": "http://%%host%%/nginx_status/"}'
+```
+
+or with `curl`:
+
+```
+curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
+curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%%host%%/nginx_status/"}'
+```
+
+_Notice the format of template variables: `%%host%%`.
+For now `host` and `port` are supported with plan to add more depending on the information available through the docker API (feature requests are welcome for that)._
+
+Then configure all the agents of the environment to run the service discovery using this etcd store as the backend. To do so, simply edit your `datadog.conf` file to modify these options:
+```
+# For now only docker is supported so you can leave this line as-is.
+# service_discovery_backend: docker
+#
+# Same thing for etcd
+# sd_config_backend: etcd
+
+# Settings for connecting to the backend.
+# sd_backend_host: 127.0.0.1
+# sd_backend_port: 4001
+#
+# By default, the agent will look for the configuration templates under the
+# `/datadog/checks` key in the back-end.
+# If you wish otherwise, uncomment this option and modify its value.
+# backend_template_dir: /datadog/check_configs
+```
+
+Now each agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
+
+## What is coming next?
+
+This feature is still under active development, here are the next expected improvements:
+- listen for changes in the configuration store (updated template) and reload the config for the impacted check
+- support for other K/V stores (Consul and Zookeeper)
