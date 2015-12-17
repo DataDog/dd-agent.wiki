@@ -52,6 +52,7 @@ Now if several nginx instances are running in the environment, or if you are usi
 Enter service discovery. Now the only requirement is to add these keys to an etcd cluster the agent can reach:
 ```
 ./etcdctl mkdir /datadog/check_configs/custom-nginx
+./etcdctl set /datadog/check_configs/custom-nginx/check_name 'nginx'
 ./etcdctl set /datadog/check_configs/custom-nginx/init_config '{}'
 ./etcdctl set /datadog/check_configs/custom-nginx/instance '{"nginx_status_url": "http://%%host%%/nginx_status/"}'
 ```
@@ -59,6 +60,7 @@ Enter service discovery. Now the only requirement is to add these keys to an etc
 or with `curl`:
 
 ```
+curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%%host%%/nginx_status/"}'
 ```
