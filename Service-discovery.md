@@ -88,8 +88,18 @@ Then configure all the agents of the environment to run the service discovery us
 
 Now each agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
 
+## Kubernetes users
+
+Service discovery is particularly useful for container platforms like Kubernetes where by default the user doesn't choose on which node a container will be scheduled.
+With service discovery you can simply deploy the agent container with a DaemonSet and declare your configuration templates for all the containers you plan to launch in the same cluster. To deploy the agent, simply follow the instruction from the [install page for kubernetes](https://app.datadoghq.com/account/settings#agent/kubernetes).
+
+Additionally Kubernetes runs on top of etcd, so it's possible (and recommended) to leverage that.
+To do so, simply use the etcd host IP and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf`. If you don't know the address of the etcd host, inspecting a container running in Kubernetes and looking at its environment variables will give it to you.
+
+Then write your configuration templates in etcd, and let the agent detect your running pods and take care of re-configuring checks.
+
 ## What is coming next?
 
 This feature is still under active development, here are the next expected improvements:
 - listen for changes in the configuration store (updated template) and reload the config for the impacted check
-- support for other K/V stores (Consul and Zookeeper)
+- support for other Key/Value stores
