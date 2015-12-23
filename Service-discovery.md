@@ -62,7 +62,7 @@ or with `curl`:
 ```
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
-curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%%host%%/nginx_status/"}'
+curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/"}'
 ```
 
 _Notice the format of template variables: `%%host%%`.
@@ -93,13 +93,14 @@ Now each agent will be able to detect an `nginx` instance running on its host an
 Service discovery is particularly useful for container platforms like Kubernetes where by default the user doesn't choose on which node a container will be scheduled.
 With service discovery you can simply deploy the agent container with a DaemonSet and declare your configuration templates for all the containers you plan to launch in the same cluster. To deploy the agent, simply follow the instruction from the [install page for kubernetes](https://app.datadoghq.com/account/settings#agent/kubernetes).
 
-Additionally Kubernetes runs on top of etcd, so it's possible (and recommended) to leverage that.
-To do so, simply use the etcd host IP and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf`. If you don't know the address of the etcd host, inspecting a container running in Kubernetes and looking at its environment variables will give it to you.
+Additionally, installing an etcd cluster on Kubernetes can be done fairly easily. The most important part is to setup a service that is accessible from the Datadog agent. Instructions to install a simple, 3-node cluster can be found [in the etcd repository](https://github.com/coreos/etcd/tree/v2.2.2/hack/kubernetes-deploy).
+
+Once the cluster is running, simply use the etcd service IP and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf` (passing the corresponding environment variables to the container makes this easier, see [entrypoint.sh](https://github.com/DataDog/docker-dd-agent/blob/service-discovery-kubernetes/entrypoint.sh#L39-L57)
 
 Then write your configuration templates in etcd, and let the agent detect your running pods and take care of re-configuring checks.
 
 ## What is coming next?
 
 This feature is still under active development, here are the next expected improvements:
-- listen for changes in the configuration store (updated template) and reload the config for the impacted check
+- listen for changes in the configuration store (updated template) and reload the config for the impacted check. For now restarting the agent, or at least the collector is required for this to work.
 - support for other Key/Value stores
