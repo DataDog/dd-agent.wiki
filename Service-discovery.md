@@ -83,7 +83,7 @@ Then configure all the agents of the environment to run the service discovery us
 # By default, the agent will look for the configuration templates under the
 # `/datadog/checks` key in the back-end.
 # If you wish otherwise, uncomment this option and modify its value.
-# backend_template_dir: /datadog/check_configs
+# sd_template_dir: /datadog/check_configs
 ```
 
 Now each agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
