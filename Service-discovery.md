@@ -88,6 +88,29 @@ Then configure all the agents of the environment to run the service discovery us
 
 Now each agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
 
+### Running and configuring the Agent in a container
+
+The above settings can be passed to the dd-agent container through the following environment variables:
+```
+SD_BACKEND <-> service_discovery_backend
+SD_CONFIG_BACKEND <-> sd_config_backend
+SD_BACKEND_HOST <-> sd_backend_host
+SD_BACKEND_PORT <-> sd_backend_port
+SD_TEMPLATE_DIR <-> sd_template_dir
+```
+
+Available tags:
+```
+datadog/docker-dd-agent:sd-beta (Will have the Docker check preconfigured)
+datadog/docker-dd-agent:sd-kubernetes-beta (Will have the Docker and Kubernetes checks preconfigured)
+```
+
+example:
+
+```
+docker run -d --name dd-agent -h `hostname` -v /var/run/docker.sock:/var/run/docker.sock -v /proc/:/host/proc/:ro -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro -e API_KEY=[YOUR_API_KEY] -e SD_CONFIG_BACKEND=etcd -e SD_BACKEND=docker -e SD_BACKEND_HOST=localhost -e SD_BACKEND_PORT=4001 datadog/docker-dd-agent:sd-kubernetes-beta
+```
+
 ## Kubernetes users
 
 Service discovery is particularly useful for container platforms like Kubernetes where by default the user doesn't choose on which node a container will be scheduled.
