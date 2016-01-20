@@ -14,7 +14,7 @@ All packaged Unix `datadog-agent`.
 
 ## Why ?
 
-`dd-agent`, `dd-forwarder` and `dogstatsd` are legacy commands, not needed anymore since `supervisor` directly handle the start/stop of all processes. These commands may also display wrong status/ouput.
+`dd-agent`, `dd-forwarder` and `dogstatsd` are legacy commands, not needed anymore since `supervisor` directly handles the start/stop of all processes. These commands may also display wrong status/ouput.
 
 ## How to replace them ?
 
