@@ -62,7 +62,7 @@ or with `curl`:
 ```
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
 curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
-curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/"}'
+curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}'
 ```
 
 _Notice the format of template variables: `%%host%%`.
