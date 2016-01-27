@@ -54,7 +54,7 @@ Enter service discovery. Now the only requirement is to setup a configuration te
 ./etcdctl mkdir /datadog/check_configs/custom-nginx
 ./etcdctl set /datadog/check_configs/custom-nginx/check_name 'nginx'
 ./etcdctl set /datadog/check_configs/custom-nginx/init_config '{}'
-./etcdctl set /datadog/check_configs/custom-nginx/instance '{"nginx_status_url": "http://%%host%%/nginx_status/"}'
+./etcdctl set /datadog/check_configs/custom-nginx/instance '{"nginx_status_url": "http://%%host%%/nginx_status/", "tags": ["env:production"]}'
 ```
 
 or with `curl`:
