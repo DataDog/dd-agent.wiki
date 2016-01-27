@@ -2,7 +2,7 @@
 
 ## Overview
 
-The agent embeds a service discovery feature since version `5.7`. This feature works for Docker containers and can run on platform like Kubernetes, Docker Swarm and Amazon ECS.
+The agent embeds a service discovery feature since version `5.7`. This feature works for Docker containers and can run on platforms like Kubernetes, Docker Swarm, and Amazon ECS.
 
 It makes it possible to define configuration templates for a specific image in a configuration store, and set up the agent to enable, disable and reconfigure checks dynamically on container start/stop, using these configuration templates and information it will pull from Docker.
 
@@ -47,9 +47,9 @@ The first thing to do is to populate the configuration store. The structure shou
 
 Let's take the example of monitoring `nginx` with Datadog. The default nginx image doesn't have the `nginx_status` endpoint enabled, so we build a new image named `custom-nginx` that configures this endpoint.
 
-Now if several nginx instances are running in the environment, or if you are using a platform like Kubernetes, there is no elegant way to configure the right agent to monitor the nginx instances. Indeed, there is no way to know in advance on which instance the nginx container is running.
+Now if several nginx instances are running in the environment, or if you are using a platform like Kubernetes, there is no elegant way to configure the right agent to monitor the nginx instances. Indeed, the instance where the nginx container will run is not known in advance.
 
-Enter service discovery. Now the only requirement is to add these keys to an etcd cluster the agent can reach:
+Enter service discovery. Now the only requirement is to setup a configuration template in the form of a few keys in a key/value store the agent can reach. Here is an example using etcd: 
 ```
 ./etcdctl mkdir /datadog/check_configs/custom-nginx
 ./etcdctl set /datadog/check_configs/custom-nginx/check_name 'nginx'
@@ -73,15 +73,16 @@ Then configure all the agents of the environment to run the service discovery us
 # For now only docker is supported so you can leave this line as-is.
 # service_discovery_backend: docker
 #
-# Same thing for etcd
+# Define which key/value store must be used to look for configuration templates.
+# Default is etcd. Consul is also supported.
 # sd_config_backend: etcd
 
-# Settings for connecting to the backend.
+# Settings for connecting to the backend. These are the default, edit them if you run a different config.
 # sd_backend_host: 127.0.0.1
 # sd_backend_port: 4001
 #
 # By default, the agent will look for the configuration templates under the
-# `/datadog/checks` key in the back-end.
+# `/datadog/check_configs` key in the back-end.
 # If you wish otherwise, uncomment this option and modify its value.
 # sd_template_dir: /datadog/check_configs
 ```
@@ -111,6 +112,11 @@ example:
 docker run -d --name dd-agent -h `hostname` -v /var/run/docker.sock:/var/run/docker.sock -v /proc/:/host/proc/:ro -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro -e API_KEY=[YOUR_API_KEY] -e SD_CONFIG_BACKEND=etcd -e SD_BACKEND=docker -e SD_BACKEND_HOST=localhost -e SD_BACKEND_PORT=4001 datadog/docker-dd-agent:sd-kubernetes-beta
 ```
 
+## Monitoring your custom container
+
+Service discovery should works with almost any image, one small thing to note though is that for the `%%port%%` variable to be interpolated, the current version needs the container to expose the targeted port. See [the nginx Dockerfile for reference](https://github.com/dockerfile/nginx/blob/d5d34a100d01b2d27d0fa1662854fbe3b05325aa/Dockerfile#L28-L30).
+
+
 ## Kubernetes users
 
 Service discovery is particularly useful for container platforms like Kubernetes where by default the user doesn't choose on which node a container will be scheduled.
@@ -125,5 +131,6 @@ Then write your configuration templates in etcd, and let the agent detect your r
 ## What is coming next?
 
 This feature is still under active development, here are the next expected improvements:
-- listen for changes in the configuration store (updated template) and reload the config for the impacted check. For now restarting the agent, or at least the collector is required for this to work.
+- making the config reload smarter by only reloading concerned checks (for which the config template was changed or a container was started/stopped)
 - support for other Key/Value stores
+- add auto tagging using platform APIs
