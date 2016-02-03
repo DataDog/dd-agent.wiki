@@ -22,7 +22,7 @@ The configuration reload is done in a few steps:
 
 To run this feature, the only required component on top of the datadog-agent is a Key/Value store where the configuration templates are defined.
 
-For now `etcd` is the only supported store, support for `consul` and `zookeeper` is coming soon.
+Both `etcd` and `consul` are supported for this, support for `zookeeper` is coming soon.
 
 ## How do I configure it?
 
@@ -60,15 +60,23 @@ Enter service discovery. Now the only requirement is to setup a configuration te
 or with `curl`:
 
 ```
-curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
-curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
-curl -L -X PUT http://127.0.0.1:2379/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}'
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}'
 ```
 
-_Notice the format of template variables: `%%host%%`.
-For now `host` and `port` are supported with plan to add more depending on the information available through the docker API (feature requests are welcome for that)._
+Or if the agent is configured to use `consul` instead:
+```
+curl -L http://127.0.0.1:8500/v1/kv/datadog/check_configs/custom-nginx/check_name -XPUT -d value='nginx'
+curl -L http://127.0.0.1:8500/v1/kv/datadog/check_configs/custom-nginx/init_config -XPUT -d value='{}'
+curl -L http://127.0.0.1:8500/v1/kv/datadog/check_configs/custom-nginx/instance -XPUT -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}'
+``` 
 
-Then configure all the agents of the environment to run the service discovery using this etcd store as the backend. To do so, simply edit your `datadog.conf` file to modify these options:
+_Notice the format of template variables: `%%host%%`.
+For now `host` and `port` are supported on every platform. Kubernetes users can also use the `tags` variable that collects relevant tags like the pod name and node name from the Kubernetes API.
+Support of more variables and platforms is planned, and feature requests are welcome._
+
+Then configure all the agents of the environment to run the service discovery using this store as the backend. To do so, simply edit your `datadog.conf` file to modify these options:
 ```
 # For now only docker is supported so you can leave this line as-is.
 # service_discovery_backend: docker
@@ -102,8 +110,8 @@ SD_TEMPLATE_DIR <-> sd_template_dir
 
 Available tags:
 ```
-datadog/docker-dd-agent:sd-beta (Will have the Docker check preconfigured)
-datadog/docker-dd-agent:sd-kubernetes-beta (Will have the Docker and Kubernetes checks preconfigured)
+datadog/docker-dd-agent:sd-beta (has the Docker check preconfigured)
+datadog/docker-dd-agent:sd-kubernetes-beta (has the Docker and Kubernetes checks preconfigured)
 ```
 
 example:
@@ -114,7 +122,7 @@ docker run -d --name dd-agent -h `hostname` -v /var/run/docker.sock:/var/run/doc
 
 ## Monitoring your custom container
 
-Service discovery should works with almost any image, one small thing to note though is that for the `%%port%%` variable to be interpolated, the current version needs the container to expose the targeted port. See [the nginx Dockerfile for reference](https://github.com/dockerfile/nginx/blob/d5d34a100d01b2d27d0fa1662854fbe3b05325aa/Dockerfile#L28-L30).
+Service discovery works with any image, one important note though is that for the `%%port%%` variable to be interpolated, the current version needs the container to expose the targeted port. See [the nginx Dockerfile for reference](https://github.com/dockerfile/nginx/blob/d5d34a100d01b2d27d0fa1662854fbe3b05325aa/Dockerfile#L28-L30).
 
 
 ## Kubernetes users
@@ -124,13 +132,13 @@ With service discovery you can simply deploy the agent container with a DaemonSe
 
 Additionally, installing an etcd cluster on Kubernetes can be done fairly easily. The most important part is to setup a service that is accessible from the Datadog agent. Instructions to install a simple, 3-node cluster can be found [in the etcd repository](https://github.com/coreos/etcd/tree/v2.2.2/hack/kubernetes-deploy).
 
-Once the cluster is running, simply use the etcd service IP and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf` (passing the corresponding environment variables to the container makes this easier, see [entrypoint.sh](https://github.com/DataDog/docker-dd-agent/blob/service-discovery-kubernetes/entrypoint.sh#L39-L57)
+Once the cluster is running, simply use the K/V store service IP address and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf` (passing the corresponding environment variables to the container makes this easier, see [entrypoint.sh](https://github.com/DataDog/docker-dd-agent/blob/3a2d9ab2734f999230f5f3dfe8079f1054832708/entrypoint.sh#L39-L57)
 
-Then write your configuration templates in etcd, and let the agent detect your running pods and take care of re-configuring checks.
+Then write your configuration templates, and let the agent detect your running pods and take care of re-configuring checks.
 
 ## What is coming next?
 
 This feature is still under active development, here are the next expected improvements:
 - making the config reload smarter by only reloading concerned checks (for which the config template was changed or a container was started/stopped)
 - support for other Key/Value stores
-- add auto tagging using platform APIs
+- adding auto tagging support for more platforms
