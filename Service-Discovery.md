@@ -1,20 +1,20 @@
-# Service discovery (beta)
+# Service Discovery (beta)
 
 ## Overview
 
-The agent embeds a service discovery feature since version `5.7`. This feature works for Docker containers and can run on platforms like Kubernetes, Docker Swarm, and Amazon ECS.
+Starting with the `5.7` release, the datadog agent includes support for service discovery. This feature works for Docker containers and can run on platforms such as Kubernetes, Docker Swarm, and Amazon ECS.
 
-It makes it possible to define configuration templates for a specific image in a configuration store, and set up the agent to enable, disable and reconfigure checks dynamically on container start/stop, using these configuration templates and information it will pull from Docker.
+Service Discovery makes it possible to define configuration templates for a specific image in a configuration store. The agent will then use these configuration templates combined with container metadata to enable, disable and reconfigure checks dynamically in response to container start/stop events.
 
-## How does it work?
+## How it works?
 
-The service discovery module listens to the Docker Event API, looking for events related to container creation, deletion, start or stop. When such events are found, the agent tries to identify which services are running in the new containers, and load the corresponding configuration objects if available.
+The service discovery module listens to the Docker Events API, looking for events related to container creation, deletion, start or stop. When such events are found, the agent tries to identify which services are running in the new containers, and load the appropriate corresponding configuration objects if available.
 
 The configuration reload is done in a few steps:
 - First, the agent looks in the configuration store for a user-supplied configuration template
-- If no template was found in the user-supplied configuration store, the agent tries to match the container image with a list of auto-configurable checks (the simplest ones, mostly)
-- If no match was found, the service discovery stops here and the container is left unmonitored. Of course manually-provided YAML configuration files still apply.
-- If a configuration template was found, the service discovery module will try and replace template variables with data pulled from the docker API
+- If no template is found in the user-supplied configuration store, the agent will try to match the container image with a list of auto-configurable checks (the simplest ones, mostly)
+- If a configuration template is found, the service discovery module will try to replace template variables with data pulled from the docker API.
+- If no match is found, the service discovery process ends here and the container is left unmonitored. Of course manually-provided YAML configuration files still apply.
 (host IP, and port for now), and aggregate a list of instances with every instance of the service that this particular agent can have access to.
 
 
