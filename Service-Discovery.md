@@ -8,25 +8,25 @@ Service Discovery makes it possible to define configuration templates for a spec
 
 ## How it works?
 
-The service discovery module listens to the Docker Events API, looking for events related to container creation, deletion, start or stop. When such events are found, the agent tries to identify which services are running in the new containers, and load the appropriate corresponding configuration objects if available.
+The service discovery module listens to the Docker Events API, searching for events related to container creation, deletion, start or stop. When such events are found, the agent tries to identify which services are running in the new containers, and load the appropriate corresponding configuration objects if available.
 
-The configuration reload is done in a few steps:
+The configuration happens in a few steps:
 - First, the agent looks in the configuration store for a user-supplied configuration template
 - If no template is found in the user-supplied configuration store, the agent will try to match the container image with a list of auto-configurable checks (the simplest ones, mostly)
-- If a configuration template is found, the service discovery module will try to replace template variables with data pulled from the docker API.
+- If a configuration template is found, the service discovery module will try to replace template variables with data pulled from the docker API (host IP address, port, and tags for now), and aggregate a list of instances with every instance of the docker image that this particular agent has access to.
 - If no match is found, the service discovery process ends here and the container is left unmonitored. Of course manually-provided YAML configuration files still apply.
-(host IP, and port for now), and aggregate a list of instances with every instance of the service that this particular agent can have access to.
+
 
 
 ## Dependencies
 
 To run this feature, the only required component on top of the datadog-agent is a Key/Value store where the configuration templates are defined.
 
-Both `etcd` and `consul` are supported for this, support for `zookeeper` is coming soon.
+Both `etcd` and `consul` are supported for this.
 
-## How do I configure it?
+## How to configure it?
 
-The first thing to do is to populate the configuration store. The structure should look like this:
+The first thing to do is to populate the configuration store. The structure of the configuration should look like this:
 ```
 /datadog/
   check_configs/
@@ -47,7 +47,7 @@ The first thing to do is to populate the configuration store. The structure shou
 
 Let's take the example of monitoring `nginx` with Datadog. The default nginx image doesn't have the `nginx_status` endpoint enabled, so we build a new image named `custom-nginx` that configures this endpoint.
 
-Now if several nginx instances are running in the environment, or if you are using a platform like Kubernetes, there is no elegant way to configure the right agent to monitor the nginx instances. Indeed, the instance where the nginx container will run is not known in advance.
+Now if several nginx instances are running in the environment, or if you are using a platform like Kubernetes, there is no elegant way to configure the right agents to monitor each nginx instance. Indeed, the host where the nginx container will run is not known in advance.
 
 Enter service discovery. Now the only requirement is to setup a configuration template in the form of a few keys in a key/value store the agent can reach. Here is an example using etcd: 
 ```
@@ -65,7 +65,7 @@ curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/
 curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}'
 ```
 
-Or if the agent is configured to use `consul` instead:
+If the agent is configured to use `consul` instead:
 ```
 curl -L http://127.0.0.1:8500/v1/kv/datadog/check_configs/custom-nginx/check_name -XPUT -d value='nginx'
 curl -L http://127.0.0.1:8500/v1/kv/datadog/check_configs/custom-nginx/init_config -XPUT -d value='{}'
@@ -76,9 +76,9 @@ _Notice the format of template variables: `%%host%%`.
 For now `host` and `port` are supported on every platform. Kubernetes users can also use the `tags` variable that collects relevant tags like the pod name and node name from the Kubernetes API.
 Support of more variables and platforms is planned, and feature requests are welcome._
 
-Then configure all the agents of the environment to run the service discovery using this store as the backend. To do so, simply edit your `datadog.conf` file to modify these options:
+Then you need to configure all the agents of the environment to enable service discovery using this store as a backend. To do so, simply edit the `datadog.conf` file to modify these options:
 ```
-# For now only docker is supported so you can leave this line as-is.
+# For now only docker is supported so you just need to un-comment this line.
 # service_discovery_backend: docker
 #
 # Define which key/value store must be used to look for configuration templates.
@@ -88,14 +88,27 @@ Then configure all the agents of the environment to run the service discovery us
 # Settings for connecting to the backend. These are the default, edit them if you run a different config.
 # sd_backend_host: 127.0.0.1
 # sd_backend_port: 4001
-#
+
 # By default, the agent will look for the configuration templates under the
 # `/datadog/check_configs` key in the back-end.
 # If you wish otherwise, uncomment this option and modify its value.
 # sd_template_dir: /datadog/check_configs
 ```
 
-Now each agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
+Now every agent will be able to detect an `nginx` instance running on its host and setup a check for it automatically. No need to restart the agent every time the container starts or stops, no other configuration file to modify.
+
+
+### Template variables
+
+To automate the resolution of parameters like the host IP address or its port, the agent uses template variables in this format: `%%variable%%`.
+
+This format can be suffixed with an index when a list of values is expected for the variable, and selecting a specific one is mandatory. It has to look like this: `%%variable_index%%`
+If no index is provided, the last value in the value list ordered increasingly will be used.
+
+Let's take the example of the `port` variable: a `rabbitmq` container with the management module enabled has 6 exposed ports by default (the docker image with the management module enabled by default is `rabbitmq:3-management`).
+The list of ports as seen by the agent is: `[4369, 5671, 5672, 15671, 15672, 25672]`. **Notice the order. The agent always sorts values increasingly.**
+
+The default management port for the `rabbitmq` image is `15672` with index `4` in the list (starting from `0`), so the template variable needs to look like `%%port_4%%`.
 
 ### Running and configuring the Agent in a container
 
@@ -132,13 +145,43 @@ With service discovery you can simply deploy the agent container with a DaemonSe
 
 Additionally, installing an etcd cluster on Kubernetes can be done fairly easily. The most important part is to setup a service that is accessible from the Datadog agent. Instructions to install a simple, 3-node cluster can be found [in the etcd repository](https://github.com/coreos/etcd/tree/v2.2.2/hack/kubernetes-deploy).
 
-Once the cluster is running, simply use the K/V store service IP address and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf` (passing the corresponding environment variables to the container makes this easier, see [entrypoint.sh](https://github.com/DataDog/docker-dd-agent/blob/3a2d9ab2734f999230f5f3dfe8079f1054832708/entrypoint.sh#L39-L57)
+Once the cluster is running, simply use the K/V store service IP address and port as `sd_backend_host` and `sd_backend_port` in `datadog.conf` (passing the corresponding environment variables to the container makes this easier, see the mapping above, or [entrypoint.sh](https://github.com/DataDog/docker-dd-agent/blob/3a2d9ab2734f999230f5f3dfe8079f1054832708/entrypoint.sh#L39-L57) for reference.
 
 Then write your configuration templates, and let the agent detect your running pods and take care of re-configuring checks.
+
+## Examples
+
+Following is an example of how to setup templates for an Nginx, PostgreSQL stack. The example will use `etcd` as the configuration store and suppose that the etcd cluster is deployed as a service in kubernetes with the IP address `10.0.65.98`.
+
+### Nginx
+The default Nginx image doesn't have a `/nginx_status/` endpoint enabled, so the first step is to enable that as described in [the Datadog Nginx tile](https://app.datadoghq.com/account/settings#integrations/nginx) (click on "Configuration") in a new image which we will name `custom-nginx` in this example.
+Once the image is named, the configuration template can be defined this way:
+
+```
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-nginx/init_config -d value="{}"
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-nginx/instance -d value='{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": %25%25tags%25%25}'
+```
+
+The `%%tags%%` variable will add metadata about the replication controller, the pod name, etc.
+
+### PostgreSQL
+Next comes the PostgreSQL configuration. Steps to connect Postgres to Datadog are as usual described in [the integration tile](https://app.datadoghq.com/account/settings#integrations/postgres). To ease the deployment process we'll assume these steps are automated in a script that is executed in a Dockerfile based on the official `postgres` Docker image, resulting in a new `custom-postgres` image.
+
+The configuration template is thus defined like this:
+```
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/check_name -d value="postgres"
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/init_config -d value="{}"
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/instance -d value='{"host": "%25%25host%25%25", "port": "%25%25port%25%25", "tags": %25%25tags%25%25}'
+```
+The `postgres` image only [exposes the default port](https://github.com/docker-library/postgres/blob/916a840510b481e7d3f0f74fa04fde3edfdfbd04/9.5/Dockerfile#L49), so appending an index to the `port` variable is unnecessary.
+
+Now the agent can be deployed following [the kubernetes instructions](https://app.datadoghq.com/account/settings#agent/kubernetes) and passing the right environment variables to enable service discovery as covered earlier.
+And whenever a Postgres or Nginx container is deployed, agents will detect them and update the check configurations accordingly.
 
 ## What is coming next?
 
 This feature is still under active development, here are the next expected improvements:
 - making the config reload smarter by only reloading concerned checks (for which the config template was changed or a container was started/stopped)
 - support for other Key/Value stores
-- adding auto tagging support for more platforms
+- auto tagging support for more platforms
