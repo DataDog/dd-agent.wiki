@@ -2,7 +2,7 @@
 
 ## Overview
 
-Starting with the `5.7` release, the Datadog Agent includes support for service discovery. This feature works for Docker containers and can run on platforms such as Kubernetes, Docker Swarm, and Amazon ECS.
+Starting with the `5.8` release, the Datadog Agent includes support for service discovery. This feature works for Docker containers and can run on platforms such as Kubernetes, Docker Swarm, and Amazon ECS.
 
 Service discovery makes it possible to define configuration templates for a specific image in a configuration store. The Agent will then use these configuration templates combined with container metadata to enable, disable and reconfigure checks dynamically in response to container start/stop events.
 
