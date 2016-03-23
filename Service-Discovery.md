@@ -179,7 +179,7 @@ The `postgres` image only [exposes the default port](https://github.com/docker-l
 Now the Agent can be deployed following [the Kubernetes instructions](https://app.datadoghq.com/account/settings#agent/kubernetes) and passing the right environment variables to enable service discovery as covered earlier.
 And whenever a Postgres or NGINX container is deployed, agents will detect them and update the check configurations accordingly.
 
-## What'S next?
+## What's next?
 
 This feature is still under active development, here are the next expected improvements:
 - making the config reload smarter by only reloading concerned checks (for which the config template was changed or a container was started/stopped)
