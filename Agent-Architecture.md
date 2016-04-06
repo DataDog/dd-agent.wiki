@@ -59,6 +59,8 @@ Note that the collector has the ability to send its results directly to Datadog 
 
 Dogstatsd is a python implementation of [etsy's statsD](https://github.com/etsy/statsd) metric aggregation daemon. It is used to receive and roll up arbitrary metrics over UDP, thus allowing custom code to be instrumented without adding latency to the mix.
 
+In the Agent, JMXFetch-based checks (e.g. `cassandra`, `kafka`, etc) and `go-metro` both send the metrics they collect through Dogstatsd.
+
 Learn more about dogstatsd in our [documentation](http://docs.datadoghq.com/guides/dogstatsd/).
 
 Note: A script to benchmark dogstatsd memory consumption is available at this [gist](https://gist.github.com/bunelr/7d0255a827e84dc28125)
