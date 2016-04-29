@@ -4,8 +4,7 @@
 
 Starting with the `5.8` release, the Datadog Agent ships with service discovery. This feature works for Docker containers and can run on platforms such as Kubernetes, Docker Swarm, and Amazon ECS.
 
-Service discovery makes defining configuration templates for a Docker image in a configuration store and dynamically applying them to new containers on the fly possible.
-The Agent will then use these configuration templates combined with container metadata to enable, disable and reconfigure checks dynamically in response to container start/stop events.
+Service discovery makes it possible to define configuration templates for a given Docker image in a configuration store, and to dynamically apply them to new containers on the fly.  The Agent will then use these configuration templates combined with container metadata to enable, disable and reconfigure checks dynamically in response to container start/stop events.
 
 ## HOWTO: migrate from the previous configuration template format
 
