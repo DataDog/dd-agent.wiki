@@ -266,7 +266,7 @@ The configuration template is thus defined like this:
 ```
 curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/check_name -d value="postgres"
 curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/init_configs -d value="[{}]"
-curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/instances -d value='[{"host": "%25%25host%25%25", "port": "%25%25port%25%25", "tags": "%25%25tags%25%25"}]'
+curl -L -X PUT http://10.0.65.98:4001/v2/keys/datadog/check_configs/custom-postgres/instances -d value='[{"host": "%25%25host%25%25", "port": "%25%25port%25%25", "tags": ["%25%25tags%25%25"]}]'
 ```
 The `postgres` image only [exposes the default port](https://github.com/docker-library/postgres/blob/916a840510b481e7d3f0f74fa04fde3edfdfbd04/9.5/Dockerfile#L49), so appending an index to the `port` variable is unnecessary.
 
