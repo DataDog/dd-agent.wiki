@@ -1,73 +1,10 @@
-# Service Discovery (beta)
+# Service Discovery
 
 ## Overview
 
 Starting with the `5.8` release, the Datadog Agent ships with service discovery. This feature works for Docker containers and can run on platforms such as Kubernetes, Docker Swarm, and Amazon ECS.
 
 Service discovery makes it possible to define configuration templates for a given Docker image in a configuration store, and to dynamically apply them to new containers on the fly.  The Agent will then use these configuration templates combined with container metadata to enable, disable and reconfigure checks dynamically in response to container start/stop events.
-
-## HOWTO: migrate from the previous configuration template format
-
-If you were using the beta version prior `7 April 2016` you need to migrate to the new template format before pulling the new tag.
-Newest versions of the feature can be found at tags `service-discovery` and `service-discovery-k8s`.
-
-As a reminder, here is what the previous template looked like:
-```
-/datadog/
-  check_configs/
-    docker_image_0/
-      - check_name: "check_name_0"
-      - init_config: {init_config}
-      - instance: {instance_config}
-    docker_image_1/
-      - check_name: "check_name_1"
-      - init_config: {init_config}
-      - instance: {instance_config}
-    docker_image_2/
-      - check_name: "check_name_2"
-      - init_config: {init_config}
-      - instance: {instance_config}
-    ...
-```
-
-And this is what the new one looks like:
-```
-/datadog/
-  check_configs/
-    docker_image_0/
-      - check_names: ["check_name_0"]
-      - init_configs: [{init_config}]
-      - instances: [{instance_config}]
-    docker_image_1/
-      - check_names: ["check_name_1"]
-      - init_configs: [{init_config}]
-      - instances: [{instance_config}]
-    docker_image_2/
-      - check_names: ["check_name_2"]
-      - init_configs: [{init_config}]
-      - instances: [{instance_config}]
-    ...
-```
-
-This change allows defining several checks for each image. More about that [here](#configuring-multiple-checks-for-the-same-image).
-
-So for example if you used these commands to create an nginx template:
-
-```
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/init_configs -d value="[{}]"
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instances -d value='[{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}]'
-```
-
-You now need to use these instead:
-```
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/check_names -d value='["nginx"]'
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/init_configs -d value="[{}]"
-curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instances -d value='[{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}]'
-```
-
-To perform the upgrade smoothly we recommend you first create the keys/values for your new templates, then delete the agent container and create the new one, and finally remove the old template keys once the upgrade is over.
-
 
 ## How does it work?
 
@@ -272,6 +209,68 @@ The `postgres` image only [exposes the default port](https://github.com/docker-l
 
 Now the Agent can be deployed following [the Kubernetes instructions](https://app.datadoghq.com/account/settings#agent/kubernetes) and passing the right environment variables to enable service discovery as covered earlier.
 And whenever a Postgres or NGINX container is deployed, agents will detect them and update the check configurations accordingly.
+
+## HOWTO: migrate from the previous configuration template format
+
+If you were using the beta version prior `7 April 2016` you need to migrate to the new template format before pulling the new tag.
+Newest versions of the feature can be found at tags `service-discovery` and `service-discovery-k8s`.
+
+As a reminder, here is what the previous template looked like:
+```
+/datadog/
+  check_configs/
+    docker_image_0/
+      - check_name: "check_name_0"
+      - init_config: {init_config}
+      - instance: {instance_config}
+    docker_image_1/
+      - check_name: "check_name_1"
+      - init_config: {init_config}
+      - instance: {instance_config}
+    docker_image_2/
+      - check_name: "check_name_2"
+      - init_config: {init_config}
+      - instance: {instance_config}
+    ...
+```
+
+And this is what the new one looks like:
+```
+/datadog/
+  check_configs/
+    docker_image_0/
+      - check_names: ["check_name_0"]
+      - init_configs: [{init_config}]
+      - instances: [{instance_config}]
+    docker_image_1/
+      - check_names: ["check_name_1"]
+      - init_configs: [{init_config}]
+      - instances: [{instance_config}]
+    docker_image_2/
+      - check_names: ["check_name_2"]
+      - init_configs: [{init_config}]
+      - instances: [{instance_config}]
+    ...
+```
+
+This change allows defining several checks for each image. More about that [here](#configuring-multiple-checks-for-the-same-image).
+
+So for example if you used these commands to create an nginx template:
+
+```
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/check_name -d value="nginx"
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/init_configs -d value="[{}]"
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instances -d value='[{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}]'
+```
+
+You now need to use these instead:
+```
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/check_names -d value='["nginx"]'
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/init_configs -d value="[{}]"
+curl -L -X PUT http://127.0.0.1:4001/v2/keys/datadog/check_configs/custom-nginx/instances -d value='[{"nginx_status_url": "http://%25%25host%25%25/nginx_status/", "tags": ["env:production"]}]'
+```
+
+To perform the upgrade smoothly we recommend you first create the keys/values for your new templates, then delete the agent container and create the new one, and finally remove the old template keys once the upgrade is over.
 
 ## What's next?
 
