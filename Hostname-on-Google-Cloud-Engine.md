@@ -5,7 +5,7 @@ Prior to 5.5.0, the agent uses an instance's name as a unique hostname for GCE h
 
 This becomes an issue when people run instances with the same name over different projects, as Datadog will consider those as one unique host.
 
-A better behavior is to use an instance's hostname as the hostname, as this is unique accros all projects. This is why starting from 5.5.0, we are updating this behavior.
+A better behavior is to use an instance's hostname as the hostname, as this is unique across all projects. This is why starting from 5.5.0, we are updating this behavior.
 
 
 Release process
