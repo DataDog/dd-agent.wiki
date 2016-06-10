@@ -62,7 +62,7 @@ requests to pools servers, you can also use it to proxy agent traffic
 to Datadog from hosts that have no outside connectivity.
 
 This is the best option if you do not have a web proxy readily available
-in your network and you wish to proxy a large number of agents.
+in your network and you wish to proxy a large number of agents. In some cases a single HAProxy instance will be sufficient to handle local agent traffic in your network - each proxy can accommodate upwards of 1000 agents (be aware that this figure is a conservative estimate based on the performance of m3.xl instances specifically. Numerous network-related variables can influence load on proxies. As always, deploy under a watchful eye. Visit http://www.haproxy.org/#perf for additional information).
 
 `agent ---> haproxy ---> Datadog`
 
