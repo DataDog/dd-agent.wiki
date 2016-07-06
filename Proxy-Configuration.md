@@ -83,7 +83,7 @@ defaults
     option  dontlognull
     retries 3
     option  redispatch
-    timeout client 1s
+    timeout client 5s
     timeout server 5s
     timeout connect 5s
 
