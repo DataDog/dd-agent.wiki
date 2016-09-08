@@ -40,7 +40,8 @@ The latest versions of ActiveMQ included a change in the JMX MBean names, and th
 
 - By default, the new version of the Datadog Agent will only collect metrics from the "aggregate" lines of HAProxy as those are the most useful. If you want to keep collecting metrics from every backend, you need to add the following flag in your haproxy.yaml file:
 ```
-collect_aggregates_only: False```
+collect_aggregates_only: False
+```
 (See https://github.com/DataDog/dd-agent/blob/master/conf.d/haproxy.yaml.example#L8)
 
 ## Redis
