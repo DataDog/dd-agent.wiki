@@ -1,3 +1,5 @@
+***The ganglia integration has been deprecated in Q1 2016***
+
 # Quickstart
 
 The agent is able to consume [ganglia](http://ganglia.sourceforge.net) directly with very little configuration.
