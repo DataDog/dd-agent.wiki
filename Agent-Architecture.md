@@ -26,7 +26,7 @@ When running on platforms with Python <= 2.4, only the `collector` and `dogstats
 
 # Supervision, Privileges and Network Ports
 
-**supervisord** runs a master process as root and forks all subprocesses as the user `dd-agent`. The agent configuration resides at `/etc/dd-agent/datadog.conf` and `/etc/dd-agent/conf.d`. All configuration must be readable by `dd-agent`. The recommended permissions are `0600` since configuration files contain your API key and other credentials needed to access metrics (e.g. mysql, postgresql metrics).
+**supervisord** runs a master process as `dd-agent` and forks all subprocesses as the user `dd-agent`. The agent configuration resides at `/etc/dd-agent/datadog.conf` and `/etc/dd-agent/conf.d`. All configuration must be readable by `dd-agent`. The recommended permissions are `0600` since configuration files contain your API key and other credentials needed to access metrics (e.g. mysql, postgresql metrics).
 
 The following ports are open for normal operations:
 
