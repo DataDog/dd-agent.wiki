@@ -1,3 +1,8 @@
+# DISCLAIMER: Bernard is deprecated.
+
+Bernard was an experiment from the early days of Datadog and is not actively developed anymore.
+
+
 # Purpose
 
 Suppose that you have a number of checks deployed on your hosts;
