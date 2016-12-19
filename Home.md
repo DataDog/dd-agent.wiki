@@ -1,6 +1,6 @@
 Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
 
-<p align="center"><a href="http://www.datadoghq.com"><img src="https://www.datadoghq.com/wp-content/themes/datadog/assets/images/datadog-logo-purple.gif" alt="Datadog Logo"></a></p>
+<p align="center"><a href="http://www.datadoghq.com"><img src="https://datadog-live.imgix.net/img/dd-dog.png" alt="Datadog Logo"></a></p>
 
 **Check out the sidebar to start with.**
 
