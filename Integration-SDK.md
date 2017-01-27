@@ -1,0 +1,3 @@
+The Integration SDK is a project that separates out the core agent from the integrations, with the aim of making it easier for contributors to add new integrations and for us to review contributions. And, additionally making it possible to release updates to checks separate from the core agent.
+
+It is spread out across a few repositories, the main two being the repositories that the integrations are in [integrations-core](https://github.com/DataDog/integrations-core) and [integrations-extras](https://github.com/DataDog/integrations-extras).
