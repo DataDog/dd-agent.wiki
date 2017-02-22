@@ -14,6 +14,7 @@ _This sidebar is WORK IN PROGRESS_
 * [[FAQ]]
 * [Contact support](http://docs.datadoghq.com/help/)
 * [[Send logs to support using flare]]
+* [[Install additional pip dependencies in the agent env]]
 
 **Agent design**
 
