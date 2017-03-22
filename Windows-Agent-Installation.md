@@ -23,12 +23,19 @@ If the upgrade is attempted using the MSI, the upgrade will fail gracefully.  It
 
 `Action CheckForOldVersion, location: C:\Windows\Installer\MSID4D8.tmp, command: -oldcode={82210ed1-bbe4-4051-aa15-002ea31dde15} -newcode={0c50421b-aefb-4f15-a809-7af256d608a5} -checkonly=true`
 
-
-
 This indicates that somewhere, our installer found an old, per-user install on the machine.
 
-If the upgrade is attempted using the EXE, and it’s run as a different user than the original install, it will fail gracefully.  There’s a slightly (but not much) more helpful error message, and a log entry like this:
-	<tbd>
+If the upgrade is attempted using the EXE, and it’s run as a different user than the original install, it will fail gracefully.  There’s a slightly (but not much) more helpful error message.  The installation UI will show:
+
+`0x80070666 - Another version of this product is already installed.  Installation of this version cannot continue.  To configure or remove the existing version of this product, use Add/Remove Programs on the Control Panel`
+
+In the case of an unattended install, the log file will contain the following messages:
+
+`[0CB8:0E3C][2017-03-22T11:08:18]i301: Applying execute package: upgrade_helper.exe, action: Install, path: C:\ProgramData\Package Cache\C0791B9F6337A171A7DAD5DFAA8257E36913E5D1\upgrade-helper.exe, arguments: '"C:\ProgramData\Package Cache\C0791B9F6337A171A7DAD5DFAA8257E36913E5D1\upgrade-helper.exe" -oldcode={82210ed1-bbe4-4051-aa15-002ea31dde15} -newcode={0c50421b-aefb-4f15-a809-7af256d608a5}'`
+
+`[0CB8:0E3C][2017-03-22T11:08:18]e000: Error 0x80070666: Process returned error: 0x666`
+
+`[0CB8:0E3C][2017-03-22T11:08:18]e000: Error 0x80070666: Failed to execute EXE package.`
 
 In each case, running the EXE as the correct user should correct the problem.  If not, that’s an indication that there are multiple installs as multiple users that need to be removed.
 ***
