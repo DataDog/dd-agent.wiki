@@ -18,9 +18,12 @@ Voila, 5.12 should be up and running
 If the installation fails, the most likely culprit is that somewhere in the bowels of the Windows installation database, there’s another version of the Datadog Agent recorded.  For example, let’s say you installed 5.8 as user ‘bob’, and 5.9 as user ‘mary’ (both of whom have Administrator privilege on the machine).  Running the 5.12 upgrade as either user will still fail, as we’ll detect the per-user install and fail.  In cases like these, the user must log in as each user that previously did an install, and manually uninstall (via Add/Remove programs) the previous version(s). 
 
 If the upgrade is attempted using the MSI, the upgrade will fail gracefully.  It will leave the previous version of the Datadog Agent installed and running.  The error message displayed isn’t particularly helpful.  However, in the installation log, there will be a message like this indicating what really happened:
-CustomAction CheckForOldVersion returned actual error code 1638 (note this may not be 100% accurate if translation happened inside sandbox)
-Error 1722. There is a problem with this Windows Installer package. A program run as part of the setup did not finish as expected. Contact your support personnel or package vendor.  
-Action CheckForOldVersion, location: C:\Windows\Installer\MSID4D8.tmp, command: -oldcode={82210ed1-bbe4-4051-aa15-002ea31dde15} -newcode={0c50421b-aefb-4f15-a809-7af256d608a5} -checkonly=true 
+
+`CustomAction CheckForOldVersion returned actual error code 1638 (note this may not be 100% accurate if translation happened inside sandbox)  Error 1722. There is a problem with this Windows Installer package. A program run as part of the setup did not finish as expected. Contact your support personnel or package vendor.`
+
+`Action CheckForOldVersion, location: C:\Windows\Installer\MSID4D8.tmp, command: -oldcode={82210ed1-bbe4-4051-aa15-002ea31dde15} -newcode={0c50421b-aefb-4f15-a809-7af256d608a5} -checkonly=true`
+
+
 
 This indicates that somewhere, our installer found an old, per-user install on the machine.
 
@@ -28,3 +31,4 @@ If the upgrade is attempted using the EXE, and it’s run as a different user th
 	<tbd>
 
 In each case, running the EXE as the correct user should correct the problem.  If not, that’s an indication that there are multiple installs as multiple users that need to be removed.
+***
