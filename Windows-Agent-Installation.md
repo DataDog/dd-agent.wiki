@@ -4,7 +4,7 @@ So what’s the big deal with the upgrade to Datadog Agent 5.12 on Windows?  Wel
 
 Prior to 5.12, the Datadog Agent installer was built, by default to be what’s known in the Windows world as a “per-user” installation.   This type of installation is intended for end-user software, not for a system service like the Datadog Agent.  With the release of 5.12, the Datadog Agent is now installed “per-machine”, always, as it should be.  
 
-##How To Upgrade
+## How To Upgrade
 The most significant problem with a “per-user” install is that Windows only makes the installation data (think the list in “Add/Remove Programs”) available to the user that did the install, rather than any administrator.  So, if the Datadog Agent was installed when the logged in user was “Administrator”, if “bob” logs in, even though he’s in the administrator’s group, he won’t see the Datadog Agent install (even though it’s running normally).
 
 The 5.12 installer has some features to help simplify this whole situation, but the most significant concept is this:  to upgrade to 5.12 from prior versions, the installer must be run as the same user that did the original install.  The installer will detect this, and will fail if this is not the case (more on troubleshooting this later), but it bears repeating:  the installer must be run as the same user that did the original install.
