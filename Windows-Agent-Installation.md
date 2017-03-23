@@ -14,6 +14,10 @@ Log in as the same user that did the original, pre 5.12 installation
 Run the executable (EXE) version of the installer
 Voila, 5.12 should be up and running
 
+### Chef users
+
+The `datadog` cookbook has full support for upgrades from pre 5.12 agent installations since version `2.9.0`. Please refer to its [README](https://github.com/DataDog/chef-datadog/) for more information.
+
 ## Troubleshooting upgrade problems
 If the installation fails, the most likely culprit is that somewhere in the bowels of the Windows installation database, there’s another version of the Datadog Agent recorded.  For example, let’s say you installed 5.8 as user ‘bob’, and 5.9 as user ‘mary’ (both of whom have Administrator privilege on the machine).  Running the 5.12 upgrade as either user will still fail, as we’ll detect the per-user install and fail.  In cases like these, the user must log in as each user that previously did an install, and manually uninstall (via Add/Remove programs) the previous version(s). 
 
