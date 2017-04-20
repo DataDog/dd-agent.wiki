@@ -4,7 +4,7 @@ Datadog runs twice monthly code reviews and office hours to assist community mem
 
 ### Where
 
-Office hours will be held in #integrations the Datadog Community Slack (https://datadoghq.slack.com), in conjunction with a Google Hangout (https://plus.google.com/hangouts/_/datadoghq.com/dd-officehours).
+Office hours will be held in #integrations the Datadog Community Slack (https://datadoghq.slack.com get an invitation here: http://chat.datadoghq.com/), in conjunction with a Google Hangout (https://plus.google.com/hangouts/_/datadoghq.com/dd-officehours).
 
 ### When
 
