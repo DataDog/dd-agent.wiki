@@ -1,5 +1,3 @@
-_This sidebar is WORK IN PROGRESS_
-
 **Getting the agent**
 
 * [[Agent installation]]
@@ -16,6 +14,7 @@ _This sidebar is WORK IN PROGRESS_
 * [Contact support](http://docs.datadoghq.com/help/)
 * [[Send logs to support using flare]]
 * [[Install additional pip dependencies in the agent env]]
+* [[Community Office Hours]]
 
 **Agent design**
 
