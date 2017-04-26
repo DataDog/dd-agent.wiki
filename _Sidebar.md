@@ -18,7 +18,7 @@
 
 **Agent design**
 
-* [Architecture](Agent Architecture)
+* [[Agent Architecture]]
 
 **[[Contributing]]**
 
