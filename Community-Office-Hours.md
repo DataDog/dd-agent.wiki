@@ -8,7 +8,7 @@ Office hours will be held in #integrations in the [Datadog Community Slack](http
 
 ### When
 
-2nd Wednesday of each month at 10:00am eastern time (2:00pm UTC).
+2nd Wednesday of each month at 10:00am eastern time (2:00pm UTC).  
 4th Wednesday of each month at 3:00pm eastern time (7:00pm UTC).
 
 ### Guidelines and Caveats
