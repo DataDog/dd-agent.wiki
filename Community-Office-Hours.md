@@ -1,6 +1,6 @@
 ## Community Code Review
 
-Datadog runs twice monthly code reviews and office hours to assist community members who are contributing to our open source projects.  These sessions will be held on the 2nd and 4th Wednesday of each month at 10:30am PST / 1:30PM EST.  If this schedule changes in the future, we will update this document accordingly.
+Datadog runs twice monthly code reviews and office hours to assist community members who are contributing to our open source projects.  These sessions will be held on the 2nd and 4th Wednesday of each month.  If this schedule changes in the future, we will update this document accordingly.
 
 ### Where
 
@@ -8,7 +8,8 @@ Office hours will be held in #integrations in the [Datadog Community Slack](http
 
 ### When
 
-2nd and 4th Wednesday of each month at 10:30am PST / 1:30PM EST.
+2nd Wednesday of each month at 10:00am eastern time (2:00pm UTC).
+4th Wednesday of each month at 3:00pm eastern time (7:00pm UTC).
 
 ### Guidelines and Caveats
 
