@@ -6,7 +6,7 @@ If you wrote a custom check with a `pip` dependencies not included with the agen
 
 To check if the module is already there:
 ```bash
-/opt/datadog-agent/embedded/bin/pip freeze | grep mymodule
+/opt/datadog-agent/embedded/bin/pip freeze | grep -i mymodule
 ```
 
 To install it (version `1.2.3`):
@@ -21,7 +21,7 @@ _Only available for agent >= 5.12_
 
 To check if the module is already there:
 ```batch
-"C:\Program Files\Datadog\Datadog Agent\embedded\python.exe" -m pip freeze | findstr "mymodule"
+"C:\Program Files\Datadog\Datadog Agent\embedded\python.exe" -m pip freeze | findstr /I "mymodule"
 ```
 
 To install it (version `1.2.3`):
