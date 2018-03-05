@@ -1,3 +1,3 @@
 # DEPRECATED
 
-This page as moved to http://docs.datadoghq.com/guides/servicediscovery/
+This page as moved to https://docs.datadoghq.com/agent/autodiscovery/
