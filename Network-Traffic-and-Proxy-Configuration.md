@@ -1,3 +1,3 @@
-# Deprecated
+# DEPRECATED
 
-https://docs.datadoghq.com/agent/network/
+This page as moved to https://docs.datadoghq.com/agent/network/
