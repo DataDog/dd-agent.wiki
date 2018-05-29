@@ -1,4 +1,6 @@
-Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent.
+Welcome to the wiki of the [Datadog](http://www.datadoghq.com) Agent v5.
+
+**Although still supported, no major feature is planned for the v5 release line and we encourage users and contributors to refer to the new Agent codebase and docs, available in the [datadog-agent](https://github.com/DataDog/datadog-agent/tree/master/docs) repository.**
 
 <p align="center"><a href="http://www.datadoghq.com"><img src="https://datadog-live.imgix.net/img/dd-dog.png" alt="Datadog Logo"></a></p>
 
