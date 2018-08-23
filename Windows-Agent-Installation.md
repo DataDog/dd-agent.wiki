@@ -1,18 +1,24 @@
-# Upgrading to 5.12 on Windows
+**For general instructions on how to install and use the Agent on Windows, please refer to https://docs.datadoghq.com/agent/basic_agent_usage/windows/**
+
+# Upgrading to Agent v5.12+ on Windows
 ## Introduction
 So what’s the big deal with the upgrade to Datadog Agent 5.12 on Windows?  Well, to answer that, there’s a bit of history required.
 
 Prior to 5.12, the Datadog Agent installer was built, by default to be what’s known in the Windows world as a “per-user” installation.   This type of installation is intended for end-user software, not for a system service like the Datadog Agent.  With the release of 5.12, the Datadog Agent is now installed “per-machine”, always, as it should be.  
 
 ## How To Upgrade
+
+_Note: If you're upgrading to a v6 Agent from a pre-5.12 version, please first follow the instructions below to upgrade to a more recent version of Agent v5 (>= 5.12.0 but < 6.0.0), and then upgrade to v6._
+
 The most significant problem with a “per-user” install is that Windows only makes the installation data (think the list in “Add/Remove Programs”) available to the user that did the install, rather than any administrator.  So, if the Datadog Agent was installed when the logged in user was “Administrator”, if “bob” logs in, even though he’s in the administrator’s group, he won’t see the Datadog Agent install (even though it’s running normally).
 
 The 5.12 installer has some features to help simplify this whole situation, but the most significant concept is this:  to upgrade to 5.12 from prior versions, the installer must be run as the same user that did the original install.  The installer will detect this, and will fail if this is not the case (more on troubleshooting this later), but it bears repeating:  the installer must be run as the same user that did the original install.
 
 Furthermore, starting with 5.12, Datadog will be releasing two packages.  One in the traditional MSI format, and one in the EXE format.  In truth, the EXE version is just a bundle that uninstalls the old version, and then runs the MSI.  But, because of some limitations in the Windows installer, the upgrade MUST be done using the EXE  version.  To summarize:
-Log in as the same user that did the original, pre 5.12 installation
-Run the executable (EXE) version of the installer
-Voila, 5.12 should be up and running
+
+1. Log in as the same user that did the original, pre 5.12 installation
+2. Run the executable (EXE) version of the installer
+3. Voila, 5.12 should be up and running
 
 ### Chef users
 
@@ -42,4 +48,3 @@ In the case of an unattended install, the log file will contain the following me
 `[0CB8:0E3C][2017-03-22T11:08:18]e000: Error 0x80070666: Failed to execute EXE package.`
 
 In each case, running the EXE as the correct user should correct the problem.  If not, that’s an indication that there are multiple installs as multiple users that need to be removed.
-***
