@@ -1,3 +1,3 @@
 # Deprecated
 
-This page as moved to https://docs.datadoghq.com/agent/faq/dogstream/
+This page has moved to https://docs.datadoghq.com/agent/faq/dogstream/
