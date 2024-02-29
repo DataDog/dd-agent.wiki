@@ -14,7 +14,6 @@
 * [Contact support](http://docs.datadoghq.com/help/)
 * [[Send logs to support using flare]]
 * [[Install additional pip dependencies in the agent env]]
-* [[Community Office Hours]]
 
 **Agent design**
 
